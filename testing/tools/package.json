@@ -1,0 +1,9 @@
+{
+  "name": "mindpatch-accessibility-audit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "axe-core for testing/tools/audit.py (run: npm install)",
+  "dependencies": {
+    "axe-core": "4.10.2"
+  }
+}

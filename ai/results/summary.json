@@ -1,0 +1,430 @@
+{
+ "note": "Days 6 to 14 only (after the 5-day learning period). 500 simulated fortnights per persona. SIMULATED data.",
+ "runs": 500,
+ "aanya": {
+  "checkin_rate": {
+   "off": 0.622,
+   "on": 0.826,
+   "diff": 0.204,
+   "ci95": [
+    0.19,
+    0.218
+   ]
+  },
+  "break_start_rate": {
+   "off": 0.835,
+   "on": 0.824,
+   "diff": -0.011,
+   "ci95": [
+    -0.022,
+    -0.001
+   ]
+  },
+  "r1_break_start_rate": {
+   "off": 0.781,
+   "on": 0.763,
+   "diff": -0.018,
+   "ci95": [
+    -0.038,
+    0.004
+   ]
+  },
+  "break_ideas_done_rate": {
+   "off": 0.817,
+   "on": 0.8,
+   "diff": -0.017,
+   "ci95": [
+    -0.028,
+    -0.007
+   ]
+  },
+  "pause_swap_rate": {
+   "off": 0.667,
+   "on": 0.662,
+   "diff": -0.005,
+   "ci95": [
+    -0.015,
+    0.005
+   ]
+  },
+  "median_nudge_gap_min": {
+   "off": 28,
+   "on": 10
+  },
+  "breaks_started_per_fortnight": {
+   "off": 2.92,
+   "on": 3.64
+  },
+  "learning_switched_on": {
+   "share_of_runs": 1.0,
+   "median_day": 6.0
+  },
+  "weekly_6_weeks": {
+   "off": [
+    {
+     "week": 1,
+     "ideas_done_rate": 0.796,
+     "break_start_rate": 0.808,
+     "checkin_rate": 0.655
+    },
+    {
+     "week": 2,
+     "ideas_done_rate": 0.823,
+     "break_start_rate": 0.833,
+     "checkin_rate": 0.617
+    },
+    {
+     "week": 3,
+     "ideas_done_rate": 0.81,
+     "break_start_rate": 0.81,
+     "checkin_rate": 0.629
+    },
+    {
+     "week": 4,
+     "ideas_done_rate": 0.811,
+     "break_start_rate": 0.83,
+     "checkin_rate": 0.617
+    },
+    {
+     "week": 5,
+     "ideas_done_rate": 0.808,
+     "break_start_rate": 0.821,
+     "checkin_rate": 0.624
+    },
+    {
+     "week": 6,
+     "ideas_done_rate": 0.819,
+     "break_start_rate": 0.826,
+     "checkin_rate": 0.619
+    }
+   ],
+   "on": [
+    {
+     "week": 1,
+     "ideas_done_rate": 0.795,
+     "break_start_rate": 0.809,
+     "checkin_rate": 0.7
+    },
+    {
+     "week": 2,
+     "ideas_done_rate": 0.796,
+     "break_start_rate": 0.831,
+     "checkin_rate": 0.838
+    },
+    {
+     "week": 3,
+     "ideas_done_rate": 0.786,
+     "break_start_rate": 0.803,
+     "checkin_rate": 0.852
+    },
+    {
+     "week": 4,
+     "ideas_done_rate": 0.787,
+     "break_start_rate": 0.82,
+     "checkin_rate": 0.869
+    },
+    {
+     "week": 5,
+     "ideas_done_rate": 0.808,
+     "break_start_rate": 0.809,
+     "checkin_rate": 0.855
+    },
+    {
+     "week": 6,
+     "ideas_done_rate": 0.79,
+     "break_start_rate": 0.808,
+     "checkin_rate": 0.866
+    }
+   ]
+  },
+  "favourite_after_6_weeks": {
+   "idea": "stretch",
+   "share_in_top3": 1.0,
+   "avg_times_shown": 15.44
+  }
+ },
+ "rohan": {
+  "checkin_rate": {
+   "off": 0.54,
+   "on": 0.547,
+   "diff": 0.007,
+   "ci95": [
+    -0.002,
+    0.017
+   ]
+  },
+  "break_start_rate": {
+   "off": 0.377,
+   "on": 0.428,
+   "diff": 0.051,
+   "ci95": [
+    0.035,
+    0.067
+   ]
+  },
+  "r1_break_start_rate": {
+   "off": 0.413,
+   "on": 0.412,
+   "diff": -0.001,
+   "ci95": [
+    -0.025,
+    0.023
+   ]
+  },
+  "break_ideas_done_rate": {
+   "off": 0.445,
+   "on": 0.496,
+   "diff": 0.052,
+   "ci95": [
+    0.028,
+    0.077
+   ]
+  },
+  "pause_swap_rate": {
+   "off": 0.364,
+   "on": 0.361,
+   "diff": -0.003,
+   "ci95": [
+    -0.016,
+    0.01
+   ]
+  },
+  "median_nudge_gap_min": {
+   "off": 21,
+   "on": 19
+  },
+  "breaks_started_per_fortnight": {
+   "off": 1.07,
+   "on": 1.22
+  },
+  "learning_switched_on": {
+   "share_of_runs": 0.996,
+   "median_day": 6.0
+  },
+  "weekly_6_weeks": {
+   "off": [
+    {
+     "week": 1,
+     "ideas_done_rate": 0.454,
+     "break_start_rate": 0.361,
+     "checkin_rate": 0.556
+    },
+    {
+     "week": 2,
+     "ideas_done_rate": 0.428,
+     "break_start_rate": 0.381,
+     "checkin_rate": 0.552
+    },
+    {
+     "week": 3,
+     "ideas_done_rate": 0.418,
+     "break_start_rate": 0.383,
+     "checkin_rate": 0.548
+    },
+    {
+     "week": 4,
+     "ideas_done_rate": 0.407,
+     "break_start_rate": 0.374,
+     "checkin_rate": 0.557
+    },
+    {
+     "week": 5,
+     "ideas_done_rate": 0.402,
+     "break_start_rate": 0.358,
+     "checkin_rate": 0.55
+    },
+    {
+     "week": 6,
+     "ideas_done_rate": 0.373,
+     "break_start_rate": 0.396,
+     "checkin_rate": 0.569
+    }
+   ],
+   "on": [
+    {
+     "week": 1,
+     "ideas_done_rate": 0.465,
+     "break_start_rate": 0.368,
+     "checkin_rate": 0.559
+    },
+    {
+     "week": 2,
+     "ideas_done_rate": 0.475,
+     "break_start_rate": 0.425,
+     "checkin_rate": 0.557
+    },
+    {
+     "week": 3,
+     "ideas_done_rate": 0.51,
+     "break_start_rate": 0.465,
+     "checkin_rate": 0.571
+    },
+    {
+     "week": 4,
+     "ideas_done_rate": 0.514,
+     "break_start_rate": 0.447,
+     "checkin_rate": 0.595
+    },
+    {
+     "week": 5,
+     "ideas_done_rate": 0.543,
+     "break_start_rate": 0.488,
+     "checkin_rate": 0.552
+    },
+    {
+     "week": 6,
+     "ideas_done_rate": 0.491,
+     "break_start_rate": 0.482,
+     "checkin_rate": 0.572
+    }
+   ]
+  },
+  "favourite_after_6_weeks": {
+   "idea": "walk",
+   "share_in_top3": 0.255,
+   "avg_times_shown": 0.99
+  }
+ },
+ "meher": {
+  "checkin_rate": {
+   "off": 0.844,
+   "on": 0.911,
+   "diff": 0.067,
+   "ci95": [
+    0.06,
+    0.074
+   ]
+  },
+  "break_start_rate": {
+   "off": 0.448,
+   "on": 0.528,
+   "diff": 0.079,
+   "ci95": [
+    0.063,
+    0.096
+   ]
+  },
+  "r1_break_start_rate": {
+   "off": 0.485,
+   "on": 0.543,
+   "diff": 0.058,
+   "ci95": [
+    0.04,
+    0.076
+   ]
+  },
+  "break_ideas_done_rate": {
+   "off": 0.48,
+   "on": 0.547,
+   "diff": 0.067,
+   "ci95": [
+    0.048,
+    0.084
+   ]
+  },
+  "pause_swap_rate": {
+   "off": 0.655,
+   "on": 0.649,
+   "diff": -0.006,
+   "ci95": [
+    -0.013,
+    0.0
+   ]
+  },
+  "median_nudge_gap_min": {
+   "off": 12,
+   "on": 8
+  },
+  "breaks_started_per_fortnight": {
+   "off": 1.54,
+   "on": 2.09
+  },
+  "learning_switched_on": {
+   "share_of_runs": 1.0,
+   "median_day": 6.0
+  },
+  "weekly_6_weeks": {
+   "off": [
+    {
+     "week": 1,
+     "ideas_done_rate": 0.484,
+     "break_start_rate": 0.438,
+     "checkin_rate": 0.87
+    },
+    {
+     "week": 2,
+     "ideas_done_rate": 0.487,
+     "break_start_rate": 0.451,
+     "checkin_rate": 0.87
+    },
+    {
+     "week": 3,
+     "ideas_done_rate": 0.457,
+     "break_start_rate": 0.459,
+     "checkin_rate": 0.867
+    },
+    {
+     "week": 4,
+     "ideas_done_rate": 0.506,
+     "break_start_rate": 0.487,
+     "checkin_rate": 0.882
+    },
+    {
+     "week": 5,
+     "ideas_done_rate": 0.484,
+     "break_start_rate": 0.439,
+     "checkin_rate": 0.865
+    },
+    {
+     "week": 6,
+     "ideas_done_rate": 0.446,
+     "break_start_rate": 0.445,
+     "checkin_rate": 0.887
+    }
+   ],
+   "on": [
+    {
+     "week": 1,
+     "ideas_done_rate": 0.505,
+     "break_start_rate": 0.459,
+     "checkin_rate": 0.911
+    },
+    {
+     "week": 2,
+     "ideas_done_rate": 0.547,
+     "break_start_rate": 0.521,
+     "checkin_rate": 0.918
+    },
+    {
+     "week": 3,
+     "ideas_done_rate": 0.549,
+     "break_start_rate": 0.557,
+     "checkin_rate": 0.909
+    },
+    {
+     "week": 4,
+     "ideas_done_rate": 0.597,
+     "break_start_rate": 0.582,
+     "checkin_rate": 0.925
+    },
+    {
+     "week": 5,
+     "ideas_done_rate": 0.566,
+     "break_start_rate": 0.587,
+     "checkin_rate": 0.908
+    },
+    {
+     "week": 6,
+     "ideas_done_rate": 0.578,
+     "break_start_rate": 0.594,
+     "checkin_rate": 0.92
+    }
+   ]
+  },
+  "favourite_after_6_weeks": {
+   "idea": "breathe",
+   "share_in_top3": 0.725,
+   "avg_times_shown": 4.8
+  }
+ }
+}

@@ -1,0 +1,246 @@
+{
+  "version": "1.2",
+  "note": "Single source of truth for MindPatch's thresholds, copy and limits. Both mindpatch_ai.py and the web simulator read this file.",
+  "limits": {
+    "max_push_per_day": 3,
+    "max_plan_items": 3,
+    "pause_cooldown_min": 30,
+    "rest_after_ignored": 3,
+    "rest_days": 3,
+    "learning_after_days": 5,
+    "insight_min_days_each_group": 3,
+    "insight_min_difference": 0.5,
+    "learning_min_checkins": 3,
+    "prior_strength": 8,
+    "explore_until_shown": 2
+  },
+  "thresholds": {
+    "low_mood_max": 2,
+    "okay_mood": 3,
+    "good_mood_min": 4,
+    "r1_screen_min": 120,
+    "heavy_day_default_min": 300,
+    "heavy_day_margin": 1.1,
+    "long_session_min": 50,
+    "eye_session_min": 40,
+    "eye_sessions_count": 3,
+    "deadline_days": 7,
+    "focus_min": 25,
+    "focus_max": 45,
+    "break_buffer_min": 0,
+    "winddown_before_sleep_min": 60,
+    "late_night_start": "23:00",
+    "late_night_min": 30,
+    "late_nights_needed": 3,
+    "late_nights_window": 5,
+    "pickups_high": 80,
+    "support_low_days": 3,
+    "cutoff_heads_up_min": 15,
+    "checkin_before_sleep_min": 150
+  },
+  "activities": {
+    "stretch": {
+      "label": "Stand up and stretch your back",
+      "short": "5-minute stretch",
+      "emoji": "🤸"
+    },
+    "water": {
+      "label": "Refill your water bottle",
+      "short": "Get a glass of water",
+      "emoji": "💧"
+    },
+    "eyes": {
+      "label": "Look at something 20 feet away",
+      "short": "Look out of a window",
+      "emoji": "👀"
+    },
+    "breathe": {
+      "label": "One breathing round, 4 seconds in, 4 out",
+      "short": "One breathing round",
+      "emoji": "🌬️"
+    },
+    "walk": {
+      "label": "Take a short tech-free walk",
+      "short": "Tech-free walk",
+      "emoji": "🚶"
+    }
+  },
+  "default_activity_order": [
+    "stretch",
+    "water",
+    "eyes",
+    "breathe",
+    "walk"
+  ],
+  "rules": [
+    {
+      "id": "S1",
+      "name": "Support card",
+      "type": "safety",
+      "when": "Mood 2 or lower on 3 check-ins in a row",
+      "then": "Show the support card (Tele MANAS 14416) before anything else",
+      "copy": "It's been a heavy few days. Talking to someone you trust can really help.",
+      "why": "Low mood that keeps coming back needs a person, not an app. MindPatch isn't therapy.",
+      "source": "Stage 2 nudge plan; Stage 2 idea selection (point to real people, not an AI therapist)"
+    },
+    {
+      "id": "R1",
+      "name": "Low mood + high screen time",
+      "type": "plan",
+      "when": "Mood below 3 AND screen time over 2 hours",
+      "then": "20-minute phone-free break as the first plan item",
+      "copy": "Rough day. A 20-min phone-free break might help more than another scroll.",
+      "why": "This is the rule from the brief. A week off social media (Lambert) and 30 min a day (Hunt) both improved wellbeing. A 20-min break is a much smaller step in the same direction, so whether it helps is an assumption to test.",
+      "source": "Brief; Hunt et al. (2018); Lambert et al. (2022)"
+    },
+    {
+      "id": "R2",
+      "name": "Okay mood, heavier day than usual",
+      "type": "plan",
+      "when": "Mood exactly 3 AND screen time over your heavy-day line: 5 h, or from day 6 your own usual + 10% if that is lower",
+      "then": "One 5-minute break",
+      "copy": "Busy screen day. Five minutes away from it?",
+      "why": "A smaller ask for an okay day. Compared with your own normal, because what counts as heavy differs a lot between people.",
+      "source": "Przybylski & Weinstein (2017); Fogg (2009)"
+    },
+    {
+      "id": "R3",
+      "name": "Long unbroken session",
+      "type": "live",
+      "when": "Phone used for 50 minutes without a break",
+      "then": "Push: 5-minute breathing break",
+      "copy": "5-minute breathing break? You've been on screens for 50 minutes straight.",
+      "why": "Matches the moment in Aanya's journey map where 50 minutes vanish. A prompt at the right moment, with an easy action.",
+      "source": "Stage 1 journey map; Fogg (2009); Mark (2023)"
+    },
+    {
+      "id": "R4",
+      "name": "Deadline coming up",
+      "type": "plan",
+      "when": "A deadline within 7 days AND at least 25 free minutes before wind-down",
+      "then": "No-scroll focus block that fills the gap (25 to 45 minutes)",
+      "copy": "You have a deadline soon, so I kept one focus block.",
+      "why": "Friction plus an easy way out reduced app openings; it also protects the work that causes the stress.",
+      "source": "Grüning et al. (2023); Stage 1 persona (Aanya)"
+    },
+    {
+      "id": "R5",
+      "name": "Wind-down",
+      "type": "plan",
+      "when": "Screen time over 5 hours OR late-night use on 3 of the last 5 nights",
+      "then": "Wind-down 60 minutes before your sleep goal",
+      "copy": "Phone on charger, an hour before sleep.",
+      "why": "Device use before bed is linked with shorter, worse sleep in teenagers.",
+      "source": "Dibben et al. (2023); Stage 2 nudge plan"
+    },
+    {
+      "id": "R6",
+      "name": "Social budget used up",
+      "type": "setting",
+      "when": "Social media time over your own budget",
+      "then": "Turn on pause cards for your chosen social apps during tonight's focus block",
+      "copy": "Social apps pause. Just your work and a timer.",
+      "why": "About 30 minutes of social media a day reduced loneliness and depression compared with normal use.",
+      "source": "Hunt et al. (2018)"
+    },
+    {
+      "id": "R7",
+      "name": "Tired eyes",
+      "type": "tip",
+      "when": "3 or more sessions of 40+ minutes today",
+      "then": "Tip of the day: the 20-20-20 rule",
+      "copy": "You looked at screens for 40+ minutes straight {n} times today.",
+      "why": "Eye doctors recommend it. One trial found it reduced eye strain, another questioned it, so it's offered as a tip, not a rule.",
+      "source": "AAO; Talens-Estarelles et al. (2023); Johnson & Rosenfield (2023)"
+    },
+    {
+      "id": "R8",
+      "name": "Late nights",
+      "type": "habit",
+      "when": "30+ minutes of use after 11 pm on 3 of the last 5 nights",
+      "then": "Suggest the habit 'Phone outside the bedroom'",
+      "copy": "New habit idea: phone outside the bedroom.",
+      "why": "Device use in bed is linked with worse sleep. Moving the phone removes the prompt, which is easier than resisting it every night.",
+      "source": "Dibben et al. (2023); Fogg (2009)"
+    },
+    {
+      "id": "R9",
+      "name": "Lots of pickups",
+      "type": "setting",
+      "when": "80+ pickups today AND a study block tomorrow",
+      "then": "Suggest a notification digest for tomorrow's study block: group chats arrive together at 2 set times",
+      "copy": "Group chats at 7 and 8 pm only, during study time?",
+      "why": "The urge to check is the problem, not total time. The median teen picks up the phone 51 times a day; 80 is well above that.",
+      "source": "Common Sense Media (2023); Stage 1 persona (Meher)"
+    },
+    {
+      "id": "R10",
+      "name": "Reward after an action",
+      "type": "reward",
+      "when": "Any planned action finished (break, focus block, wind-down)",
+      "then": "Reward sheet: the plant grows a leaf, shows 'N of the last 14 days' and offers one journal line",
+      "copy": "Break done. Nice one. That's {n} of the last 14 days.",
+      "why": "Celebrating straight after the action helps it stick. Stage 2 only rewarded good-mood days; I dropped that, because a low day is when the reward matters most.",
+      "source": "Fogg (2009); Emmons & McCullough (2003)"
+    },
+    {
+      "id": "R11",
+      "name": "Your own cut-off",
+      "type": "live",
+      "when": "You set a cut-off time for tonight",
+      "then": "Heads-up 15 minutes before, then a wind-down pause card at the cut-off",
+      "copy": "15 min to your cut-off.",
+      "why": "The limit is the user's own, so the app reminds instead of judging.",
+      "source": "Stage 1 persona (Rohan); Thaler & Sunstein (2008)"
+    },
+    {
+      "id": "C1",
+      "name": "Evening check-in",
+      "type": "live",
+      "when": "Once a day: 2.5 hours before your sleep goal or straight after your study block, whichever is later. After 5 days it moves to when you really check in.",
+      "then": "Push: quick check-in",
+      "copy": "Quick check-in? It takes 10 seconds 🌙",
+      "why": "The whole plan depends on one honest input a day, so it has to be quick and well timed.",
+      "source": "Fogg (2009); Baumel et al. (2019)"
+    }
+  ],
+  "guardrails": [
+    {
+      "id": "G1",
+      "name": "Quiet hours",
+      "rule": "No push notifications in quiet hours or study blocks."
+    },
+    {
+      "id": "G2",
+      "name": "Daily cap",
+      "rule": "At most 3 push notifications a day, check-in included."
+    },
+    {
+      "id": "G3",
+      "name": "Small plans",
+      "rule": "At most 3 items in a plan."
+    },
+    {
+      "id": "G4",
+      "name": "Pause card limits",
+      "rule": "Only for apps you picked, only in focus/study blocks, after 11 pm or after your cut-off, and at most once every 30 minutes."
+    },
+    {
+      "id": "G5",
+      "name": "Always a way out",
+      "rule": "Every nudge has 'Not now' or 'Open anyway', the same size as the main button."
+    },
+    {
+      "id": "G6",
+      "name": "Safety first",
+      "rule": "The support card comes before everything and learning can never switch it off."
+    }
+  ],
+  "default_activity_prior": {
+    "stretch": 0.6,
+    "water": 0.55,
+    "eyes": 0.5,
+    "breathe": 0.45,
+    "walk": 0.4
+  }
+}

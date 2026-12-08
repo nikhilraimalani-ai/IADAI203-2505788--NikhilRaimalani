@@ -1,0 +1,8 @@
+# The AI engine, tests and simulation (ai/) need only the Python standard library.
+# These are for rendering images, building the prototype files and running the audit:
+playwright>=1.40      # then run: playwright install chromium
+pillow>=10.0
+python-pptx>=0.6.23
+imageio>=2.31
+imageio-ffmpeg>=0.4
+pypdf>=4.0

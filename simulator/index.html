@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MindPatch AI simulator</title>
+<meta name="claude:search" content="An interactive simulator for MindPatch's AI Detox Planner, a student wellness app prototype. Move sliders for mood, screen time, pickups and deadlines and watch the evening plan, the 'Why this plan?' text and every rule's decision update live. A learning-day slider shows what the app has learned from a simulated user's history. Like a rule-engine playground or decision-tree explorer.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Lora:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm, plain, student-made but exact. IDEA the app's own planner screen, driven live by the rule engine.
+   PICTURE a phone-sized "Tonight's plan" card that rebuilds as you move inputs. COLOUR the app's Dusk palette:
+   warm paper, indigo primary, sage/sky/apricot fields. TYPE DM Sans for UI, Lora for headings. LAYOUT inputs left, phone centre, rule trace right; stacks on phones. */
+:root{color-scheme:light dark;
+--bg:light-dark(#FAF6EE,#14152A);--surf:light-dark(#FFFFFF,#1E2040);--sunk:light-dark(#F3EEE4,#262848);--line:light-dark(#ECE6DA,#33355A);
+--ink:light-dark(#1C1F3B,#ECEBF7);--mut:light-dark(#585C78,#B5B4CE);--pri:light-dark(#4547B8,#9C9DF0);--pri-s:light-dark(#ECECFC,#2C2E5C);
+--sage:light-dark(#E4F0E6,#1F3A2E);--sage-i:light-dark(#2D6A4F,#9CD3B3);--sky:light-dark(#E5EFF8,#1D3047);--sky-i:light-dark(#255480,#A9CBEF);
+--apr:light-dark(#FCEBDD,#41291C);--apr-i:light-dark(#9C4A1F,#F2BE95);--on-pri:light-dark(#FFFFFF,#14152A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Lora,Georgia,serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1320px;margin:0 auto}
+.small{font-size:13.5px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header.band{padding-bottom:8px}
+header h1{font-size:clamp(28px,4vw,42px)}
+header h1 i{font-weight:500;color:var(--pri)}
+header p{max-width:760px;margin:8px 0 0;color:var(--mut)}
+.note{display:inline-block;margin-top:12px;font-size:13px;font-weight:600;padding:5px 10px;border-radius:99px;background:var(--apr);color:var(--apr-i)}
+</style>
+<header class="band">
+  <h1>MindPatch <i>AI planner</i>, live</h1>
+  <p>Change the evening's inputs and watch the planner rebuild tonight's plan, explain itself and show every rule's decision. This page runs the same engine as the project's Python code, and the two were checked against each other on 12,023 cases.</p>
+  <span class="note">People and history are simulated, from the Stage 1 personas</span>
+</header>
+
+<style>
+.grid{display:grid;grid-template-columns:320px minmax(0,390px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:1100px){.grid{grid-template-columns:300px minmax(0,1fr)}.trace-col{grid-column:1/-1}}
+@media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surf);border-radius:22px;padding:20px;box-shadow:0 1px 0 rgba(28,31,59,.04),0 10px 30px rgba(69,71,184,.07)}
+.panel h2{font-size:21px;margin-bottom:12px}
+label.f{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:16px 0 6px}
+.row{display:flex;align-items:center;gap:10px}
+.val{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--pri);height:28px}
+select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surf);color:var(--ink);min-height:44px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button,.faces button{font:inherit;cursor:pointer;border:1.5px solid var(--line);background:var(--surf);color:var(--ink);border-radius:12px;min-height:44px}
+.chips button{padding:8px 12px;font-size:14px;font-weight:600}
+.chips button[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:var(--on-pri)}
+.faces{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.faces button{font-size:24px;padding:4px 0;display:flex;flex-direction:column;align-items:center;line-height:1.1}
+.faces button small{font-size:11px;color:var(--mut)}
+.faces button[aria-pressed=true]{background:var(--pri-s);border-color:var(--pri)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.learn{margin-top:18px;padding:12px 14px;border-radius:14px;background:var(--pri-s);font-size:13.5px;line-height:1.45}
+</style>
+<main class="band grid">
+<section class="panel" aria-label="Inputs">
+  <h2>Tonight's inputs</h2>
+  <label class="f" for="preset">Start from</label>
+  <select id="preset"></select>
+  <label class="f">Learning day <span class="val" id="dayv"></span></label>
+  <input type="range" id="day" min="1" max="14" step="1">
+  <div class="small" id="dayn"></div>
+  <label class="f">Mood</label>
+  <div class="faces" id="faces"></div>
+  <label class="f">Screen time today <span class="val" id="scrv"></span></label>
+  <input type="range" id="scr" min="0" max="720" step="5">
+  <label class="f">Social apps <span class="val" id="socv"></span></label>
+  <input type="range" id="soc" min="0" max="300" step="5">
+  <label class="f">Sessions of 40+ minutes <span class="val" id="s40v"></span></label>
+  <input type="range" id="s40" min="0" max="6" step="1">
+  <label class="f">Pickups <span class="val" id="pkv"></span></label>
+  <input type="range" id="pk" min="0" max="200" step="1">
+  <label class="f">Deadline</label>
+  <div class="chips" id="dl"></div>
+  <label class="f">Check-in time <span class="val" id="ckv"></span></label>
+  <input type="range" id="ck" min="1080" max="1530" step="1">
+  <div class="learn" id="learn"></div>
+</section>
+
+<style>
+.phone{background:var(--bg);border:10px solid #1C1F3B;border-radius:44px;padding:22px 16px 18px;min-height:640px;box-shadow:0 20px 50px rgba(28,31,59,.18)}
+.ph-top{font-size:12px;color:var(--mut)}
+.ph-title{font-size:26px;font-weight:700;margin:2px 0 12px;font-family:'DM Sans',sans-serif}
+.why{background:var(--sky);border-radius:18px;padding:12px 14px;font-size:13.5px;line-height:1.45}
+.why b{display:block;font-size:13px;margin-bottom:4px;color:var(--sky-i)}
+.items{position:relative;margin-top:14px;padding-left:22px}
+.items::before{content:"";position:absolute;left:6px;top:14px;bottom:14px;width:2px;background:var(--line)}
+.it{position:relative;background:var(--surf);border-radius:16px;padding:12px 14px;margin-bottom:10px;animation:in .35s ease}
+.it::before{content:"";position:absolute;left:-21px;top:16px;width:10px;height:10px;border-radius:50%;border:2px solid var(--pri);background:var(--bg)}
+.it.first::before{background:var(--pri)}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.tm{font-size:11.5px;font-weight:700;color:var(--pri);letter-spacing:.02em}
+.it h3{margin:2px 0;font-size:16px}
+.it p{margin:0;font-size:13px;color:var(--mut)}
+.it ol{margin:6px 0 0;padding-left:18px;font-size:13px}
+.it .new{font-size:11.5px;font-weight:700;background:var(--pri-s);color:var(--pri);border-radius:99px;padding:2px 8px;margin-left:4px}
+.it .btns{display:flex;gap:8px;margin-top:8px}
+.it .btns span{font-size:13px;font-weight:700;padding:7px 12px;border-radius:10px;background:var(--pri);color:var(--on-pri)}
+.it .btns span+span{background:transparent;color:var(--pri);border:1.5px solid var(--line)}
+.it.sup{background:var(--apr)}
+.empty{padding:22px;text-align:center;color:var(--mut);font-size:14px;background:var(--surf);border-radius:16px;margin-top:14px}
+.extra{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.extra div{font-size:12.5px;padding:8px 12px;border-radius:12px;background:var(--sunk)}
+.extra b{font-weight:700}
+</style>
+<section aria-label="Tonight's plan as the app shows it">
+  <div class="phone" aria-live="polite">
+    <div class="ph-top" id="phtop"></div>
+    <div class="ph-title">Tonight's plan</div>
+    <div class="why"><b>✦ Why this plan?</b><span id="why"></span></div>
+    <div id="items"></div>
+    <div class="extra" id="extra"></div>
+  </div>
+</section>
+
+<style>
+.trace-col h2{margin-bottom:4px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{padding:9px 6px;border-top:1px solid var(--line);vertical-align:top;line-height:1.4}
+td.id{font-family:Lora,serif;font-weight:600;font-size:16px;width:40px}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:99px;white-space:nowrap}
+.tag.y{background:var(--sage);color:var(--sage-i)}.tag.n{background:var(--sunk);color:var(--mut)}.tag.g{background:var(--apr);color:var(--apr-i)}
+tr.chg td{animation:flash 1s ease}
+@keyframes flash{from{background:var(--pri-s)}}
+.bars{margin-top:8px}
+.bar{display:grid;grid-template-columns:150px 1fr 50px;gap:10px;align-items:center;font-size:13.5px;padding:4px 0}
+.bar i{display:block;height:8px;border-radius:4px;background:var(--pri)}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.live{margin-top:22px}
+.verdict{margin-top:10px;padding:12px 14px;border-radius:14px;font-weight:600;font-size:14.5px}
+.verdict.ok{background:var(--sage);color:var(--sage-i)}.verdict.no{background:var(--apr);color:var(--apr-i)}
+</style>
+<section class="panel trace-col" aria-label="Rule trace">
+  <h2>Every rule, every time</h2>
+  <p class="small">Green rules fired. Grey rules were checked and didn't apply. The reason says what each rule needs and what it saw.</p>
+  <table><tbody id="trace"></tbody></table>
+  <h2 style="margin-top:24px">What it has learned</h2>
+  <p class="small" id="lstate"></p>
+  <div class="bars" id="bars"></div>
+  <div class="live">
+    <h2>Can a notification go out now?</h2>
+    <p class="small">Checks the guardrails for one push notification on this evening, with nothing sent yet.</p>
+    <div class="row" style="gap:8px;margin-top:8px"><select id="lk" style="flex:1"><option value="C1">Evening check-in (C1)</option><option value="R3">50 min straight (R3)</option></select></div>
+    <label class="f">Time <span class="val" id="ltv"></span></label>
+    <input type="range" id="lt" min="0" max="1439" step="5" value="1290">
+    <div class="verdict" id="lv"></div>
+  </div>
+</section>
+</main>
+
+<style>
+footer.band{font-size:13px;color:var(--mut);padding-top:0}
+footer a{color:var(--pri)}
+</style>
+<footer class="band">MindPatch · Stage 4 AI logic · Critical &amp; Creative Thinking (AI CRS). Rules: <code>ai/rules.json</code>. Engine: <code>ai/engine.js</code> (mirrors <code>ai/mindpatch_ai.py</code>). Not a medical tool. If you need to talk to someone in India, Tele MANAS is free on 14416.</footer>
+
+<script>window.MINDPATCH_RULES = {
+  "version": "1.2",
+  "note": "Single source of truth for MindPatch's thresholds, copy and limits. Both mindpatch_ai.py and the web simulator read this file.",
+  "limits": {
+    "max_push_per_day": 3,
+    "max_plan_items": 3,
+    "pause_cooldown_min": 30,
+    "rest_after_ignored": 3,
+    "rest_days": 3,
+    "learning_after_days": 5,
+    "insight_min_days_each_group": 3,
+    "insight_min_difference": 0.5,
+    "learning_min_checkins": 3,
+    "prior_strength": 8,
+    "explore_until_shown": 2
+  },
+  "thresholds": {
+    "low_mood_max": 2,
+    "okay_mood": 3,
+    "good_mood_min": 4,
+    "r1_screen_min": 120,
+    "heavy_day_default_min": 300,
+    "heavy_day_margin": 1.1,
+    "long_session_min": 50,
+    "eye_session_min": 40,
+    "eye_sessions_count": 3,
+    "deadline_days": 7,
+    "focus_min": 25,
+    "focus_max": 45,
+    "break_buffer_min": 0,
+    "winddown_before_sleep_min": 60,
+    "late_night_start": "23:00",
+    "late_night_min": 30,
+    "late_nights_needed": 3,
+    "late_nights_window": 5,
+    "pickups_high": 80,
+    "support_low_days": 3,
+    "cutoff_heads_up_min": 15,
+    "checkin_before_sleep_min": 150
+  },
+  "activities": {
+    "stretch": {
+      "label": "Stand up and stretch your back",
+      "short": "5-minute stretch",
+      "emoji": "🤸"
+    },
+    "water": {
+      "label": "Refill your water bottle",
+      "short": "Get a glass of water",
+      "emoji": "💧"
+    },
+    "eyes": {
+      "label": "Look at something 20 feet away",
+      "short": "Look out of a window",
+      "emoji": "👀"
+    },
+    "breathe": {
+      "label": "One breathing round, 4 seconds in, 4 out",
+      "short": "One breathing round",
+      "emoji": "🌬️"
+    },
+    "walk": {
+      "label": "Take a short tech-free walk",
+      "short": "Tech-free walk",
+      "emoji": "🚶"
+    }
+  },
+  "default_activity_order": [
+    "stretch",
+    "water",
+    "eyes",
+    "breathe",
+    "walk"
+  ],
+  "rules": [
+    {
+      "id": "S1",
+      "name": "Support card",
+      "type": "safety",
+      "when": "Mood 2 or lower on 3 check-ins in a row",
+      "then": "Show the support card (Tele MANAS 14416) before anything else",
+      "copy": "It's been a heavy few days. Talking to someone you trust can really help.",
+      "why": "Low mood that keeps coming back needs a person, not an app. MindPatch isn't therapy.",
+      "source": "Stage 2 nudge plan; Stage 2 idea selection (point to real people, not an AI therapist)"
+    },
+    {
+      "id": "R1",
+      "name": "Low mood + high screen time",
+      "type": "plan",
+      "when": "Mood below 3 AND screen time over 2 hours",
+      "then": "20-minute phone-free break as the first plan item",
+      "copy": "Rough day. A 20-min phone-free break might help more than another scroll.",
+      "why": "This is the rule from the brief. A week off social media (Lambert) and 30 min a day (Hunt) both improved wellbeing. A 20-min break is a much smaller step in the same direction, so whether it helps is an assumption to test.",
+      "source": "Brief; Hunt et al. (2018); Lambert et al. (2022)"
+    },
+    {
+      "id": "R2",
+      "name": "Okay mood, heavier day than usual",
+      "type": "plan",
+      "when": "Mood exactly 3 AND screen time over your heavy-day line: 5 h, or from day 6 your own usual + 10% if that is lower",
+      "then": "One 5-minute break",
+      "copy": "Busy screen day. Five minutes away from it?",
+      "why": "A smaller ask for an okay day. Compared with your own normal, because what counts as heavy differs a lot between people.",
+      "source": "Przybylski & Weinstein (2017); Fogg (2009)"
+    },
+    {
+      "id": "R3",
+      "name": "Long unbroken session",
+      "type": "live",
+      "when": "Phone used for 50 minutes without a break",
+      "then": "Push: 5-minute breathing break",
+      "copy": "5-minute breathing break? You've been on screens for 50 minutes straight.",
+      "why": "Matches the moment in Aanya's journey map where 50 minutes vanish. A prompt at the right moment, with an easy action.",
+      "source": "Stage 1 journey map; Fogg (2009); Mark (2023)"
+    },
+    {
+      "id": "R4",
+      "name": "Deadline coming up",
+      "type": "plan",
+      "when": "A deadline within 7 days AND at least 25 free minutes before wind-down",
+      "then": "No-scroll focus block that fills the gap (25 to 45 minutes)",
+      "copy": "You have a deadline soon, so I kept one focus block.",
+      "why": "Friction plus an easy way out reduced app openings; it also protects the work that causes the stress.",
+      "source": "Grüning et al. (2023); Stage 1 persona (Aanya)"
+    },
+    {
+      "id": "R5",
+      "name": "Wind-down",
+      "type": "plan",
+      "when": "Screen time over 5 hours OR late-night use on 3 of the last 5 nights",
+      "then": "Wind-down 60 minutes before your sleep goal",
+      "copy": "Phone on charger, an hour before sleep.",
+      "why": "Device use before bed is linked with shorter, worse sleep in teenagers.",
+      "source": "Dibben et al. (2023); Stage 2 nudge plan"
+    },
+    {
+      "id": "R6",
+      "name": "Social budget used up",
+      "type": "setting",
+      "when": "Social media time over your own budget",
+      "then": "Turn on pause cards for your chosen social apps during tonight's focus block",
+      "copy": "Social apps pause. Just your work and a timer.",
+      "why": "About 30 minutes of social media a day reduced loneliness and depression compared with normal use.",
+      "source": "Hunt et al. (2018)"
+    },
+    {
+      "id": "R7",
+      "name": "Tired eyes",
+      "type": "tip",
+      "when": "3 or more sessions of 40+ minutes today",
+      "then": "Tip of the day: the 20-20-20 rule",
+      "copy": "You looked at screens for 40+ minutes straight {n} times today.",
+      "why": "Eye doctors recommend it. One trial found it reduced eye strain, another questioned it, so it's offered as a tip, not a rule.",
+      "source": "AAO; Talens-Estarelles et al. (2023); Johnson & Rosenfield (2023)"
+    },
+    {
+      "id": "R8",
+      "name": "Late nights",
+      "type": "habit",
+      "when": "30+ minutes of use after 11 pm on 3 of the last 5 nights",
+      "then": "Suggest the habit 'Phone outside the bedroom'",
+      "copy": "New habit idea: phone outside the bedroom.",
+      "why": "Device use in bed is linked with worse sleep. Moving the phone removes the prompt, which is easier than resisting it every night.",
+      "source": "Dibben et al. (2023); Fogg (2009)"
+    },
+    {
+      "id": "R9",
+      "name": "Lots of pickups",
+      "type": "setting",
+      "when": "80+ pickups today AND a study block tomorrow",
+      "then": "Suggest a notification digest for tomorrow's study block: group chats arrive together at 2 set times",
+      "copy": "Group chats at 7 and 8 pm only, during study time?",
+      "why": "The urge to check is the problem, not total time. The median teen picks up the phone 51 times a day; 80 is well above that.",
+      "source": "Common Sense Media (2023); Stage 1 persona (Meher)"
+    },
+    {
+      "id": "R10",
+      "name": "Reward after an action",
+      "type": "reward",
+      "when": "Any planned action finished (break, focus block, wind-down)",
+      "then": "Reward sheet: the plant grows a leaf, shows 'N of the last 14 days' and offers one journal line",
+      "copy": "Break done. Nice one. That's {n} of the last 14 days.",
+      "why": "Celebrating straight after the action helps it stick. Stage 2 only rewarded good-mood days; I dropped that, because a low day is when the reward matters most.",
+      "source": "Fogg (2009); Emmons & McCullough (2003)"
+    },
+    {
+      "id": "R11",
+      "name": "Your own cut-off",
+      "type": "live",
+      "when": "You set a cut-off time for tonight",
+      "then": "Heads-up 15 minutes before, then a wind-down pause card at the cut-off",
+      "copy": "15 min to your cut-off.",
+      "why": "The limit is the user's own, so the app reminds instead of judging.",
+      "source": "Stage 1 persona (Rohan); Thaler & Sunstein (2008)"
+    },
+    {
+      "id": "C1",
+      "name": "Evening check-in",
+      "type": "live",
+      "when": "Once a day: 2.5 hours before your sleep goal or straight after your study block, whichever is later. After 5 days it moves to when you really check in.",
+      "then": "Push: quick check-in",
+      "copy": "Quick check-in? It takes 10 seconds 🌙",
+      "why": "The whole plan depends on one honest input a day, so it has to be quick and well timed.",
+      "source": "Fogg (2009); Baumel et al. (2019)"
+    }
+  ],
+  "guardrails": [
+    {
+      "id": "G1",
+      "name": "Quiet hours",
+      "rule": "No push notifications in quiet hours or study blocks."
+    },
+    {
+      "id": "G2",
+      "name": "Daily cap",
+      "rule": "At most 3 push notifications a day, check-in included."
+    },
+    {
+      "id": "G3",
+      "name": "Small plans",
+      "rule": "At most 3 items in a plan."
+    },
+    {
+      "id": "G4",
+      "name": "Pause card limits",
+      "rule": "Only for apps you picked, only in focus/study blocks, after 11 pm or after your cut-off, and at most once every 30 minutes."
+    },
+    {
+      "id": "G5",
+      "name": "Always a way out",
+      "rule": "Every nudge has 'Not now' or 'Open anyway', the same size as the main button."
+    },
+    {
+      "id": "G6",
+      "name": "Safety first",
+      "rule": "The support card comes before everything and learning can never switch it off."
+    }
+  ],
+  "default_activity_prior": {
+    "stretch": 0.6,
+    "water": 0.55,
+    "eyes": 0.5,
+    "breathe": 0.45,
+    "walk": 0.4
+  }
+};</script>
+<script>/*
+ MindPatch AI logic: JavaScript version of mindpatch_ai.py, used by the web simulator.
+ It reads the same rules.json. parity_test.py checks that both versions give identical answers.
+ Weekdays follow Python: Monday = 0 ... Sunday = 6.
+*/
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) module.exports = factory(require("./rules.json"));
+  else root.MindPatchAI = factory(root.MINDPATCH_RULES);
+})(typeof self !== "undefined" ? self : this, function (RULES) {
+  const T = RULES.thresholds, LIM = RULES.limits, ACT = RULES.activities;
+  const ACT_KEYS = Object.keys(ACT);
+  const MOOD_FACE = { 1: "😞", 2: "😕", 3: "😐", 4: "🙂", 5: "😄" };
+  const api = { RULES, learningEnabled: true };
+
+  // ---------- helpers ----------
+  const mins = (s) => { const [h, m] = s.split(":").map(Number); return h * 60 + m; };
+  const night = (t) => (t < 720 ? t + 1440 : t);
+  const rnd = (x, places = 0) => { const f = Math.pow(10, places); return Math.floor(x * f + 0.5) / f; };
+  const ceil5 = (t) => Math.ceil(t / 5) * 5;
+  const pad = (n) => String(n).padStart(2, "0");
+  const hm = (m) => `${Math.floor(m / 60)}h ${pad(Math.floor(m) % 60)}m`;
+  const clock = (t) => { t = ((Math.round(t) % 1440) + 1440) % 1440; const h = Math.floor(t / 60), m = t % 60; return `${(h % 12) || 12}:${pad(m)} ${h < 12 ? "am" : "pm"}`; };
+  const median = (a) => { const s = [...a].sort((x, y) => x - y), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
+  const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length;
+  const toDate = (d) => (d instanceof Date ? d : new Date(d + "T00:00:00Z"));
+  const weekday = (d) => (toDate(d).getUTCDay() + 6) % 7;
+  const daysBetween = (a, b) => Math.round((toDate(a) - toDate(b)) / 86400000);
+  const article = (w) => ("AEIOU".includes(w[0].toUpperCase()) ? "an" : "a");
+  const copy = (id) => RULES.rules.find((r) => r.id === id).copy;
+  Object.assign(api, { mins, night, clock, hm });
+
+  function studyBlockToday(profile, wd) {
+    for (const b of profile.study_blocks || []) if (b.days.includes(wd)) return [night(mins(b.start)), night(mins(b.end))];
+    return null;
+  }
+  function inQuiet(profile, t, wd) {
+    t = night(t);
+    const q0 = night(mins(profile.quiet.start)); let q1 = night(mins(profile.quiet.end));
+    if (q1 <= q0) q1 += 1440;
+    if (q0 <= t && t < q1) return "quiet hours";
+    const sb = studyBlockToday(profile, wd);
+    if (sb && sb[0] <= t && t < sb[1]) return "study block";
+    return null;
+  }
+
+  // ---------- learning ----------
+  function isRested(offers, key, today) {
+    const mine = offers.filter((o) => o.key === key);
+    const n = LIM.rest_after_ignored;
+    if (mine.length < n) return false;
+    const last = mine.slice(-n);
+    if (last.every((o) => o.outcome === "declined" || o.outcome === "ignored")) return daysBetween(today, last[n - 1].date) <= LIM.rest_days;
+    return false;
+  }
+
+  function learn(history, today) {
+    const logged = history.filter((d) => d.mood !== null && d.mood !== undefined);
+    const on = api.learningEnabled && history.length >= LIM.learning_after_days && logged.length >= LIM.learning_min_checkins;
+    const offers = history.flatMap((d) => (d.offers || []).map((o) => ({ ...o, date: d.date })));
+    const ticks = offers.filter((o) => o.where === "break");
+    const scores = {};
+    for (const a of ACT_KEYS) {
+      const shown = ticks.filter((o) => o.key === a), done = shown.filter((o) => o.outcome === "completed");
+      const k = LIM.prior_strength, prior = RULES.default_activity_prior[a];
+      scores[a] = { shown: shown.length, done: done.length, score: rnd((done.length + prior * k) / (shown.length + k), 3) };
+    }
+    const def = RULES.default_activity_order;
+    const rested = ["break", "focus", "winddown", "digest", "R3", "C1"].filter((k) => isRested(offers, k, today)).sort();
+    let order, explore = null;
+    if (on) {
+      order = [...ACT_KEYS].sort((a, b) => scores[b].score - scores[a].score || def.indexOf(a) - def.indexOf(b));
+      const offeredNew = {};
+      for (const a of ACT_KEYS) offeredNew[a] = offers.filter((o) => o.key === "new_idea:" + a).length;
+      const untried = def.filter((a) => scores[a].shown < LIM.explore_until_shown && offeredNew[a] < LIM.explore_until_shown && !order.slice(0, 3).includes(a));
+      untried.sort((x, y) => offeredNew[x] - offeredNew[y]);   // take turns: least-offered idea goes next (stable sort)
+      if (untried.length) explore = untried[0];
+    } else order = [...def];
+
+    const times = logged.filter((d) => d.checkin_time).map((d) => night(mins(d.checkin_time))).slice(-5);
+    let checkin = null;
+    if (on && times.length >= 2) checkin = rnd((median(times) - 5) / 5) * 5;
+
+    const screens = history.filter((d) => d.screen_min !== null && d.screen_min !== undefined).map((d) => d.screen_min).slice(-7);
+    let heavy = T.heavy_day_default_min;
+    if (on && screens.length >= 5) heavy = Math.min(T.heavy_day_default_min, Math.max(T.r1_screen_min, median(screens) * T.heavy_day_margin));
+
+    let insight = null;
+    const last = history.slice(-14), ab = [], an = [];
+    for (let i = 0; i < last.length - 1; i++) {
+      const nxt = last[i + 1].mood;
+      if (nxt === null || nxt === undefined || last[i].mood === null || last[i].mood === undefined) continue;
+      (last[i].break_done ? ab : an).push(nxt);
+    }
+    const kk = LIM.insight_min_days_each_group;
+    if (on && ab.length >= kk && an.length >= kk) {
+      const diff = mean(ab) - mean(an);
+      insight = { diff: rnd(diff, 1), n_break: ab.length, n_none: an.length, show: diff >= LIM.insight_min_difference };
+    }
+    return { learning_on: on, days_logged: logged.length, activity_scores: scores, activity_order: order, explore,
+             rested, checkin_min: checkin, heavy_min: rnd(heavy), insight };
+  }
+
+  function checkinTime(profile, wd, state) {
+    let t;
+    const sb = studyBlockToday(profile, wd);
+    if (state.checkin_min !== null) t = state.checkin_min;
+    else { t = night(mins(profile.sleep_goal)) - T.checkin_before_sleep_min; if (sb) t = Math.max(t, sb[1]); }
+    if (sb && sb[0] <= t && t < sb[1]) t = sb[1];
+    return t;
+  }
+
+  function pauseCardOptions(state) {
+    const o = state.activity_order;
+    return [o.find((a) => a === "stretch" || a === "walk"), "breathe", o.find((a) => a === "water" || a === "eyes")];
+  }
+
+  // ---------- planner ----------
+  function buildPlan(day, profile, history, now) {
+    const today = day.date, wd = weekday(today);
+    const state = learn(history, today);
+    now = night(mins(now || day.checkin_time));
+    const mood = day.mood, screen = day.screen_min, social = day.social_min;
+    const trace = [], extras = {};
+    let items = [];
+    const fire = (rule, ok, reason) => { trace.push({ rule, fired: !!ok, reason }); return ok; };
+
+    const recent = history.filter((d) => d.mood !== null && d.mood !== undefined).map((d) => d.mood).slice(-(T.support_low_days - 1)).concat([mood]);
+    const s1 = recent.length === T.support_low_days && recent.every((m) => m <= T.low_mood_max);
+    if (fire("S1", s1, `needs mood 2 or lower on 3 check-ins in a row; saw ${recent.join(", ")}`))
+      items.push({ rule: "S1", kind: "support", title: "Talk to someone", time: null,
+                   detail: "Tele MANAS 14416 is free and open 24/7. Or message someone you trust.", actions: ["See who to talk to", "Not now"] });
+
+    let start = ceil5(now);
+    const sb = studyBlockToday(profile, wd);
+    if (sb && sb[0] <= start && start < sb[1]) start = sb[1];
+    const sleep = night(mins(profile.sleep_goal));
+    const cutoff = profile.cutoff ? night(mins(profile.cutoff)) : null;
+    let windAt = cutoff !== null ? cutoff : sleep - T.winddown_before_sleep_min;
+    let t = start;
+
+    let r1 = mood < T.okay_mood && screen > T.r1_screen_min;
+    fire("R1", r1, `needs mood below 3 and over 2h 00m on screens; saw mood ${mood}, ${hm(screen)}`);
+    let r2 = !r1 && mood === T.okay_mood && screen > state.heavy_min;
+    fire("R2", r2, r1 ? "skipped: R1 already gives a longer break" : `needs mood exactly 3 and over ${hm(state.heavy_min)} on screens; saw mood ${mood}, ${hm(screen)}`);
+    if ((r1 || r2) && state.rested.includes("break")) {
+      trace.push({ rule: "G5", fired: true, reason: "break was skipped 3 times in a row, resting it for 3 days" });
+      r1 = r2 = false;
+    }
+    if (r1 || r2) {
+      const length = r1 ? 20 : 5;
+      const acts = r1 ? state.activity_order.slice(0, 3) : state.activity_order.slice(0, 1);
+      let title = r1 ? "Phone-free break" : ACT[acts[0]].short;
+      if (r1 && acts[0] === "walk") title = "Tech-free walk";
+      items.push({ rule: r1 ? "R1" : "R2", kind: "break", time: t, length, title, activities: acts,
+                   new_idea: state.explore, detail: acts.map((a) => ACT[a].label).join(", "),
+                   actions: ["Start break", "Not now"] });
+      t += length;
+    }
+
+    const dl = day.deadline;
+    t = ceil5(t + T.break_buffer_min);
+    const gap = windAt - t;
+    let r4 = !!dl && dl.days >= 0 && dl.days <= T.deadline_days && gap >= T.focus_min;
+    const seen = dl ? `${dl.name} in ${dl.days} days` : "no deadline";
+    fire("R4", r4, `needs a deadline within 7 days and 25+ free minutes before wind-down; saw ${seen}, ${Math.max(gap, 0)} free minutes`);
+    if (r4 && state.rested.includes("focus")) { trace.push({ rule: "G5", fired: true, reason: "focus block skipped 3 times in a row, resting it" }); r4 = false; }
+    if (r4) items.push({ rule: "R4", kind: "focus", time: t, length: Math.min(T.focus_max, gap), title: `No-scroll ${dl.name} block`,
+                         detail: `Social apps pause. Just your ${dl.name} and a timer.`, actions: ["Start"] });
+
+    const budget = profile.social_budget !== undefined ? profile.social_budget : 30;
+    const r6 = social > budget;
+    fire("R6", r6, `needs social time over your ${budget}-min budget; saw ${hm(social)}`);
+    extras.pause_apps_on = r6 ? profile.pause_apps || [] : [];
+
+    const late = history.slice(-T.late_nights_window).map((d) => (d.late_night_min || 0) >= T.late_night_min);
+    const lateNights = late.filter(Boolean).length;
+    const r5 = screen > T.heavy_day_default_min || lateNights >= T.late_nights_needed || cutoff !== null;
+    fire("R5", r5, `needs over 5h 00m on screens, late use on 3 of the last 5 nights, or your own cut-off; saw ${hm(screen)}, ${lateNights} late nights` + (cutoff !== null ? ", cut-off set" : ""));
+    const brks = items.filter((i) => i.kind === "break").map((i) => i.time + i.length);
+    const afterBreak = brks.length ? Math.max(...brks) : start;
+    if (r5 && windAt >= start) {
+      if (windAt < afterBreak) {
+        trace.push({ rule: "R5", fired: true, reason: `wind-down moved to ${clock(afterBreak)} so it doesn't cut into the break` });
+        windAt = afterBreak;
+      }
+      if (cutoff !== null) items.push({ rule: "R11", kind: "winddown", time: cutoff, title: "Your cut-off",
+                                        detail: `You chose this. Heads-up at ${clock(cutoff - T.cutoff_heads_up_min)}.`, actions: [] });
+      else items.push({ rule: "R5", kind: "winddown", time: windAt, title: "Wind-down", detail: "Phone on charger, an hour before sleep.", actions: [] });
+    } else if (r5) trace.push({ rule: "R5", fired: false, reason: "wind-down time has already passed tonight" });
+
+    const sbTom = studyBlockToday(profile, (wd + 1) % 7) !== null;
+    const pickups = day.pickups || 0;
+    const r9 = pickups >= T.pickups_high && sbTom;
+    fire("R9", r9, `needs 80+ pickups and a study block tomorrow; saw ${pickups} pickups, ${sbTom ? "a" : "no"} study block tomorrow`);
+    if (r9 && !state.rested.includes("digest")) extras.digest = "Group chats arrive together twice during tomorrow's study block.";
+
+    const n40 = (day.sessions || []).filter((s) => s >= T.eye_session_min).length;
+    const r7 = n40 >= T.eye_sessions_count;
+    fire("R7", r7, `needs 3+ sessions of 40+ minutes; saw ${n40}`);
+    extras.tip = r7 ? ["20-20-20 rule", copy("R7").replace("{n}", n40)] : null;
+
+    const r8 = lateNights >= T.late_nights_needed;
+    fire("R8", r8, `needs 30+ minutes after 11 pm on 3 of the last 5 nights; saw ${lateNights}`);
+    extras.habit = r8 ? "Phone outside the bedroom" : null;
+
+    const pr = { support: 0, break: 1, focus: 2, winddown: 3 };
+    items.sort((a, b) => pr[a.kind] - pr[b.kind] || (a.time || 0) - (b.time || 0));
+    const dropped = items.slice(LIM.max_plan_items);
+    items = items.slice(0, LIM.max_plan_items);
+    for (const d of dropped) trace.push({ rule: "G3", fired: true, reason: `plan already has 3 items, dropped ${d.title}` });
+    items.sort((a, b) => (a.time !== null) - (b.time !== null) || (a.time || 0) - (b.time || 0));
+
+    return { items, why: whyText(day, items), learning_note: learningNote(items, state), extras, trace, state, pause_options: pauseCardOptions(state) };
+  }
+
+  function whyText(day, items) {
+    const kinds = {}; for (const i of items) kinds[i.kind] = i;
+    let s = `You logged ${MOOD_FACE[day.mood]} ${day.mood}/5 and ${hm(day.screen_min)} on screens`;
+    s += day.social_min ? `, ${hm(day.social_min)} of it social.` : ".";
+    if (kinds.support) s += " It's been a heavy few days, so talking to someone comes first.";
+    if (kinds.break && kinds.break.rule === "R1") s += " When mood is low and screen time is high, a real break helps more than another scroll.";
+    else if (kinds.break) s += " It's a busier screen day than usual for you, so one short break.";
+    if (kinds.focus) s += ` You have ${article(day.deadline.name)} ${day.deadline.name} due ${day.deadline.due}, so I kept one focus block.`;
+    if (!items.length) s += " Nothing needs fixing tonight. Enjoy your evening.";
+    return s.split("0h 00m").join("0 min");
+  }
+
+  function learningNote(items, state) {
+    const b = items.find((i) => i.kind === "break");
+    if (!b || !state.learning_on) return b ? "Learning your patterns: ideas are in the starting order for now." : null;
+    let s = "Ideas you actually do come first.";
+    if (b.new_idea) s += ` One new idea to try: ${ACT[b.new_idea].short.toLowerCase()}.`;
+    return s;
+  }
+
+  function liveNudge(kind, t, profile, today, sentToday, lastPause, history, app, inFocus) {
+    const wd = weekday(today), state = learn(history, today);
+    if (["C1", "R3", "R11"].includes(kind)) {
+      const q = inQuiet(profile, t, wd);
+      if (q) return [false, `G1: ${q}`];
+      if (sentToday >= LIM.max_push_per_day) return [false, "G2: already 3 notifications today"];
+      if (state.rested.includes(kind)) return [false, "G5: ignored 3 times in a row, resting"];
+      return [true, "ok"];
+    }
+    if (kind === "pause") {
+      if (!(profile.pause_apps || []).includes(app)) return [false, "G4: not an app you picked"];
+      const cutoff = profile.cutoff ? night(mins(profile.cutoff)) : null;
+      const ctx = inFocus || inQuiet(profile, t, wd) === "study block" || night(t) >= night(mins(T.late_night_start)) || (cutoff !== null && night(t) >= cutoff);
+      if (!ctx) return [false, "G4: not in a focus block, study block or late at night"];
+      if (lastPause !== null && lastPause !== undefined && night(t) - night(lastPause) < LIM.pause_cooldown_min) return [false, "G4: pause card shown less than 30 min ago"];
+      return [true, "ok"];
+    }
+    return [false, "unknown nudge"];
+  }
+
+  Object.assign(api, { learn, buildPlan, checkinTime, pauseCardOptions, liveNudge, studyBlockToday, inQuiet, weekday });
+  return api;
+});
+</script>
+<script>
+{
+const DATA = {"personas":{"aanya":{"name":"Aanya","profile":{"study_blocks":[{"days":[0,1,2,3,4],"start":"18:00","end":"21:00"}],"sleep_goal":"23:45","quiet":{"start":"23:30","end":"07:00"},"social_budget":30,"pause_apps":["Instagram","YouTube"],"cutoff":null},"deadline_name":"IA","log":[{"date":"2026-11-24","mood":3,"screen_min":398,"late_night_min":39,"checkin_time":"21:29","offers":[{"key":"R3","outcome":"ignored"},{"key":"C1","outcome":"completed"},{"key":"break","outcome":"completed"},{"key":"stretch","where":"break","slot":"main","outcome":"shown"},{"key":"focus","outcome":"completed"},{"key":"winddown","outcome":"declined"},{"key":"stretch","where":"pause","outcome":"shown"},{"key":"breathe","where":"pause","outcome":"shown"},{"key":"water","where":"pause","outcome":"shown"},{"key":"stretch","where":"pause","outcome":"shown"},{"key":"breathe","where":"pause","outcome":"shown"},{"key":"water","where":"pause","outcome":"completed"}],"break_done":true},{"date":"2026-11-25","mood":null,"screen_min":381,"late_night_min":55,"checkin_time":null,"offers":[{"key":"C1","outcome":"ignored"},{"key":"stretch","where":"pause","outcome":"shown"},{"key":"breathe","where":"pause","outcome":"shown"},{"key":"water","where":"pause","outcome":"shown"},{"key":"stretch","where":"pause","outcome":"shown"},{"key":"breathe","where":"pause","outcome":"completed"},{"key":"water","where":"pause","outcome":"shown"},{"key":"stretch","where":"pause","outcome":"completed"},{"key":"breathe","where":"pause","outcome":"shown"},{"key":"water","where":"pause","outcome":"shown"}],"break_done":false},{"date":"2026-11-26","mood":2,"screen_min":385,"late_night_min":10,"checkin_time":"21:48","offers":[{"key":"C1","outcome":"completed"},{"key":"break","outcome":"completed"},{"key":"stretch","where":"break","slot":"main","outcome":"completed"},{"key":"water","where":"break","slot":"main","outcome":"completed"},{"key":"eyes","where":"break","slot":"main","outcome":"completed"},{"key":"focus","outcome":"declined"},{"key":"winddown","outcome":"completed"},{"key":"stretch","where":"pause","outcome":"shown"},{"key":"breathe","where":"pause","outcome":"shown"},{"key":"water","where":"pause","outcome":"shown"},{"key":"stretch","where":"pause","outcome":"shown"},{"key":"breathe","where":"pause","outcome":"shown"},{"key":"water","where":"pause","outcome":"completed"}],"break_done":true},{"date":"2026-11-27","mood":4,"screen_min":333,"late_night_min":56,"checkin_time":"21:47","offers":[{"key":"C1","outcome":"completed"},{"key":"winddown","outcome":"completed"},{"key":"stretch","where":"pause","outcome":"shown"},{"key":"breathe","where":"pause","outcome":"shown"},{"key":"water","where":"pause","outcome":"shown"},{"key":"stretch","where":"pause","outcome":"shown"},{"key":"breathe","where":"pause","outcome":"shown"},{"key":"water","where":"pause","outcome":"completed"}],"break_done":false},{"date":"2026-11-28","mood":3,"screen_min":431,"late_night_min":52,"checkin_time":"21:49","offers":[{"key":"C1","outcome":"completed"},{"key":"break","outcome":"completed"},{"key":"stretch","where":"break","slot":"main","outcome":"completed"},{"key":"winddown","outcome":"declined"},{"key":"stretch","where":"pause","outcome":"shown"},{"key":"breathe","where":"pause","outcome":"shown"},{"key":"water","where":"pause","outcome":"completed"}],"break_done":true},{"date":"2026-11-29","mood":3,"screen_min":362,"late_night_min":21,"checkin_time":"22:10","offers":[{"key":"R3","outcome":"completed"},{"key":"C1","outcome":"completed"},{"key":"new_idea:breathe","outcome":"shown"},{"key":"break","outcome":"completed"},{"key":"stretch","where":"break","slot":"main","outcome":"completed"},{"key":"breathe","where":"break","slot":"new","outcome":"completed"},{"key":"winddown","outcome":"completed"},{"key":"stretch","where":"pause","outcome":"completed"},{"key":"breathe","where":"pause","outcome":"shown"},{"key":"water","where":"pause","outcome":"shown"}],"break_done":true},{"date":"2026-11-30","mood":5,"screen_min":303,"late_night_min":38,"checkin_time":"21:47","offers":[{"key":"C1","outcome":"completed"},{"key":"winddown","outcome":"declined"},{"key":"stretch","where":"pause","outcome":"completed"},{"key":"breathe","where":"pause","outcome":"shown"},{"key":"water","where":"pause","outcome":"shown"}],"break_done":false},{"date":"2026-12-01","mood":3,"screen_min":365,"late_night_min":17,"checkin_time":"21:47","offers":[{"key":"C1","outcome":"completed"},{"key":"new_idea:walk","outcome":"shown"},{"key":"break","outcome":"completed"},{"key":"stretch","where":"break","slot":"main","outcome":"completed"},{"key":"walk","where":"break","slot":"new","outcome":"shown"},{"key":"winddown","outcome":"declined"},{"key":"stretch","where":"pause","outcome":"completed"},{"key":"breathe","where":"pause","outcome":"shown"},{"key":"water","where":"pause","outcome":"shown"}],"break_done":true},{"date":"2026-12-02","mood":5,"screen_min":417,"late_night_min":30,"checkin_time":"21:46","offers":[{"key":"C1","outcome":"completed"},{"key":"winddown","outcome":"completed"},{"key":"stretch","where":"pause","outcome":"shown"},{"key":"breathe","where":"pause","outcome":"completed"},{"key":"water","where":"pause","outcome":"shown"},{"key":"stretch","where":"pause","outcome":"shown"},{"key":"breathe","where":"pause","outcome":"completed"},{"key":"water","where":"pause","outcome":"shown"}],"break_done":false},{"date":"2026-12-03","mood":4,"screen_min":401,"late_night_min":37,"checkin_time":"21:42","offers":[{"key":"C1","outcome":"completed"},{"key":"winddown","outcome":"completed"},{"key":"stretch","where":"pause","outcome":"shown"},{"key":"breathe","where":"pause","outcome":"shown"},{"key":"water","where":"pause","outcome":"shown"},{"key":"stretch","where":"pause","outcome":"completed"},{"key":"breathe","where":"pause","outcome":"shown"},{"key":"water","where":"pause","outcome":"shown"}],"break_done":false},{"date":"2026-12-04","mood":4,"screen_min":363,"late_night_min":62,"checkin_time":"21:42","offers":[{"key":"R3","outcome":"completed"},{"key":"R3","outcome":"completed"},{"key":"C1","outcome":"completed"},{"key":"focus","outcome":"declined"},{"key":"winddown","outcome":"completed"},{"key":"stretch","where":"pause","outcome":"completed"},{"key":"breathe","where":"pause","outcome":"shown"},{"key":"water","where":"pause","outcome":"shown"},{"key":"stretch","where":"pause","outcome":"shown"},{"key":"breathe","where":"pause","outcome":"shown"},{"key":"water","where":"pause","outcome":"completed"}],"break_done":false},{"date":"2026-12-05","mood":4,"screen_min":464,"late_night_min":26,"checkin_time":"22:16","offers":[{"key":"R3","outcome":"completed"},{"key":"R3","outcome":"ignored"},{"key":"C1","outcome":"completed"},{"key":"focus","outcome":"completed"},{"key":"winddown","outcome":"declined"},{"key":"stretch","where":"pause","outcome":"completed"},{"key":"breathe","where":"pause","outcome":"shown"},{"key":"water","where":"pause","outcome":"shown"}],"break_done":false},{"date":"2026-12-06","mood":3,"screen_min":487,"late_night_min":26,"checkin_time":"22:02","offers":[{"key":"C1","outcome":"completed"},{"key":"new_idea:breathe","outcome":"shown"},{"key":"break","outcome":"completed"},{"key":"stretch","where":"break","slot":"main","outcome":"completed"},{"key":"breathe","where":"break","slot":"new","outcome":"completed"},{"key":"focus","outcome":"completed"},{"key":"winddown","outcome":"declined"},{"key":"stretch","where":"pause","outcome":"shown"},{"key":"breathe","where":"pause","outcome":"shown"},{"key":"water","where":"pause","outcome":"shown"}],"break_done":true},{"date":"2026-12-07","mood":2,"screen_min":380,"late_night_min":35,"checkin_time":"21:41","offers":[{"key":"R3","outcome":"ignored"},{"key":"C1","outcome":"completed"},{"key":"new_idea:eyes","outcome":"shown"},{"key":"break","outcome":"completed"},{"key":"stretch","where":"break","slot":"main","outcome":"completed"},{"key":"water","where":"break","slot":"main","outcome":"completed"},{"key":"breathe","where":"break","slot":"main","outcome":"completed"},{"key":"eyes","where":"break","slot":"new","outcome":"completed"},{"key":"focus","outcome":"completed"},{"key":"winddown","outcome":"declined"},{"key":"stretch","where":"pause","outcome":"shown"},{"key":"breathe","where":"pause","outcome":"shown"},{"key":"water","where":"pause","outcome":"completed"},{"key":"stretch","where":"pause","outcome":"shown"},{"key":"breathe","where":"pause","outcome":"shown"},{"key":"water","where":"pause","outcome":"shown"}],"break_done":true}]},"rohan":{"name":"Rohan","profile":{"study_blocks":[],"sleep_goal":"01:30","quiet":{"start":"01:30","end":"08:30"},"social_budget":45,"pause_apps":["Valorant","Instagram"],"cutoff":"01:00","excluded_from_social":["Games"]},"deadline_name":"lab report","log":[{"date":"2026-11-24","mood":3,"screen_min":552,"late_night_min":128,"checkin_time":"23:02","offers":[{"key":"R3","outcome":"completed"},{"key":"R3","outcome":"ignored"},{"key":"R3","outcome":"ignored"},{"key":"break","outcome":"completed"},{"key":"stretch","where":"break","slot":"main","outcome":"shown"},{"key":"winddown","outcome":"declined"}],"break_done":true},{"date":"2026-11-25","mood":3,"screen_min":601,"late_night_min":148,"checkin_time":"23:18","offers":[{"key":"R3","outcome":"ignored"},{"key":"C1","outcome":"completed"},{"key":"break","outcome":"declined"},{"key":"focus","outcome":"declined"},{"key":"winddown","outcome":"completed"},{"key":"stretch","where":"pause","outcome":"shown"},{"key":"breathe","where":"pause","outcome":"completed"},{"key":"water","where":"pause","outcome":"shown"}],"break_done":false},{"date":"2026-11-26","mood":null,"screen_min":445,"late_night_min":93,"checkin_time":null,"offers":[{"key":"C1","outcome":"ignored"},{"key":"stretch","where":"pause","outcome":"completed"},{"key":"breathe","where":"pause","outcome":"shown"},{"key":"water","where":"pause","outcome":"shown"}],"break_done":false},{"date":"2026-11-27","mood":3,"screen_min":512,"late_night_min":100,"checkin_time":"23:02","offers":[{"key":"C1","outcome":"completed"},{"key":"break","outcome":"completed"},{"key":"stretch","where":"break","slot":"main","outcome":"shown"},{"key":"focus","outcome":"completed"},{"key":"winddown","outcome":"completed"}],"break_done":true},{"date":"2026-11-28","mood":null,"screen_min":595,"late_night_min":113,"checkin_time":null,"offers":[{"key":"C1","outcome":"ignored"}],"break_done":false},{"date":"2026-11-29","mood":null,"screen_min":453,"late_night_min":88,"checkin_time":null,"offers":[{"key":"R3","outcome":"completed"},{"key":"R3","outcome":"ignored"},{"key":"C1","outcome":"ignored"}],"break_done":false},{"date":"2026-11-30","mood":3,"screen_min":449,"late_night_min":212,"checkin_time":"23:16","offers":[{"key":"R3","outcome":"ignored"},{"key":"R3","outcome":"ignored"},{"key":"R3","outcome":"ignored"},{"key":"new_idea:breathe","outcome":"shown"},{"key":"break","outcome":"declined"},{"key":"focus","outcome":"completed"},{"key":"winddown","outcome":"declined"},{"key":"stretch","where":"pause","outcome":"completed"},{"key":"breathe","where":"pause","outcome":"shown"},{"key":"water","where":"pause","outcome":"shown"}],"break_done":false},{"date":"2026-12-01","mood":2,"screen_min":545,"late_night_min":158,"checkin_time":"23:07","offers":[{"key":"C1","outcome":"completed"},{"key":"new_idea:walk","outcome":"shown"},{"key":"break","outcome":"declined"},{"key":"focus","outcome":"completed"},{"key":"winddown","outcome":"completed"},{"key":"stretch","where":"pause","outcome":"shown"},{"key":"breathe","where":"pause","outcome":"shown"},{"key":"water","where":"pause","outcome":"shown"}],"break_done":false},{"date":"2026-12-02","mood":null,"screen_min":432,"late_night_min":242,"checkin_time":null,"offers":[{"key":"C1","outcome":"ignored"}],"break_done":false},{"date":"2026-12-03","mood":4,"screen_min":474,"late_night_min":117,"checkin_time":"23:02","offers":[{"key":"C1","outcome":"completed"},{"key":"winddown","outcome":"completed"},{"key":"stretch","where":"pause","outcome":"shown"},{"key":"breathe","where":"pause","outcome":"shown"},{"key":"water","where":"pause","outcome":"shown"}],"break_done":false},{"date":"2026-12-04","mood":4,"screen_min":505,"late_night_min":160,"checkin_time":"23:02","offers":[{"key":"R3","outcome":"completed"},{"key":"R3","outcome":"completed"},{"key":"R3","outcome":"ignored"},{"key":"winddown","outcome":"declined"},{"key":"stretch","where":"pause","outcome":"shown"},{"key":"breathe","where":"pause","outcome":"shown"},{"key":"water","where":"pause","outcome":"shown"}],"break_done":false},{"date":"2026-12-05","mood":null,"screen_min":658,"late_night_min":179,"checkin_time":null,"offers":[{"key":"C1","outcome":"ignored"},{"key":"stretch","where":"pause","outcome":"shown"},{"key":"breathe","where":"pause","outcome":"shown"},{"key":"water","where":"pause","outcome":"shown"}],"break_done":false},{"date":"2026-12-06","mood":2,"screen_min":666,"late_night_min":207,"checkin_time":"00:30","offers":[{"key":"C1","outcome":"completed"},{"key":"new_idea:breathe","outcome":"shown"},{"key":"break","outcome":"declined"},{"key":"winddown","outcome":"completed"},{"key":"stretch","where":"pause","outcome":"shown"},{"key":"breathe","where":"pause","outcome":"completed"},{"key":"water","where":"pause","outcome":"shown"}],"break_done":false},{"date":"2026-12-07","mood":null,"screen_min":438,"late_night_min":94,"checkin_time":null,"offers":[{"key":"R3","outcome":"completed"},{"key":"R3","outcome":"ignored"},{"key":"C1","outcome":"ignored"}],"break_done":false}]},"meher":{"name":"Meher","profile":{"study_blocks":[{"days":[0,1,2,3,4,5],"start":"19:30","end":"21:45"}],"sleep_goal":"23:15","quiet":{"start":"23:00","end":"06:30"},"social_budget":45,"pause_apps":["WhatsApp","Snapchat"],"cutoff":null},"deadline_name":"maths pre-board","log":[{"date":"2026-11-24","mood":3,"screen_min":341,"late_night_min":29,"checkin_time":"21:54","offers":[{"key":"C1","outcome":"completed"},{"key":"break","outcome":"completed"},{"key":"stretch","where":"break","slot":"main","outcome":"shown"},{"key":"winddown","outcome":"completed"},{"key":"stretch","where":"pause","outcome":"completed"},{"key":"breathe","where":"pause","outcome":"shown"},{"key":"water","where":"pause","outcome":"shown"},{"key":"stretch","where":"pause","outcome":"shown"},{"key":"breathe","where":"pause","outcome":"shown"},{"key":"water","where":"pause","outcome":"completed"},{"key":"stretch","where":"pause","outcome":"shown"},{"key":"breathe","where":"pause","outcome":"shown"},{"key":"water","where":"pause","outcome":"shown"}],"break_done":true},{"date":"2026-11-25","mood":3,"screen_min":261,"late_night_min":17,"checkin_time":"21:47","offers":[{"key":"C1","outcome":"completed"},{"key":"focus","outcome":"declined"},{"key":"stretch","where":"pause","outcome":"shown"},{"key":"breathe","where":"pause","outcome":"shown"},{"key":"water","where":"pause","outcome":"shown"},{"key":"stretch","where":"pause","outcome":"shown"},{"key":"breathe","where":"pause","outcome":"completed"},{"key":"water","where":"pause","outcome":"shown"},{"key":"stretch","where":"pause","outcome":"shown"},{"key":"breathe","where":"pause","outcome":"completed"},{"key":"water","where":"pause","outcome":"shown"}],"break_done":false},{"date":"2026-11-26","mood":3,"screen_min":288,"late_night_min":46,"checkin_time":"21:57","offers":[{"key":"C1","outcome":"completed"},{"key":"stretch","where":"pause","outcome":"completed"},{"key":"breathe","where":"pause","outcome":"shown"},{"key":"water","where":"pause","outcome":"shown"}],"break_done":false},{"date":"2026-11-27","mood":2,"screen_min":225,"late_night_min":0,"checkin_time":"21:48","offers":[{"key":"C1","outcome":"completed"},{"key":"break","outcome":"declined"},{"key":"stretch","where":"pause","outcome":"shown"},{"key":"breathe","where":"pause","outcome":"completed"},{"key":"water","where":"pause","outcome":"shown"},{"key":"stretch","where":"pause","outcome":"shown"},{"key":"breathe","where":"pause","outcome":"completed"},{"key":"water","where":"pause","outcome":"shown"}],"break_done":false},{"date":"2026-11-28","mood":null,"screen_min":312,"late_night_min":34,"checkin_time":null,"offers":[{"key":"R3","outcome":"ignored"},{"key":"C1","outcome":"ignored"},{"key":"stretch","where":"pause","outcome":"shown"},{"key":"breathe","where":"pause","outcome":"shown"},{"key":"water","where":"pause","outcome":"shown"},{"key":"stretch","where":"pause","outcome":"shown"},{"key":"breathe","where":"pause","outcome":"completed"},{"key":"water","where":"pause","outcome":"shown"},{"key":"stretch","where":"pause","outcome":"completed"},{"key":"breathe","where":"pause","outcome":"shown"},{"key":"water","where":"pause","outcome":"shown"}],"break_done":false},{"date":"2026-11-29","mood":1,"screen_min":403,"late_night_min":23,"checkin_time":"21:47","offers":[{"key":"R3","outcome":"ignored"},{"key":"C1","outcome":"completed"},{"key":"new_idea:breathe","outcome":"shown"},{"key":"break","outcome":"completed"},{"key":"water","where":"break","slot":"main","outcome":"completed"},{"key":"stretch","where":"break","slot":"main","outcome":"completed"},{"key":"eyes","where":"break","slot":"main","outcome":"shown"},{"key":"breathe","where":"break","slot":"new","outcome":"completed"},{"key":"winddown","outcome":"completed"},{"key":"stretch","where":"pause","outcome":"completed"},{"key":"breathe","where":"pause","outcome":"shown"},{"key":"water","where":"pause","outcome":"shown"}],"break_done":true},{"date":"2026-11-30","mood":4,"screen_min":195,"late_night_min":28,"checkin_time":"21:47","offers":[{"key":"R3","outcome":"completed"},{"key":"C1","outcome":"completed"},{"key":"focus","outcome":"declined"},{"key":"stretch","where":"pause","outcome":"completed"},{"key":"breathe","where":"pause","outcome":"shown"},{"key":"water","where":"pause","outcome":"shown"},{"key":"stretch","where":"pause","outcome":"shown"},{"key":"breathe","where":"pause","outcome":"completed"},{"key":"water","where":"pause","outcome":"shown"}],"break_done":false},{"date":"2026-12-01","mood":2,"screen_min":282,"late_night_min":2,"checkin_time":"21:58","offers":[{"key":"C1","outcome":"completed"},{"key":"new_idea:eyes","outcome":"shown"},{"key":"break","outcome":"completed"},{"key":"water","where":"break","slot":"main","outcome":"completed"},{"key":"stretch","where":"break","slot":"main","outcome":"shown"},{"key":"breathe","where":"break","slot":"main","outcome":"completed"},{"key":"eyes","where":"break","slot":"new","outcome":"shown"},{"key":"stretch","where":"pause","outcome":"shown"},{"key":"breathe","where":"pause","outcome":"shown"},{"key":"water","where":"pause","outcome":"shown"},{"key":"stretch","where":"pause","outcome":"shown"},{"key":"breathe","where":"pause","outcome":"completed"},{"key":"water","where":"pause","outcome":"shown"},{"key":"stretch","where":"pause","outcome":"shown"},{"key":"breathe","where":"pause","outcome":"shown"},{"key":"water","where":"pause","outcome":"shown"}],"break_done":true},{"date":"2026-12-02","mood":3,"screen_min":295,"late_night_min":0,"checkin_time":"21:56","offers":[{"key":"C1","outcome":"completed"}],"break_done":false},{"date":"2026-12-03","mood":null,"screen_min":254,"late_night_min":0,"checkin_time":null,"offers":[{"key":"C1","outcome":"ignored"},{"key":"stretch","where":"pause","outcome":"shown"},{"key":"breathe","where":"pause","outcome":"shown"},{"key":"water","where":"pause","outcome":"completed"},{"key":"stretch","where":"pause","outcome":"completed"},{"key":"breathe","where":"pause","outcome":"shown"},{"key":"water","where":"pause","outcome":"shown"}],"break_done":false},{"date":"2026-12-04","mood":2,"screen_min":289,"late_night_min":20,"checkin_time":"21:56","offers":[{"key":"C1","outcome":"completed"},{"key":"new_idea:walk","outcome":"shown"},{"key":"break","outcome":"completed"},{"key":"water","where":"break","slot":"main","outcome":"completed"},{"key":"breathe","where":"break","slot":"main","outcome":"shown"},{"key":"stretch","where":"break","slot":"main","outcome":"shown"},{"key":"walk","where":"break","slot":"new","outcome":"shown"},{"key":"stretch","where":"pause","outcome":"shown"},{"key":"breathe","where":"pause","outcome":"completed"},{"key":"water","where":"pause","outcome":"shown"},{"key":"stretch","where":"pause","outcome":"completed"},{"key":"breathe","where":"pause","outcome":"shown"},{"key":"water","where":"pause","outcome":"shown"},{"key":"stretch","where":"pause","outcome":"shown"},{"key":"breathe","where":"pause","outcome":"shown"},{"key":"water","where":"pause","outcome":"completed"}],"break_done":true},{"date":"2026-12-05","mood":null,"screen_min":463,"late_night_min":22,"checkin_time":null,"offers":[{"key":"C1","outcome":"ignored"},{"key":"stretch","where":"pause","outcome":"shown"},{"key":"breathe","where":"pause","outcome":"shown"},{"key":"water","where":"pause","outcome":"completed"}],"break_done":false},{"date":"2026-12-06","mood":2,"screen_min":393,"late_night_min":21,"checkin_time":"21:52","offers":[{"key":"R3","outcome":"ignored"},{"key":"R3","outcome":"completed"},{"key":"C1","outcome":"completed"},{"key":"new_idea:walk","outcome":"shown"},{"key":"break","outcome":"declined"},{"key":"winddown","outcome":"declined"},{"key":"stretch","where":"pause","outcome":"shown"},{"key":"breathe","where":"pause","outcome":"completed"},{"key":"water","where":"pause","outcome":"shown"},{"key":"stretch","where":"pause","outcome":"shown"},{"key":"breathe","where":"pause","outcome":"shown"},{"key":"water","where":"pause","outcome":"shown"}],"break_done":false},{"date":"2026-12-07","mood":1,"screen_min":286,"late_night_min":14,"checkin_time":"21:55","offers":[{"key":"C1","outcome":"completed"},{"key":"break","outcome":"completed"},{"key":"water","where":"break","slot":"main","outcome":"completed"},{"key":"breathe","where":"break","slot":"main","outcome":"completed"},{"key":"stretch","where":"break","slot":"main","outcome":"completed"},{"key":"stretch","where":"pause","outcome":"shown"},{"key":"breathe","where":"pause","outcome":"completed"},{"key":"water","where":"pause","outcome":"shown"},{"key":"stretch","where":"pause","outcome":"shown"},{"key":"breathe","where":"pause","outcome":"completed"},{"key":"water","where":"pause","outcome":"shown"}],"break_done":true}]}},"presets":[{"label":"Aanya · 7 Dec (prototype)","persona":"aanya","day":14,"mood":2,"screen_min":380,"social_min":125,"s40":3,"pickups":96,"deadline_days":4,"deadline_name":"IA","ck":1301},{"label":"Aanya · day 3, no learning yet","persona":"aanya","day":3,"mood":2,"screen_min":385,"social_min":127,"s40":2,"pickups":99,"deadline_days":0,"deadline_name":"Maths test","ck":1308},{"label":"Rohan · 6 Dec, learning on","persona":"rohan","day":13,"mood":2,"screen_min":666,"social_min":76,"s40":3,"pickups":67,"deadline_days":null,"deadline_name":"lab report","ck":1470},{"label":"Meher · 7 Dec, learning on","persona":"meher","day":14,"mood":1,"screen_min":286,"social_min":162,"s40":0,"pickups":106,"deadline_days":null,"deadline_name":"maths pre-board","ck":1315}]};
+const AI = window.MindPatchAI, R = AI.RULES, ACT = R.activities;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const FACE = ["", "😞", "😕", "😐", "🙂", "😄"], WORD = ["", "Very low", "Low", "Okay", "Good", "Great"];
+const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+const st = { preset: 0, day: 14, mood: 2, scr: 380, soc: 125, s40: 3, pk: 96, dl: 4, ck: 1301 };
+let lastFired = {};
+
+$("preset").innerHTML = DATA.presets.map((p, i) => `<option value="${i}">${esc(p.label)}</option>`).join("");
+$("faces").innerHTML = [1, 2, 3, 4, 5].map((m) => `<button type="button" data-m="${m}" aria-label="${WORD[m]}">${FACE[m]}<small>${m}</small></button>`).join("");
+const DL = [["none", null], ["Today", 0], ["2 days", 2], ["4 days", 4], ["7 days", 7], ["9 days", 9]];
+$("dl").innerHTML = DL.map(([l, v], i) => `<button type="button" data-i="${i}">${l}</button>`).join("");
+
+function loadPreset(i) {
+  const p = DATA.presets[i];
+  Object.assign(st, { preset: i, day: p.day, mood: p.mood, scr: p.screen_min, soc: p.social_min, s40: p.s40, pk: p.pickups, dl: p.deadline_days, ck: p.ck });
+  const persona = DATA.personas[p.persona];
+  $("day").max = persona.log.length;
+  sync();
+}
+function sync() {
+  $("preset").value = st.preset; $("day").value = st.day; $("scr").value = st.scr; $("soc").value = st.soc;
+  $("s40").value = st.s40; $("pk").value = st.pk; $("ck").value = st.ck;
+  render();
+}
+const hm = (m) => `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, "0")}m`;
+
+function render() {
+  const p = DATA.presets[st.preset], P = DATA.personas[p.persona];
+  const log = P.log, hist = log.slice(0, st.day - 1), date = log[st.day - 1].date;
+  const d = new Date(date + "T00:00:00Z"), wd = (d.getUTCDay() + 6) % 7;
+  const dlv = st.dl;
+  const dueName = dlv === null ? null : dlv === 0 ? "today" : dlv === 1 ? "tomorrow" : DAYS[(wd + dlv) % 7];
+  const sessions = Array.from({ length: st.s40 }, (_, i) => 40 + i * 3).concat([20, 12]);
+  const day = { date, mood: st.mood, screen_min: st.scr, social_min: Math.min(st.soc, st.scr), sessions, pickups: st.pk,
+    checkin_time: `${String(Math.floor(st.ck / 60) % 24).padStart(2, "0")}:${String(st.ck % 60).padStart(2, "0")}`,
+    deadline: dlv === null ? null : { name: p.deadline_name || P.deadline_name, days: dlv, due: dueName } };
+  const plan = AI.buildPlan(day, P.profile, hist);
+
+  $("dayv").textContent = `day ${st.day} of ${log.length}`;
+  $("dayn").textContent = `${DAYS[wd]} ${d.getUTCDate()} ${d.toLocaleString("en-GB", { month: "long", timeZone: "UTC" })} · ${hist.length} days of history · ${plan.state.days_logged} check-ins`;
+  $("scrv").textContent = hm(st.scr); $("socv").textContent = hm(Math.min(st.soc, st.scr)); $("s40v").textContent = st.s40;
+  $("pkv").textContent = st.pk; $("ckv").textContent = AI.clock(st.ck);
+  document.querySelectorAll("#faces button").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.m === st.mood));
+  document.querySelectorAll("#dl button").forEach((b) => b.setAttribute("aria-pressed", DL[+b.dataset.i][1] === st.dl));
+  $("learn").innerHTML = plan.state.learning_on
+    ? `<b>Learning is on.</b> From day 6 with 3+ check-ins, the app uses ${esc(P.name)}'s own history: break-idea order, check-in time, heavy-day line and resting nudges.`
+    : `<b>Learning is off.</b> Before day 6 (or with fewer than 3 check-ins) the app uses its starting guesses only.`;
+
+  $("phtop").textContent = `${DAYS[wd]} evening · ${P.name} · updated ${AI.clock(st.ck)}`;
+  $("why").textContent = plan.why;
+  $("items").innerHTML = plan.items.length ? `<div class="items">${plan.items.map((it, i) => {
+    const t = it.time === null ? "First" : AI.clock(it.time) + (it.length ? ` · ${it.length} min` : "");
+    const acts = it.activities ? `<ol>${it.activities.map((a) => `<li>${esc(ACT[a].label)}</li>`).join("")}${it.new_idea ? `<li style="list-style:'+  '">${esc(ACT[it.new_idea].short)}<span class="new">New idea</span></li>` : ""}</ol>` : `<p>${esc(it.detail)}</p>`;
+    const btn = it.actions.length ? `<div class="btns">${it.actions.map((a) => `<span>${esc(a)}</span>`).join("")}</div>` : "";
+    return `<div class="it ${i === 0 ? "first" : ""} ${it.kind === "support" ? "sup" : ""}"><div class="tm">${esc(t.toUpperCase())} · ${esc(it.rule)}</div><h3>${esc(it.title)}</h3>${acts}${btn}</div>`;
+  }).join("")}</div>` : `<div class="empty">No plan items tonight. Nothing needs fixing.</div>`;
+  const ex = plan.extras, xs = [];
+  if (ex.pause_apps_on && ex.pause_apps_on.length) xs.push(`<b>R6</b> Pause cards on tonight for ${esc(ex.pause_apps_on.join(", "))} · options: ${plan.pause_options.map((a) => esc(ACT[a].short)).join(", ")}`);
+  if (ex.tip) xs.push(`<b>R7</b> Tip of the day: ${esc(ex.tip[0])}. ${esc(ex.tip[1])}`);
+  if (ex.habit) xs.push(`<b>R8</b> New habit idea: ${esc(ex.habit)}`);
+  if (ex.digest) xs.push(`<b>R9</b> ${esc(ex.digest)}`);
+  if (plan.learning_note && plan.items.some((i) => i.kind === "break")) xs.push(`<b>L1</b> ${esc(plan.learning_note)}`);
+  $("extra").innerHTML = xs.map((x) => `<div>${x}</div>`).join("");
+
+  const now = {};
+  $("trace").innerHTML = plan.trace.map((t, i) => {
+    const key = t.rule + i; now[key] = t.fired;
+    const chg = key in lastFired && lastFired[key] !== t.fired ? "chg" : "";
+    const cls = t.rule[0] === "G" ? "g" : t.fired ? "y" : "n";
+    return `<tr class="${chg}"><td class="id">${esc(t.rule)}</td><td><span class="tag ${cls}">${t.fired ? "fired" : "no"}</span></td><td>${esc(t.reason)}</td></tr>`;
+  }).join("");
+  lastFired = now;
+
+  const s = plan.state;
+  $("lstate").textContent = s.learning_on
+    ? `Check-in moves to ${AI.clock(AI.checkinTime(P.profile, wd, s))}. Heavy-day line ${hm(s.heavy_min)}.` + (s.rested.length ? ` Resting: ${s.rested.join(", ")}.` : "") + (s.insight ? ` Insight: mood ${s.insight.diff > 0 ? "+" : ""}${s.insight.diff} the day after a break (${s.insight.n_break} vs ${s.insight.n_none} days).` : "")
+    : `Starting guesses. Check-in at ${AI.clock(AI.checkinTime(P.profile, wd, s))}, heavy-day line 5h 00m.`;
+  const sc = s.activity_scores;
+  $("bars").innerHTML = s.activity_order.map((a) => `<div class="bar"><span>${esc(ACT[a].short)}</span><i style="width:${Math.round(sc[a].score * 100)}%"></i><span>${sc[a].score.toFixed(3)}</span></div>`).join("") +
+    `<p class="small" style="margin-top:6px">Score = (times done + guess × ${R.limits.prior_strength}) ÷ (times shown + ${R.limits.prior_strength}). Highest first.</p>`;
+  live(P, hist, date);
+}
+function live(P, hist, date) {
+  const t = +$("lt").value; $("ltv").textContent = AI.clock(t);
+  const [ok, why] = AI.liveNudge($("lk").value, t, P.profile, date, 0, null, hist);
+  const v = $("lv"); v.className = "verdict " + (ok ? "ok" : "no");
+  v.textContent = ok ? "Allowed: it would be sent, with an action and “Not now”." : "Blocked by " + why.replace(/^(G\d): /, "$1, ") + ".";
+}
+
+$("preset").addEventListener("change", (e) => loadPreset(+e.target.value));
+for (const [id, k] of [["day", "day"], ["scr", "scr"], ["soc", "soc"], ["s40", "s40"], ["pk", "pk"], ["ck", "ck"]])
+  $(id).addEventListener("input", (e) => { st[k] = +e.target.value; render(); });
+$("faces").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { st.mood = +b.dataset.m; render(); } });
+$("dl").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { st.dl = DL[+b.dataset.i][1]; render(); } });
+$("lt").addEventListener("input", render); $("lk").addEventListener("change", render);
+loadPreset(0);
+}
+</script>
+</body>
+</html>

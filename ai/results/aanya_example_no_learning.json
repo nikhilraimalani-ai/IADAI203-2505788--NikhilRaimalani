@@ -1,0 +1,2798 @@
+[
+ {
+  "date": "2026-11-24",
+  "screen_min": 398,
+  "social_min": 124,
+  "sessions": [
+   71,
+   47,
+   46,
+   25,
+   12,
+   22,
+   31,
+   13,
+   21
+  ],
+  "pickups": 107,
+  "late_night_min": 39,
+  "deadline": {
+   "name": "Maths test",
+   "days": 2,
+   "due": "Thursday"
+  },
+  "offers": [
+   {
+    "key": "R3",
+    "outcome": "ignored"
+   },
+   {
+    "key": "C1",
+    "outcome": "completed"
+   },
+   {
+    "key": "break",
+    "outcome": "completed"
+   },
+   {
+    "key": "stretch",
+    "where": "break",
+    "slot": "main",
+    "outcome": "shown"
+   },
+   {
+    "key": "focus",
+    "outcome": "completed"
+   },
+   {
+    "key": "winddown",
+    "outcome": "declined"
+   },
+   {
+    "key": "stretch",
+    "where": "pause",
+    "outcome": "shown"
+   },
+   {
+    "key": "breathe",
+    "where": "pause",
+    "outcome": "shown"
+   },
+   {
+    "key": "water",
+    "where": "pause",
+    "outcome": "shown"
+   },
+   {
+    "key": "stretch",
+    "where": "pause",
+    "outcome": "shown"
+   },
+   {
+    "key": "breathe",
+    "where": "pause",
+    "outcome": "shown"
+   },
+   {
+    "key": "water",
+    "where": "pause",
+    "outcome": "completed"
+   }
+  ],
+  "pushes": [
+   {
+    "rule": "R3",
+    "time": "17:45",
+    "sent": true,
+    "why": "ok"
+   },
+   {
+    "rule": "R3",
+    "time": "19:04",
+    "sent": false,
+    "why": "G1: study block"
+   },
+   {
+    "rule": "C1",
+    "time": "21:15",
+    "sent": true,
+    "why": "ok"
+   }
+  ],
+  "nudge_time": "21:15",
+  "_natural": 1288.975008293734,
+  "checkin_time": "21:29",
+  "mood": 3,
+  "break_done": true,
+  "any_done": true,
+  "pause": {
+   "shown": 2,
+   "swapped": 1,
+   "options": [
+    "stretch",
+    "breathe",
+    "water"
+   ]
+  },
+  "plan": {
+   "date": "2026-11-24",
+   "items": [
+    {
+     "rule": "R2",
+     "kind": "break",
+     "time": 1290,
+     "length": 5,
+     "title": "5-minute stretch",
+     "activities": [
+      "stretch"
+     ],
+     "new_idea": null,
+     "detail": "Stand up and stretch your back",
+     "actions": [
+      "Start break",
+      "Not now"
+     ]
+    },
+    {
+     "rule": "R4",
+     "kind": "focus",
+     "time": 1295,
+     "length": 45,
+     "title": "No-scroll Maths test block",
+     "detail": "Social apps pause. Just your Maths test and a timer.",
+     "actions": [
+      "Start"
+     ]
+    },
+    {
+     "rule": "R5",
+     "kind": "winddown",
+     "time": 1365,
+     "title": "Wind-down",
+     "detail": "Phone on charger, an hour before sleep.",
+     "actions": []
+    }
+   ],
+   "why": "You logged 😐 3/5 and 6h 38m on screens, 2h 04m of it social. It's a busier screen day than usual for you, so one short break. You have a Maths test due Thursday, so I kept one focus block.",
+   "learning_note": "Learning your patterns: ideas are in the starting order for now.",
+   "extras": {
+    "pause_apps_on": [
+     "Instagram",
+     "YouTube"
+    ],
+    "digest": "Group chats arrive together twice during tomorrow's study block.",
+    "tip": [
+     "20-20-20 rule",
+     "You looked at screens for 40+ minutes straight 3 times today."
+    ],
+    "habit": null
+   },
+   "trace": [
+    {
+     "rule": "S1",
+     "fired": false,
+     "reason": "needs mood 2 or lower on 3 check-ins in a row; saw 3"
+    },
+    {
+     "rule": "R1",
+     "fired": false,
+     "reason": "needs mood below 3 and over 2h 00m on screens; saw mood 3, 6h 38m"
+    },
+    {
+     "rule": "R2",
+     "fired": true,
+     "reason": "needs mood exactly 3 and over 5h 00m on screens; saw mood 3, 6h 38m"
+    },
+    {
+     "rule": "R4",
+     "fired": true,
+     "reason": "needs a deadline within 7 days and 25+ free minutes before wind-down; saw Maths test in 2 days, 70 free minutes"
+    },
+    {
+     "rule": "R6",
+     "fired": true,
+     "reason": "needs social time over your 30-min budget; saw 2h 04m"
+    },
+    {
+     "rule": "R5",
+     "fired": true,
+     "reason": "needs over 5h 00m on screens, late use on 3 of the last 5 nights, or your own cut-off; saw 6h 38m, 0 late nights"
+    },
+    {
+     "rule": "R9",
+     "fired": true,
+     "reason": "needs 80+ pickups and a study block tomorrow; saw 107 pickups, a study block tomorrow"
+    },
+    {
+     "rule": "R7",
+     "fired": true,
+     "reason": "needs 3+ sessions of 40+ minutes; saw 3"
+    },
+    {
+     "rule": "R8",
+     "fired": false,
+     "reason": "needs 30+ minutes after 11 pm on 3 of the last 5 nights; saw 0"
+    }
+   ],
+   "state": {
+    "learning_on": false,
+    "days_logged": 0,
+    "activity_scores": {
+     "stretch": {
+      "shown": 0,
+      "done": 0,
+      "score": 0.6
+     },
+     "water": {
+      "shown": 0,
+      "done": 0,
+      "score": 0.55
+     },
+     "eyes": {
+      "shown": 0,
+      "done": 0,
+      "score": 0.5
+     },
+     "breathe": {
+      "shown": 0,
+      "done": 0,
+      "score": 0.45
+     },
+     "walk": {
+      "shown": 0,
+      "done": 0,
+      "score": 0.4
+     }
+    },
+    "activity_order": [
+     "stretch",
+     "water",
+     "eyes",
+     "breathe",
+     "walk"
+    ],
+    "explore": null,
+    "rested": [],
+    "checkin_min": null,
+    "heavy_min": 300,
+    "insight": null
+   },
+   "pause_options": [
+    "stretch",
+    "breathe",
+    "water"
+   ]
+  }
+ },
+ {
+  "date": "2026-11-25",
+  "screen_min": 381,
+  "social_min": 104,
+  "sessions": [
+   72,
+   59,
+   48,
+   9,
+   27,
+   10,
+   26,
+   32,
+   32
+  ],
+  "pickups": 88,
+  "late_night_min": 55,
+  "deadline": {
+   "name": "Maths test",
+   "days": 1,
+   "due": "tomorrow"
+  },
+  "offers": [
+   {
+    "key": "C1",
+    "outcome": "ignored"
+   },
+   {
+    "key": "stretch",
+    "where": "pause",
+    "outcome": "shown"
+   },
+   {
+    "key": "breathe",
+    "where": "pause",
+    "outcome": "shown"
+   },
+   {
+    "key": "water",
+    "where": "pause",
+    "outcome": "shown"
+   },
+   {
+    "key": "stretch",
+    "where": "pause",
+    "outcome": "shown"
+   },
+   {
+    "key": "breathe",
+    "where": "pause",
+    "outcome": "completed"
+   },
+   {
+    "key": "water",
+    "where": "pause",
+    "outcome": "shown"
+   },
+   {
+    "key": "stretch",
+    "where": "pause",
+    "outcome": "completed"
+   },
+   {
+    "key": "breathe",
+    "where": "pause",
+    "outcome": "shown"
+   },
+   {
+    "key": "water",
+    "where": "pause",
+    "outcome": "shown"
+   }
+  ],
+  "pushes": [
+   {
+    "rule": "C1",
+    "time": "21:15",
+    "sent": true,
+    "why": "ok"
+   }
+  ],
+  "nudge_time": "21:15",
+  "_natural": 1301.0824264854382,
+  "checkin_time": null,
+  "mood": null,
+  "break_done": false,
+  "any_done": false,
+  "pause": {
+   "shown": 3,
+   "swapped": 2,
+   "options": [
+    "stretch",
+    "breathe",
+    "water"
+   ]
+  },
+  "plan": null
+ },
+ {
+  "date": "2026-11-26",
+  "screen_min": 385,
+  "social_min": 127,
+  "sessions": [
+   61,
+   60,
+   26,
+   15,
+   18,
+   33,
+   32,
+   19
+  ],
+  "pickups": 99,
+  "late_night_min": 10,
+  "deadline": {
+   "name": "Maths test",
+   "days": 0,
+   "due": "today"
+  },
+  "offers": [
+   {
+    "key": "C1",
+    "outcome": "completed"
+   },
+   {
+    "key": "break",
+    "outcome": "completed"
+   },
+   {
+    "key": "stretch",
+    "where": "break",
+    "slot": "main",
+    "outcome": "completed"
+   },
+   {
+    "key": "water",
+    "where": "break",
+    "slot": "main",
+    "outcome": "completed"
+   },
+   {
+    "key": "eyes",
+    "where": "break",
+    "slot": "main",
+    "outcome": "completed"
+   },
+   {
+    "key": "focus",
+    "outcome": "declined"
+   },
+   {
+    "key": "winddown",
+    "outcome": "completed"
+   },
+   {
+    "key": "stretch",
+    "where": "pause",
+    "outcome": "shown"
+   },
+   {
+    "key": "breathe",
+    "where": "pause",
+    "outcome": "shown"
+   },
+   {
+    "key": "water",
+    "where": "pause",
+    "outcome": "shown"
+   },
+   {
+    "key": "stretch",
+    "where": "pause",
+    "outcome": "shown"
+   },
+   {
+    "key": "breathe",
+    "where": "pause",
+    "outcome": "shown"
+   },
+   {
+    "key": "water",
+    "where": "pause",
+    "outcome": "completed"
+   }
+  ],
+  "pushes": [
+   {
+    "rule": "C1",
+    "time": "21:15",
+    "sent": true,
+    "why": "ok"
+   }
+  ],
+  "nudge_time": "21:15",
+  "_natural": 1308.1367855695166,
+  "checkin_time": "21:48",
+  "mood": 2,
+  "break_done": true,
+  "any_done": true,
+  "pause": {
+   "shown": 2,
+   "swapped": 1,
+   "options": [
+    "stretch",
+    "breathe",
+    "water"
+   ]
+  },
+  "plan": {
+   "date": "2026-11-26",
+   "items": [
+    {
+     "rule": "R1",
+     "kind": "break",
+     "time": 1310,
+     "length": 20,
+     "title": "Phone-free break",
+     "activities": [
+      "stretch",
+      "water",
+      "eyes"
+     ],
+     "new_idea": null,
+     "detail": "Stand up and stretch your back, Refill your water bottle, Look at something 20 feet away",
+     "actions": [
+      "Start break",
+      "Not now"
+     ]
+    },
+    {
+     "rule": "R4",
+     "kind": "focus",
+     "time": 1330,
+     "length": 35,
+     "title": "No-scroll Maths test block",
+     "detail": "Social apps pause. Just your Maths test and a timer.",
+     "actions": [
+      "Start"
+     ]
+    },
+    {
+     "rule": "R5",
+     "kind": "winddown",
+     "time": 1365,
+     "title": "Wind-down",
+     "detail": "Phone on charger, an hour before sleep.",
+     "actions": []
+    }
+   ],
+   "why": "You logged 😕 2/5 and 6h 25m on screens, 2h 07m of it social. When mood is low and screen time is high, a real break helps more than another scroll. You have a Maths test due today, so I kept one focus block.",
+   "learning_note": "Learning your patterns: ideas are in the starting order for now.",
+   "extras": {
+    "pause_apps_on": [
+     "Instagram",
+     "YouTube"
+    ],
+    "digest": "Group chats arrive together twice during tomorrow's study block.",
+    "tip": null,
+    "habit": null
+   },
+   "trace": [
+    {
+     "rule": "S1",
+     "fired": false,
+     "reason": "needs mood 2 or lower on 3 check-ins in a row; saw 3, 2"
+    },
+    {
+     "rule": "R1",
+     "fired": true,
+     "reason": "needs mood below 3 and over 2h 00m on screens; saw mood 2, 6h 25m"
+    },
+    {
+     "rule": "R2",
+     "fired": false,
+     "reason": "skipped: R1 already gives a longer break"
+    },
+    {
+     "rule": "R4",
+     "fired": true,
+     "reason": "needs a deadline within 7 days and 25+ free minutes before wind-down; saw Maths test in 0 days, 35 free minutes"
+    },
+    {
+     "rule": "R6",
+     "fired": true,
+     "reason": "needs social time over your 30-min budget; saw 2h 07m"
+    },
+    {
+     "rule": "R5",
+     "fired": true,
+     "reason": "needs over 5h 00m on screens, late use on 3 of the last 5 nights, or your own cut-off; saw 6h 25m, 2 late nights"
+    },
+    {
+     "rule": "R9",
+     "fired": true,
+     "reason": "needs 80+ pickups and a study block tomorrow; saw 99 pickups, a study block tomorrow"
+    },
+    {
+     "rule": "R7",
+     "fired": false,
+     "reason": "needs 3+ sessions of 40+ minutes; saw 2"
+    },
+    {
+     "rule": "R8",
+     "fired": false,
+     "reason": "needs 30+ minutes after 11 pm on 3 of the last 5 nights; saw 2"
+    }
+   ],
+   "state": {
+    "learning_on": false,
+    "days_logged": 1,
+    "activity_scores": {
+     "stretch": {
+      "shown": 1,
+      "done": 0,
+      "score": 0.533
+     },
+     "water": {
+      "shown": 0,
+      "done": 0,
+      "score": 0.55
+     },
+     "eyes": {
+      "shown": 0,
+      "done": 0,
+      "score": 0.5
+     },
+     "breathe": {
+      "shown": 0,
+      "done": 0,
+      "score": 0.45
+     },
+     "walk": {
+      "shown": 0,
+      "done": 0,
+      "score": 0.4
+     }
+    },
+    "activity_order": [
+     "stretch",
+     "water",
+     "eyes",
+     "breathe",
+     "walk"
+    ],
+    "explore": null,
+    "rested": [],
+    "checkin_min": null,
+    "heavy_min": 300,
+    "insight": null
+   },
+   "pause_options": [
+    "stretch",
+    "breathe",
+    "water"
+   ]
+  }
+ },
+ {
+  "date": "2026-11-27",
+  "screen_min": 333,
+  "social_min": 108,
+  "sessions": [
+   61,
+   73,
+   11,
+   26,
+   16,
+   16,
+   21,
+   32
+  ],
+  "pickups": 101,
+  "late_night_min": 56,
+  "deadline": null,
+  "offers": [
+   {
+    "key": "C1",
+    "outcome": "completed"
+   },
+   {
+    "key": "winddown",
+    "outcome": "completed"
+   },
+   {
+    "key": "stretch",
+    "where": "pause",
+    "outcome": "shown"
+   },
+   {
+    "key": "breathe",
+    "where": "pause",
+    "outcome": "shown"
+   },
+   {
+    "key": "water",
+    "where": "pause",
+    "outcome": "shown"
+   },
+   {
+    "key": "stretch",
+    "where": "pause",
+    "outcome": "shown"
+   },
+   {
+    "key": "breathe",
+    "where": "pause",
+    "outcome": "shown"
+   },
+   {
+    "key": "water",
+    "where": "pause",
+    "outcome": "completed"
+   }
+  ],
+  "pushes": [
+   {
+    "rule": "R3",
+    "time": "19:04",
+    "sent": false,
+    "why": "G1: study block"
+   },
+   {
+    "rule": "C1",
+    "time": "21:15",
+    "sent": true,
+    "why": "ok"
+   }
+  ],
+  "nudge_time": "21:15",
+  "_natural": 1307.3586575754127,
+  "checkin_time": "21:47",
+  "mood": 4,
+  "break_done": false,
+  "any_done": true,
+  "pause": {
+   "shown": 2,
+   "swapped": 1,
+   "options": [
+    "stretch",
+    "breathe",
+    "water"
+   ]
+  },
+  "plan": {
+   "date": "2026-11-27",
+   "items": [
+    {
+     "rule": "R5",
+     "kind": "winddown",
+     "time": 1365,
+     "title": "Wind-down",
+     "detail": "Phone on charger, an hour before sleep.",
+     "actions": []
+    }
+   ],
+   "why": "You logged 🙂 4/5 and 5h 33m on screens, 1h 48m of it social.",
+   "learning_note": null,
+   "extras": {
+    "pause_apps_on": [
+     "Instagram",
+     "YouTube"
+    ],
+    "tip": null,
+    "habit": null
+   },
+   "trace": [
+    {
+     "rule": "S1",
+     "fired": false,
+     "reason": "needs mood 2 or lower on 3 check-ins in a row; saw 3, 2, 4"
+    },
+    {
+     "rule": "R1",
+     "fired": false,
+     "reason": "needs mood below 3 and over 2h 00m on screens; saw mood 4, 5h 33m"
+    },
+    {
+     "rule": "R2",
+     "fired": false,
+     "reason": "needs mood exactly 3 and over 5h 00m on screens; saw mood 4, 5h 33m"
+    },
+    {
+     "rule": "R4",
+     "fired": false,
+     "reason": "needs a deadline within 7 days and 25+ free minutes before wind-down; saw no deadline, 55 free minutes"
+    },
+    {
+     "rule": "R6",
+     "fired": true,
+     "reason": "needs social time over your 30-min budget; saw 1h 48m"
+    },
+    {
+     "rule": "R5",
+     "fired": true,
+     "reason": "needs over 5h 00m on screens, late use on 3 of the last 5 nights, or your own cut-off; saw 5h 33m, 2 late nights"
+    },
+    {
+     "rule": "R9",
+     "fired": false,
+     "reason": "needs 80+ pickups and a study block tomorrow; saw 101 pickups, no study block tomorrow"
+    },
+    {
+     "rule": "R7",
+     "fired": false,
+     "reason": "needs 3+ sessions of 40+ minutes; saw 2"
+    },
+    {
+     "rule": "R8",
+     "fired": false,
+     "reason": "needs 30+ minutes after 11 pm on 3 of the last 5 nights; saw 2"
+    }
+   ],
+   "state": {
+    "learning_on": false,
+    "days_logged": 2,
+    "activity_scores": {
+     "stretch": {
+      "shown": 2,
+      "done": 1,
+      "score": 0.58
+     },
+     "water": {
+      "shown": 1,
+      "done": 1,
+      "score": 0.6
+     },
+     "eyes": {
+      "shown": 1,
+      "done": 1,
+      "score": 0.556
+     },
+     "breathe": {
+      "shown": 0,
+      "done": 0,
+      "score": 0.45
+     },
+     "walk": {
+      "shown": 0,
+      "done": 0,
+      "score": 0.4
+     }
+    },
+    "activity_order": [
+     "stretch",
+     "water",
+     "eyes",
+     "breathe",
+     "walk"
+    ],
+    "explore": null,
+    "rested": [],
+    "checkin_min": null,
+    "heavy_min": 300,
+    "insight": null
+   },
+   "pause_options": [
+    "stretch",
+    "breathe",
+    "water"
+   ]
+  }
+ },
+ {
+  "date": "2026-11-28",
+  "screen_min": 431,
+  "social_min": 189,
+  "sessions": [
+   72,
+   50,
+   67,
+   7,
+   23,
+   13,
+   27,
+   19,
+   22
+  ],
+  "pickups": 76,
+  "late_night_min": 52,
+  "deadline": null,
+  "offers": [
+   {
+    "key": "C1",
+    "outcome": "completed"
+   },
+   {
+    "key": "break",
+    "outcome": "completed"
+   },
+   {
+    "key": "stretch",
+    "where": "break",
+    "slot": "main",
+    "outcome": "completed"
+   },
+   {
+    "key": "winddown",
+    "outcome": "declined"
+   },
+   {
+    "key": "stretch",
+    "where": "pause",
+    "outcome": "shown"
+   },
+   {
+    "key": "breathe",
+    "where": "pause",
+    "outcome": "shown"
+   },
+   {
+    "key": "water",
+    "where": "pause",
+    "outcome": "completed"
+   }
+  ],
+  "pushes": [
+   {
+    "rule": "C1",
+    "time": "21:15",
+    "sent": true,
+    "why": "ok"
+   }
+  ],
+  "nudge_time": "21:15",
+  "_natural": 1308.5975281601322,
+  "checkin_time": "21:49",
+  "mood": 3,
+  "break_done": true,
+  "any_done": true,
+  "pause": {
+   "shown": 1,
+   "swapped": 1,
+   "options": [
+    "stretch",
+    "breathe",
+    "water"
+   ]
+  },
+  "plan": {
+   "date": "2026-11-28",
+   "items": [
+    {
+     "rule": "R2",
+     "kind": "break",
+     "time": 1310,
+     "length": 5,
+     "title": "5-minute stretch",
+     "activities": [
+      "stretch"
+     ],
+     "new_idea": null,
+     "detail": "Stand up and stretch your back",
+     "actions": [
+      "Start break",
+      "Not now"
+     ]
+    },
+    {
+     "rule": "R5",
+     "kind": "winddown",
+     "time": 1365,
+     "title": "Wind-down",
+     "detail": "Phone on charger, an hour before sleep.",
+     "actions": []
+    }
+   ],
+   "why": "You logged 😐 3/5 and 7h 11m on screens, 3h 09m of it social. It's a busier screen day than usual for you, so one short break.",
+   "learning_note": "Learning your patterns: ideas are in the starting order for now.",
+   "extras": {
+    "pause_apps_on": [
+     "Instagram",
+     "YouTube"
+    ],
+    "tip": [
+     "20-20-20 rule",
+     "You looked at screens for 40+ minutes straight 3 times today."
+    ],
+    "habit": "Phone outside the bedroom"
+   },
+   "trace": [
+    {
+     "rule": "S1",
+     "fired": false,
+     "reason": "needs mood 2 or lower on 3 check-ins in a row; saw 2, 4, 3"
+    },
+    {
+     "rule": "R1",
+     "fired": false,
+     "reason": "needs mood below 3 and over 2h 00m on screens; saw mood 3, 7h 11m"
+    },
+    {
+     "rule": "R2",
+     "fired": true,
+     "reason": "needs mood exactly 3 and over 5h 00m on screens; saw mood 3, 7h 11m"
+    },
+    {
+     "rule": "R4",
+     "fired": false,
+     "reason": "needs a deadline within 7 days and 25+ free minutes before wind-down; saw no deadline, 50 free minutes"
+    },
+    {
+     "rule": "R6",
+     "fired": true,
+     "reason": "needs social time over your 30-min budget; saw 3h 09m"
+    },
+    {
+     "rule": "R5",
+     "fired": true,
+     "reason": "needs over 5h 00m on screens, late use on 3 of the last 5 nights, or your own cut-off; saw 7h 11m, 3 late nights"
+    },
+    {
+     "rule": "R9",
+     "fired": false,
+     "reason": "needs 80+ pickups and a study block tomorrow; saw 76 pickups, no study block tomorrow"
+    },
+    {
+     "rule": "R7",
+     "fired": true,
+     "reason": "needs 3+ sessions of 40+ minutes; saw 3"
+    },
+    {
+     "rule": "R8",
+     "fired": true,
+     "reason": "needs 30+ minutes after 11 pm on 3 of the last 5 nights; saw 3"
+    }
+   ],
+   "state": {
+    "learning_on": false,
+    "days_logged": 3,
+    "activity_scores": {
+     "stretch": {
+      "shown": 2,
+      "done": 1,
+      "score": 0.58
+     },
+     "water": {
+      "shown": 1,
+      "done": 1,
+      "score": 0.6
+     },
+     "eyes": {
+      "shown": 1,
+      "done": 1,
+      "score": 0.556
+     },
+     "breathe": {
+      "shown": 0,
+      "done": 0,
+      "score": 0.45
+     },
+     "walk": {
+      "shown": 0,
+      "done": 0,
+      "score": 0.4
+     }
+    },
+    "activity_order": [
+     "stretch",
+     "water",
+     "eyes",
+     "breathe",
+     "walk"
+    ],
+    "explore": null,
+    "rested": [],
+    "checkin_min": null,
+    "heavy_min": 300,
+    "insight": null
+   },
+   "pause_options": [
+    "stretch",
+    "breathe",
+    "water"
+   ]
+  }
+ },
+ {
+  "date": "2026-11-29",
+  "screen_min": 362,
+  "social_min": 113,
+  "sessions": [
+   52,
+   68,
+   62,
+   47,
+   11,
+   15,
+   34,
+   21,
+   17,
+   25
+  ],
+  "pickups": 67,
+  "late_night_min": 21,
+  "deadline": null,
+  "offers": [
+   {
+    "key": "R3",
+    "outcome": "completed"
+   },
+   {
+    "key": "C1",
+    "outcome": "completed"
+   },
+   {
+    "key": "break",
+    "outcome": "completed"
+   },
+   {
+    "key": "stretch",
+    "where": "break",
+    "slot": "main",
+    "outcome": "completed"
+   },
+   {
+    "key": "winddown",
+    "outcome": "completed"
+   },
+   {
+    "key": "stretch",
+    "where": "pause",
+    "outcome": "completed"
+   },
+   {
+    "key": "breathe",
+    "where": "pause",
+    "outcome": "shown"
+   },
+   {
+    "key": "water",
+    "where": "pause",
+    "outcome": "shown"
+   }
+  ],
+  "pushes": [
+   {
+    "rule": "R3",
+    "time": "20:34",
+    "sent": true,
+    "why": "ok"
+   },
+   {
+    "rule": "C1",
+    "time": "21:15",
+    "sent": true,
+    "why": "ok"
+   }
+  ],
+  "nudge_time": "21:15",
+  "_natural": 1329.9023968832,
+  "checkin_time": "22:10",
+  "mood": 3,
+  "break_done": true,
+  "any_done": true,
+  "pause": {
+   "shown": 1,
+   "swapped": 1,
+   "options": [
+    "stretch",
+    "breathe",
+    "water"
+   ]
+  },
+  "plan": {
+   "date": "2026-11-29",
+   "items": [
+    {
+     "rule": "R2",
+     "kind": "break",
+     "time": 1330,
+     "length": 5,
+     "title": "5-minute stretch",
+     "activities": [
+      "stretch"
+     ],
+     "new_idea": null,
+     "detail": "Stand up and stretch your back",
+     "actions": [
+      "Start break",
+      "Not now"
+     ]
+    },
+    {
+     "rule": "R5",
+     "kind": "winddown",
+     "time": 1365,
+     "title": "Wind-down",
+     "detail": "Phone on charger, an hour before sleep.",
+     "actions": []
+    }
+   ],
+   "why": "You logged 😐 3/5 and 6h 02m on screens, 1h 53m of it social. It's a busier screen day than usual for you, so one short break.",
+   "learning_note": "Learning your patterns: ideas are in the starting order for now.",
+   "extras": {
+    "pause_apps_on": [
+     "Instagram",
+     "YouTube"
+    ],
+    "tip": [
+     "20-20-20 rule",
+     "You looked at screens for 40+ minutes straight 4 times today."
+    ],
+    "habit": "Phone outside the bedroom"
+   },
+   "trace": [
+    {
+     "rule": "S1",
+     "fired": false,
+     "reason": "needs mood 2 or lower on 3 check-ins in a row; saw 4, 3, 3"
+    },
+    {
+     "rule": "R1",
+     "fired": false,
+     "reason": "needs mood below 3 and over 2h 00m on screens; saw mood 3, 6h 02m"
+    },
+    {
+     "rule": "R2",
+     "fired": true,
+     "reason": "needs mood exactly 3 and over 5h 00m on screens; saw mood 3, 6h 02m"
+    },
+    {
+     "rule": "R4",
+     "fired": false,
+     "reason": "needs a deadline within 7 days and 25+ free minutes before wind-down; saw no deadline, 30 free minutes"
+    },
+    {
+     "rule": "R6",
+     "fired": true,
+     "reason": "needs social time over your 30-min budget; saw 1h 53m"
+    },
+    {
+     "rule": "R5",
+     "fired": true,
+     "reason": "needs over 5h 00m on screens, late use on 3 of the last 5 nights, or your own cut-off; saw 6h 02m, 4 late nights"
+    },
+    {
+     "rule": "R9",
+     "fired": false,
+     "reason": "needs 80+ pickups and a study block tomorrow; saw 67 pickups, a study block tomorrow"
+    },
+    {
+     "rule": "R7",
+     "fired": true,
+     "reason": "needs 3+ sessions of 40+ minutes; saw 4"
+    },
+    {
+     "rule": "R8",
+     "fired": true,
+     "reason": "needs 30+ minutes after 11 pm on 3 of the last 5 nights; saw 4"
+    }
+   ],
+   "state": {
+    "learning_on": false,
+    "days_logged": 4,
+    "activity_scores": {
+     "stretch": {
+      "shown": 3,
+      "done": 2,
+      "score": 0.618
+     },
+     "water": {
+      "shown": 1,
+      "done": 1,
+      "score": 0.6
+     },
+     "eyes": {
+      "shown": 1,
+      "done": 1,
+      "score": 0.556
+     },
+     "breathe": {
+      "shown": 0,
+      "done": 0,
+      "score": 0.45
+     },
+     "walk": {
+      "shown": 0,
+      "done": 0,
+      "score": 0.4
+     }
+    },
+    "activity_order": [
+     "stretch",
+     "water",
+     "eyes",
+     "breathe",
+     "walk"
+    ],
+    "explore": null,
+    "rested": [],
+    "checkin_min": null,
+    "heavy_min": 300,
+    "insight": null
+   },
+   "pause_options": [
+    "stretch",
+    "breathe",
+    "water"
+   ]
+  }
+ },
+ {
+  "date": "2026-11-30",
+  "screen_min": 303,
+  "social_min": 97,
+  "sessions": [
+   46,
+   14,
+   13,
+   20,
+   16,
+   14,
+   35
+  ],
+  "pickups": 81,
+  "late_night_min": 38,
+  "deadline": null,
+  "offers": [
+   {
+    "key": "C1",
+    "outcome": "completed"
+   },
+   {
+    "key": "winddown",
+    "outcome": "declined"
+   },
+   {
+    "key": "stretch",
+    "where": "pause",
+    "outcome": "completed"
+   },
+   {
+    "key": "breathe",
+    "where": "pause",
+    "outcome": "shown"
+   },
+   {
+    "key": "water",
+    "where": "pause",
+    "outcome": "shown"
+   }
+  ],
+  "pushes": [
+   {
+    "rule": "R3",
+    "time": "20:33",
+    "sent": false,
+    "why": "G1: study block"
+   },
+   {
+    "rule": "C1",
+    "time": "21:15",
+    "sent": true,
+    "why": "ok"
+   }
+  ],
+  "nudge_time": "21:15",
+  "_natural": 1292.4837631952878,
+  "checkin_time": "21:32",
+  "mood": 5,
+  "break_done": false,
+  "any_done": false,
+  "pause": {
+   "shown": 1,
+   "swapped": 1,
+   "options": [
+    "stretch",
+    "breathe",
+    "water"
+   ]
+  },
+  "plan": {
+   "date": "2026-11-30",
+   "items": [
+    {
+     "rule": "R5",
+     "kind": "winddown",
+     "time": 1365,
+     "title": "Wind-down",
+     "detail": "Phone on charger, an hour before sleep.",
+     "actions": []
+    }
+   ],
+   "why": "You logged 😄 5/5 and 5h 03m on screens, 1h 37m of it social.",
+   "learning_note": null,
+   "extras": {
+    "pause_apps_on": [
+     "Instagram",
+     "YouTube"
+    ],
+    "digest": "Group chats arrive together twice during tomorrow's study block.",
+    "tip": null,
+    "habit": "Phone outside the bedroom"
+   },
+   "trace": [
+    {
+     "rule": "S1",
+     "fired": false,
+     "reason": "needs mood 2 or lower on 3 check-ins in a row; saw 3, 3, 5"
+    },
+    {
+     "rule": "R1",
+     "fired": false,
+     "reason": "needs mood below 3 and over 2h 00m on screens; saw mood 5, 5h 03m"
+    },
+    {
+     "rule": "R2",
+     "fired": false,
+     "reason": "needs mood exactly 3 and over 5h 00m on screens; saw mood 5, 5h 03m"
+    },
+    {
+     "rule": "R4",
+     "fired": false,
+     "reason": "needs a deadline within 7 days and 25+ free minutes before wind-down; saw no deadline, 70 free minutes"
+    },
+    {
+     "rule": "R6",
+     "fired": true,
+     "reason": "needs social time over your 30-min budget; saw 1h 37m"
+    },
+    {
+     "rule": "R5",
+     "fired": true,
+     "reason": "needs over 5h 00m on screens, late use on 3 of the last 5 nights, or your own cut-off; saw 5h 03m, 3 late nights"
+    },
+    {
+     "rule": "R9",
+     "fired": true,
+     "reason": "needs 80+ pickups and a study block tomorrow; saw 81 pickups, a study block tomorrow"
+    },
+    {
+     "rule": "R7",
+     "fired": false,
+     "reason": "needs 3+ sessions of 40+ minutes; saw 1"
+    },
+    {
+     "rule": "R8",
+     "fired": true,
+     "reason": "needs 30+ minutes after 11 pm on 3 of the last 5 nights; saw 3"
+    }
+   ],
+   "state": {
+    "learning_on": false,
+    "days_logged": 5,
+    "activity_scores": {
+     "stretch": {
+      "shown": 4,
+      "done": 3,
+      "score": 0.65
+     },
+     "water": {
+      "shown": 1,
+      "done": 1,
+      "score": 0.6
+     },
+     "eyes": {
+      "shown": 1,
+      "done": 1,
+      "score": 0.556
+     },
+     "breathe": {
+      "shown": 0,
+      "done": 0,
+      "score": 0.45
+     },
+     "walk": {
+      "shown": 0,
+      "done": 0,
+      "score": 0.4
+     }
+    },
+    "activity_order": [
+     "stretch",
+     "water",
+     "eyes",
+     "breathe",
+     "walk"
+    ],
+    "explore": null,
+    "rested": [],
+    "checkin_min": null,
+    "heavy_min": 300,
+    "insight": null
+   },
+   "pause_options": [
+    "stretch",
+    "breathe",
+    "water"
+   ]
+  }
+ },
+ {
+  "date": "2026-12-01",
+  "screen_min": 365,
+  "social_min": 142,
+  "sessions": [
+   45,
+   74,
+   5,
+   18,
+   15,
+   19,
+   30,
+   30
+  ],
+  "pickups": 69,
+  "late_night_min": 17,
+  "deadline": null,
+  "offers": [
+   {
+    "key": "C1",
+    "outcome": "completed"
+   },
+   {
+    "key": "break",
+    "outcome": "completed"
+   },
+   {
+    "key": "stretch",
+    "where": "break",
+    "slot": "main",
+    "outcome": "completed"
+   },
+   {
+    "key": "winddown",
+    "outcome": "completed"
+   },
+   {
+    "key": "stretch",
+    "where": "pause",
+    "outcome": "shown"
+   },
+   {
+    "key": "breathe",
+    "where": "pause",
+    "outcome": "shown"
+   },
+   {
+    "key": "water",
+    "where": "pause",
+    "outcome": "completed"
+   }
+  ],
+  "pushes": [
+   {
+    "rule": "C1",
+    "time": "21:15",
+    "sent": true,
+    "why": "ok"
+   }
+  ],
+  "nudge_time": "21:15",
+  "_natural": 1294.1911799928537,
+  "checkin_time": "21:34",
+  "mood": 3,
+  "break_done": true,
+  "any_done": true,
+  "pause": {
+   "shown": 1,
+   "swapped": 1,
+   "options": [
+    "stretch",
+    "breathe",
+    "water"
+   ]
+  },
+  "plan": {
+   "date": "2026-12-01",
+   "items": [
+    {
+     "rule": "R2",
+     "kind": "break",
+     "time": 1295,
+     "length": 5,
+     "title": "5-minute stretch",
+     "activities": [
+      "stretch"
+     ],
+     "new_idea": null,
+     "detail": "Stand up and stretch your back",
+     "actions": [
+      "Start break",
+      "Not now"
+     ]
+    },
+    {
+     "rule": "R5",
+     "kind": "winddown",
+     "time": 1365,
+     "title": "Wind-down",
+     "detail": "Phone on charger, an hour before sleep.",
+     "actions": []
+    }
+   ],
+   "why": "You logged 😐 3/5 and 6h 05m on screens, 2h 22m of it social. It's a busier screen day than usual for you, so one short break.",
+   "learning_note": "Learning your patterns: ideas are in the starting order for now.",
+   "extras": {
+    "pause_apps_on": [
+     "Instagram",
+     "YouTube"
+    ],
+    "tip": null,
+    "habit": "Phone outside the bedroom"
+   },
+   "trace": [
+    {
+     "rule": "S1",
+     "fired": false,
+     "reason": "needs mood 2 or lower on 3 check-ins in a row; saw 3, 5, 3"
+    },
+    {
+     "rule": "R1",
+     "fired": false,
+     "reason": "needs mood below 3 and over 2h 00m on screens; saw mood 3, 6h 05m"
+    },
+    {
+     "rule": "R2",
+     "fired": true,
+     "reason": "needs mood exactly 3 and over 5h 00m on screens; saw mood 3, 6h 05m"
+    },
+    {
+     "rule": "R4",
+     "fired": false,
+     "reason": "needs a deadline within 7 days and 25+ free minutes before wind-down; saw no deadline, 65 free minutes"
+    },
+    {
+     "rule": "R6",
+     "fired": true,
+     "reason": "needs social time over your 30-min budget; saw 2h 22m"
+    },
+    {
+     "rule": "R5",
+     "fired": true,
+     "reason": "needs over 5h 00m on screens, late use on 3 of the last 5 nights, or your own cut-off; saw 6h 05m, 3 late nights"
+    },
+    {
+     "rule": "R9",
+     "fired": false,
+     "reason": "needs 80+ pickups and a study block tomorrow; saw 69 pickups, a study block tomorrow"
+    },
+    {
+     "rule": "R7",
+     "fired": false,
+     "reason": "needs 3+ sessions of 40+ minutes; saw 2"
+    },
+    {
+     "rule": "R8",
+     "fired": true,
+     "reason": "needs 30+ minutes after 11 pm on 3 of the last 5 nights; saw 3"
+    }
+   ],
+   "state": {
+    "learning_on": false,
+    "days_logged": 6,
+    "activity_scores": {
+     "stretch": {
+      "shown": 4,
+      "done": 3,
+      "score": 0.65
+     },
+     "water": {
+      "shown": 1,
+      "done": 1,
+      "score": 0.6
+     },
+     "eyes": {
+      "shown": 1,
+      "done": 1,
+      "score": 0.556
+     },
+     "breathe": {
+      "shown": 0,
+      "done": 0,
+      "score": 0.45
+     },
+     "walk": {
+      "shown": 0,
+      "done": 0,
+      "score": 0.4
+     }
+    },
+    "activity_order": [
+     "stretch",
+     "water",
+     "eyes",
+     "breathe",
+     "walk"
+    ],
+    "explore": null,
+    "rested": [],
+    "checkin_min": null,
+    "heavy_min": 300,
+    "insight": null
+   },
+   "pause_options": [
+    "stretch",
+    "breathe",
+    "water"
+   ]
+  }
+ },
+ {
+  "date": "2026-12-02",
+  "screen_min": 417,
+  "social_min": 119,
+  "sessions": [
+   57,
+   44,
+   55,
+   45,
+   16,
+   21,
+   9,
+   24,
+   20,
+   18
+  ],
+  "pickups": 90,
+  "late_night_min": 30,
+  "deadline": null,
+  "offers": [
+   {
+    "key": "C1",
+    "outcome": "ignored"
+   },
+   {
+    "key": "stretch",
+    "where": "pause",
+    "outcome": "completed"
+   },
+   {
+    "key": "breathe",
+    "where": "pause",
+    "outcome": "shown"
+   },
+   {
+    "key": "water",
+    "where": "pause",
+    "outcome": "shown"
+   },
+   {
+    "key": "stretch",
+    "where": "pause",
+    "outcome": "shown"
+   },
+   {
+    "key": "breathe",
+    "where": "pause",
+    "outcome": "completed"
+   },
+   {
+    "key": "water",
+    "where": "pause",
+    "outcome": "shown"
+   }
+  ],
+  "pushes": [
+   {
+    "rule": "C1",
+    "time": "21:15",
+    "sent": true,
+    "why": "ok"
+   }
+  ],
+  "nudge_time": "21:15",
+  "_natural": 1306.425539271881,
+  "checkin_time": null,
+  "mood": null,
+  "break_done": false,
+  "any_done": false,
+  "pause": {
+   "shown": 2,
+   "swapped": 2,
+   "options": [
+    "stretch",
+    "breathe",
+    "water"
+   ]
+  },
+  "plan": null
+ },
+ {
+  "date": "2026-12-03",
+  "screen_min": 401,
+  "social_min": 114,
+  "sessions": [
+   47,
+   46,
+   40,
+   33,
+   15,
+   18,
+   31,
+   25,
+   12
+  ],
+  "pickups": 109,
+  "late_night_min": 37,
+  "deadline": null,
+  "offers": [
+   {
+    "key": "C1",
+    "outcome": "completed"
+   },
+   {
+    "key": "winddown",
+    "outcome": "completed"
+   },
+   {
+    "key": "stretch",
+    "where": "pause",
+    "outcome": "shown"
+   },
+   {
+    "key": "breathe",
+    "where": "pause",
+    "outcome": "shown"
+   },
+   {
+    "key": "water",
+    "where": "pause",
+    "outcome": "shown"
+   },
+   {
+    "key": "stretch",
+    "where": "pause",
+    "outcome": "completed"
+   },
+   {
+    "key": "breathe",
+    "where": "pause",
+    "outcome": "shown"
+   },
+   {
+    "key": "water",
+    "where": "pause",
+    "outcome": "shown"
+   }
+  ],
+  "pushes": [
+   {
+    "rule": "R3",
+    "time": "19:48",
+    "sent": false,
+    "why": "G1: study block"
+   },
+   {
+    "rule": "C1",
+    "time": "21:15",
+    "sent": true,
+    "why": "ok"
+   }
+  ],
+  "nudge_time": "21:15",
+  "_natural": 1280.5176837589913,
+  "checkin_time": "21:21",
+  "mood": 4,
+  "break_done": false,
+  "any_done": true,
+  "pause": {
+   "shown": 2,
+   "swapped": 1,
+   "options": [
+    "stretch",
+    "breathe",
+    "water"
+   ]
+  },
+  "plan": {
+   "date": "2026-12-03",
+   "items": [
+    {
+     "rule": "R5",
+     "kind": "winddown",
+     "time": 1365,
+     "title": "Wind-down",
+     "detail": "Phone on charger, an hour before sleep.",
+     "actions": []
+    }
+   ],
+   "why": "You logged 🙂 4/5 and 6h 41m on screens, 1h 54m of it social.",
+   "learning_note": null,
+   "extras": {
+    "pause_apps_on": [
+     "Instagram",
+     "YouTube"
+    ],
+    "digest": "Group chats arrive together twice during tomorrow's study block.",
+    "tip": [
+     "20-20-20 rule",
+     "You looked at screens for 40+ minutes straight 3 times today."
+    ],
+    "habit": "Phone outside the bedroom"
+   },
+   "trace": [
+    {
+     "rule": "S1",
+     "fired": false,
+     "reason": "needs mood 2 or lower on 3 check-ins in a row; saw 5, 3, 4"
+    },
+    {
+     "rule": "R1",
+     "fired": false,
+     "reason": "needs mood below 3 and over 2h 00m on screens; saw mood 4, 6h 41m"
+    },
+    {
+     "rule": "R2",
+     "fired": false,
+     "reason": "needs mood exactly 3 and over 5h 00m on screens; saw mood 4, 6h 41m"
+    },
+    {
+     "rule": "R4",
+     "fired": false,
+     "reason": "needs a deadline within 7 days and 25+ free minutes before wind-down; saw no deadline, 80 free minutes"
+    },
+    {
+     "rule": "R6",
+     "fired": true,
+     "reason": "needs social time over your 30-min budget; saw 1h 54m"
+    },
+    {
+     "rule": "R5",
+     "fired": true,
+     "reason": "needs over 5h 00m on screens, late use on 3 of the last 5 nights, or your own cut-off; saw 6h 41m, 3 late nights"
+    },
+    {
+     "rule": "R9",
+     "fired": true,
+     "reason": "needs 80+ pickups and a study block tomorrow; saw 109 pickups, a study block tomorrow"
+    },
+    {
+     "rule": "R7",
+     "fired": true,
+     "reason": "needs 3+ sessions of 40+ minutes; saw 3"
+    },
+    {
+     "rule": "R8",
+     "fired": true,
+     "reason": "needs 30+ minutes after 11 pm on 3 of the last 5 nights; saw 3"
+    }
+   ],
+   "state": {
+    "learning_on": false,
+    "days_logged": 7,
+    "activity_scores": {
+     "stretch": {
+      "shown": 5,
+      "done": 4,
+      "score": 0.677
+     },
+     "water": {
+      "shown": 1,
+      "done": 1,
+      "score": 0.6
+     },
+     "eyes": {
+      "shown": 1,
+      "done": 1,
+      "score": 0.556
+     },
+     "breathe": {
+      "shown": 0,
+      "done": 0,
+      "score": 0.45
+     },
+     "walk": {
+      "shown": 0,
+      "done": 0,
+      "score": 0.4
+     }
+    },
+    "activity_order": [
+     "stretch",
+     "water",
+     "eyes",
+     "breathe",
+     "walk"
+    ],
+    "explore": null,
+    "rested": [],
+    "checkin_min": null,
+    "heavy_min": 300,
+    "insight": null
+   },
+   "pause_options": [
+    "stretch",
+    "breathe",
+    "water"
+   ]
+  }
+ },
+ {
+  "date": "2026-12-04",
+  "screen_min": 363,
+  "social_min": 122,
+  "sessions": [
+   43,
+   42,
+   73,
+   49,
+   11,
+   29,
+   27,
+   19,
+   21,
+   23
+  ],
+  "pickups": 92,
+  "late_night_min": 62,
+  "deadline": {
+   "name": "IA",
+   "days": 7,
+   "due": "Friday"
+  },
+  "offers": [
+   {
+    "key": "R3",
+    "outcome": "completed"
+   },
+   {
+    "key": "R3",
+    "outcome": "completed"
+   },
+   {
+    "key": "C1",
+    "outcome": "ignored"
+   },
+   {
+    "key": "stretch",
+    "where": "pause",
+    "outcome": "shown"
+   },
+   {
+    "key": "breathe",
+    "where": "pause",
+    "outcome": "shown"
+   },
+   {
+    "key": "water",
+    "where": "pause",
+    "outcome": "completed"
+   },
+   {
+    "key": "stretch",
+    "where": "pause",
+    "outcome": "shown"
+   },
+   {
+    "key": "breathe",
+    "where": "pause",
+    "outcome": "shown"
+   },
+   {
+    "key": "water",
+    "where": "pause",
+    "outcome": "completed"
+   }
+  ],
+  "pushes": [
+   {
+    "rule": "R3",
+    "time": "16:57",
+    "sent": true,
+    "why": "ok"
+   },
+   {
+    "rule": "R3",
+    "time": "21:01",
+    "sent": true,
+    "why": "ok"
+   },
+   {
+    "rule": "C1",
+    "time": "21:15",
+    "sent": true,
+    "why": "ok"
+   }
+  ],
+  "nudge_time": "21:15",
+  "_natural": 1300.240057143881,
+  "checkin_time": null,
+  "mood": null,
+  "break_done": false,
+  "any_done": true,
+  "pause": {
+   "shown": 2,
+   "swapped": 2,
+   "options": [
+    "stretch",
+    "breathe",
+    "water"
+   ]
+  },
+  "plan": null
+ },
+ {
+  "date": "2026-12-05",
+  "screen_min": 464,
+  "social_min": 153,
+  "sessions": [
+   74,
+   43,
+   57,
+   71,
+   14,
+   15,
+   21,
+   5,
+   5,
+   26
+  ],
+  "pickups": 81,
+  "late_night_min": 26,
+  "deadline": {
+   "name": "IA",
+   "days": 6,
+   "due": "Friday"
+  },
+  "offers": [
+   {
+    "key": "R3",
+    "outcome": "completed"
+   },
+   {
+    "key": "R3",
+    "outcome": "ignored"
+   },
+   {
+    "key": "C1",
+    "outcome": "completed"
+   },
+   {
+    "key": "focus",
+    "outcome": "completed"
+   },
+   {
+    "key": "winddown",
+    "outcome": "declined"
+   },
+   {
+    "key": "stretch",
+    "where": "pause",
+    "outcome": "completed"
+   },
+   {
+    "key": "breathe",
+    "where": "pause",
+    "outcome": "shown"
+   },
+   {
+    "key": "water",
+    "where": "pause",
+    "outcome": "shown"
+   }
+  ],
+  "pushes": [
+   {
+    "rule": "R3",
+    "time": "18:59",
+    "sent": true,
+    "why": "ok"
+   },
+   {
+    "rule": "R3",
+    "time": "20:48",
+    "sent": true,
+    "why": "ok"
+   },
+   {
+    "rule": "C1",
+    "time": "21:15",
+    "sent": true,
+    "why": "ok"
+   }
+  ],
+  "nudge_time": "21:15",
+  "_natural": 1335.797012984442,
+  "checkin_time": "22:16",
+  "mood": 4,
+  "break_done": false,
+  "any_done": true,
+  "pause": {
+   "shown": 1,
+   "swapped": 1,
+   "options": [
+    "stretch",
+    "breathe",
+    "water"
+   ]
+  },
+  "plan": {
+   "date": "2026-12-05",
+   "items": [
+    {
+     "rule": "R4",
+     "kind": "focus",
+     "time": 1340,
+     "length": 25,
+     "title": "No-scroll IA block",
+     "detail": "Social apps pause. Just your IA and a timer.",
+     "actions": [
+      "Start"
+     ]
+    },
+    {
+     "rule": "R5",
+     "kind": "winddown",
+     "time": 1365,
+     "title": "Wind-down",
+     "detail": "Phone on charger, an hour before sleep.",
+     "actions": []
+    }
+   ],
+   "why": "You logged 🙂 4/5 and 7h 44m on screens, 2h 33m of it social. You have an IA due Friday, so I kept one focus block.",
+   "learning_note": null,
+   "extras": {
+    "pause_apps_on": [
+     "Instagram",
+     "YouTube"
+    ],
+    "tip": [
+     "20-20-20 rule",
+     "You looked at screens for 40+ minutes straight 4 times today."
+    ],
+    "habit": "Phone outside the bedroom"
+   },
+   "trace": [
+    {
+     "rule": "S1",
+     "fired": false,
+     "reason": "needs mood 2 or lower on 3 check-ins in a row; saw 3, 4, 4"
+    },
+    {
+     "rule": "R1",
+     "fired": false,
+     "reason": "needs mood below 3 and over 2h 00m on screens; saw mood 4, 7h 44m"
+    },
+    {
+     "rule": "R2",
+     "fired": false,
+     "reason": "needs mood exactly 3 and over 5h 00m on screens; saw mood 4, 7h 44m"
+    },
+    {
+     "rule": "R4",
+     "fired": true,
+     "reason": "needs a deadline within 7 days and 25+ free minutes before wind-down; saw IA in 6 days, 25 free minutes"
+    },
+    {
+     "rule": "R6",
+     "fired": true,
+     "reason": "needs social time over your 30-min budget; saw 2h 33m"
+    },
+    {
+     "rule": "R5",
+     "fired": true,
+     "reason": "needs over 5h 00m on screens, late use on 3 of the last 5 nights, or your own cut-off; saw 7h 44m, 4 late nights"
+    },
+    {
+     "rule": "R9",
+     "fired": false,
+     "reason": "needs 80+ pickups and a study block tomorrow; saw 81 pickups, no study block tomorrow"
+    },
+    {
+     "rule": "R7",
+     "fired": true,
+     "reason": "needs 3+ sessions of 40+ minutes; saw 4"
+    },
+    {
+     "rule": "R8",
+     "fired": true,
+     "reason": "needs 30+ minutes after 11 pm on 3 of the last 5 nights; saw 4"
+    }
+   ],
+   "state": {
+    "learning_on": false,
+    "days_logged": 8,
+    "activity_scores": {
+     "stretch": {
+      "shown": 5,
+      "done": 4,
+      "score": 0.677
+     },
+     "water": {
+      "shown": 1,
+      "done": 1,
+      "score": 0.6
+     },
+     "eyes": {
+      "shown": 1,
+      "done": 1,
+      "score": 0.556
+     },
+     "breathe": {
+      "shown": 0,
+      "done": 0,
+      "score": 0.45
+     },
+     "walk": {
+      "shown": 0,
+      "done": 0,
+      "score": 0.4
+     }
+    },
+    "activity_order": [
+     "stretch",
+     "water",
+     "eyes",
+     "breathe",
+     "walk"
+    ],
+    "explore": null,
+    "rested": [],
+    "checkin_min": null,
+    "heavy_min": 300,
+    "insight": null
+   },
+   "pause_options": [
+    "stretch",
+    "breathe",
+    "water"
+   ]
+  }
+ },
+ {
+  "date": "2026-12-06",
+  "screen_min": 487,
+  "social_min": 139,
+  "sessions": [
+   71,
+   48,
+   67,
+   33,
+   18,
+   25,
+   22,
+   24,
+   19
+  ],
+  "pickups": 84,
+  "late_night_min": 26,
+  "deadline": {
+   "name": "IA",
+   "days": 5,
+   "due": "Friday"
+  },
+  "offers": [
+   {
+    "key": "C1",
+    "outcome": "completed"
+   },
+   {
+    "key": "break",
+    "outcome": "completed"
+   },
+   {
+    "key": "stretch",
+    "where": "break",
+    "slot": "main",
+    "outcome": "completed"
+   },
+   {
+    "key": "focus",
+    "outcome": "completed"
+   },
+   {
+    "key": "winddown",
+    "outcome": "completed"
+   },
+   {
+    "key": "stretch",
+    "where": "pause",
+    "outcome": "shown"
+   },
+   {
+    "key": "breathe",
+    "where": "pause",
+    "outcome": "shown"
+   },
+   {
+    "key": "water",
+    "where": "pause",
+    "outcome": "shown"
+   }
+  ],
+  "pushes": [
+   {
+    "rule": "C1",
+    "time": "21:15",
+    "sent": true,
+    "why": "ok"
+   }
+  ],
+  "nudge_time": "21:15",
+  "_natural": 1321.6072791803965,
+  "checkin_time": "22:02",
+  "mood": 3,
+  "break_done": true,
+  "any_done": true,
+  "pause": {
+   "shown": 1,
+   "swapped": 0,
+   "options": [
+    "stretch",
+    "breathe",
+    "water"
+   ]
+  },
+  "plan": {
+   "date": "2026-12-06",
+   "items": [
+    {
+     "rule": "R2",
+     "kind": "break",
+     "time": 1325,
+     "length": 5,
+     "title": "5-minute stretch",
+     "activities": [
+      "stretch"
+     ],
+     "new_idea": null,
+     "detail": "Stand up and stretch your back",
+     "actions": [
+      "Start break",
+      "Not now"
+     ]
+    },
+    {
+     "rule": "R4",
+     "kind": "focus",
+     "time": 1330,
+     "length": 35,
+     "title": "No-scroll IA block",
+     "detail": "Social apps pause. Just your IA and a timer.",
+     "actions": [
+      "Start"
+     ]
+    },
+    {
+     "rule": "R5",
+     "kind": "winddown",
+     "time": 1365,
+     "title": "Wind-down",
+     "detail": "Phone on charger, an hour before sleep.",
+     "actions": []
+    }
+   ],
+   "why": "You logged 😐 3/5 and 8h 07m on screens, 2h 19m of it social. It's a busier screen day than usual for you, so one short break. You have an IA due Friday, so I kept one focus block.",
+   "learning_note": "Learning your patterns: ideas are in the starting order for now.",
+   "extras": {
+    "pause_apps_on": [
+     "Instagram",
+     "YouTube"
+    ],
+    "digest": "Group chats arrive together twice during tomorrow's study block.",
+    "tip": [
+     "20-20-20 rule",
+     "You looked at screens for 40+ minutes straight 3 times today."
+    ],
+    "habit": "Phone outside the bedroom"
+   },
+   "trace": [
+    {
+     "rule": "S1",
+     "fired": false,
+     "reason": "needs mood 2 or lower on 3 check-ins in a row; saw 4, 4, 3"
+    },
+    {
+     "rule": "R1",
+     "fired": false,
+     "reason": "needs mood below 3 and over 2h 00m on screens; saw mood 3, 8h 07m"
+    },
+    {
+     "rule": "R2",
+     "fired": true,
+     "reason": "needs mood exactly 3 and over 5h 00m on screens; saw mood 3, 8h 07m"
+    },
+    {
+     "rule": "R4",
+     "fired": true,
+     "reason": "needs a deadline within 7 days and 25+ free minutes before wind-down; saw IA in 5 days, 35 free minutes"
+    },
+    {
+     "rule": "R6",
+     "fired": true,
+     "reason": "needs social time over your 30-min budget; saw 2h 19m"
+    },
+    {
+     "rule": "R5",
+     "fired": true,
+     "reason": "needs over 5h 00m on screens, late use on 3 of the last 5 nights, or your own cut-off; saw 8h 07m, 3 late nights"
+    },
+    {
+     "rule": "R9",
+     "fired": true,
+     "reason": "needs 80+ pickups and a study block tomorrow; saw 84 pickups, a study block tomorrow"
+    },
+    {
+     "rule": "R7",
+     "fired": true,
+     "reason": "needs 3+ sessions of 40+ minutes; saw 3"
+    },
+    {
+     "rule": "R8",
+     "fired": true,
+     "reason": "needs 30+ minutes after 11 pm on 3 of the last 5 nights; saw 3"
+    }
+   ],
+   "state": {
+    "learning_on": false,
+    "days_logged": 9,
+    "activity_scores": {
+     "stretch": {
+      "shown": 5,
+      "done": 4,
+      "score": 0.677
+     },
+     "water": {
+      "shown": 1,
+      "done": 1,
+      "score": 0.6
+     },
+     "eyes": {
+      "shown": 1,
+      "done": 1,
+      "score": 0.556
+     },
+     "breathe": {
+      "shown": 0,
+      "done": 0,
+      "score": 0.45
+     },
+     "walk": {
+      "shown": 0,
+      "done": 0,
+      "score": 0.4
+     }
+    },
+    "activity_order": [
+     "stretch",
+     "water",
+     "eyes",
+     "breathe",
+     "walk"
+    ],
+    "explore": null,
+    "rested": [],
+    "checkin_min": null,
+    "heavy_min": 300,
+    "insight": null
+   },
+   "pause_options": [
+    "stretch",
+    "breathe",
+    "water"
+   ]
+  }
+ },
+ {
+  "date": "2026-12-07",
+  "screen_min": 380,
+  "social_min": 125,
+  "sessions": [
+   50,
+   44,
+   41,
+   25,
+   18,
+   12
+  ],
+  "pickups": 96,
+  "late_night_min": 35,
+  "deadline": {
+   "name": "IA",
+   "days": 4,
+   "due": "Friday"
+  },
+  "offers": [
+   {
+    "key": "R3",
+    "outcome": "ignored"
+   },
+   {
+    "key": "C1",
+    "outcome": "ignored"
+   },
+   {
+    "key": "break",
+    "outcome": "completed"
+   },
+   {
+    "key": "stretch",
+    "where": "break",
+    "slot": "main",
+    "outcome": "completed"
+   },
+   {
+    "key": "water",
+    "where": "break",
+    "slot": "main",
+    "outcome": "completed"
+   },
+   {
+    "key": "eyes",
+    "where": "break",
+    "slot": "main",
+    "outcome": "completed"
+   },
+   {
+    "key": "focus",
+    "outcome": "completed"
+   },
+   {
+    "key": "winddown",
+    "outcome": "completed"
+   },
+   {
+    "key": "stretch",
+    "where": "pause",
+    "outcome": "shown"
+   },
+   {
+    "key": "breathe",
+    "where": "pause",
+    "outcome": "shown"
+   },
+   {
+    "key": "water",
+    "where": "pause",
+    "outcome": "shown"
+   },
+   {
+    "key": "stretch",
+    "where": "pause",
+    "outcome": "completed"
+   },
+   {
+    "key": "breathe",
+    "where": "pause",
+    "outcome": "shown"
+   },
+   {
+    "key": "water",
+    "where": "pause",
+    "outcome": "shown"
+   }
+  ],
+  "pushes": [
+   {
+    "rule": "R3",
+    "time": "21:16",
+    "sent": true,
+    "why": "ok"
+   },
+   {
+    "rule": "C1",
+    "time": "21:15",
+    "sent": true,
+    "why": "ok"
+   }
+  ],
+  "nudge_time": "21:15",
+  "_natural": 1301,
+  "checkin_time": "21:41",
+  "mood": 2,
+  "tags": [
+   "Stressed",
+   "Tired"
+  ],
+  "break_done": true,
+  "any_done": true,
+  "pause": {
+   "shown": 2,
+   "swapped": 1,
+   "options": [
+    "stretch",
+    "breathe",
+    "water"
+   ]
+  },
+  "plan": {
+   "date": "2026-12-07",
+   "items": [
+    {
+     "rule": "R1",
+     "kind": "break",
+     "time": 1305,
+     "length": 20,
+     "title": "Phone-free break",
+     "activities": [
+      "stretch",
+      "water",
+      "eyes"
+     ],
+     "new_idea": null,
+     "detail": "Stand up and stretch your back, Refill your water bottle, Look at something 20 feet away",
+     "actions": [
+      "Start break",
+      "Not now"
+     ]
+    },
+    {
+     "rule": "R4",
+     "kind": "focus",
+     "time": 1325,
+     "length": 40,
+     "title": "No-scroll IA block",
+     "detail": "Social apps pause. Just your IA and a timer.",
+     "actions": [
+      "Start"
+     ]
+    },
+    {
+     "rule": "R5",
+     "kind": "winddown",
+     "time": 1365,
+     "title": "Wind-down",
+     "detail": "Phone on charger, an hour before sleep.",
+     "actions": []
+    }
+   ],
+   "why": "You logged 😕 2/5 and 6h 20m on screens, 2h 05m of it social. When mood is low and screen time is high, a real break helps more than another scroll. You have an IA due Friday, so I kept one focus block.",
+   "learning_note": "Learning your patterns: ideas are in the starting order for now.",
+   "extras": {
+    "pause_apps_on": [
+     "Instagram",
+     "YouTube"
+    ],
+    "digest": "Group chats arrive together twice during tomorrow's study block.",
+    "tip": [
+     "20-20-20 rule",
+     "You looked at screens for 40+ minutes straight 3 times today."
+    ],
+    "habit": "Phone outside the bedroom"
+   },
+   "trace": [
+    {
+     "rule": "S1",
+     "fired": false,
+     "reason": "needs mood 2 or lower on 3 check-ins in a row; saw 4, 3, 2"
+    },
+    {
+     "rule": "R1",
+     "fired": true,
+     "reason": "needs mood below 3 and over 2h 00m on screens; saw mood 2, 6h 20m"
+    },
+    {
+     "rule": "R2",
+     "fired": false,
+     "reason": "skipped: R1 already gives a longer break"
+    },
+    {
+     "rule": "R4",
+     "fired": true,
+     "reason": "needs a deadline within 7 days and 25+ free minutes before wind-down; saw IA in 4 days, 40 free minutes"
+    },
+    {
+     "rule": "R6",
+     "fired": true,
+     "reason": "needs social time over your 30-min budget; saw 2h 05m"
+    },
+    {
+     "rule": "R5",
+     "fired": true,
+     "reason": "needs over 5h 00m on screens, late use on 3 of the last 5 nights, or your own cut-off; saw 6h 20m, 3 late nights"
+    },
+    {
+     "rule": "R9",
+     "fired": true,
+     "reason": "needs 80+ pickups and a study block tomorrow; saw 96 pickups, a study block tomorrow"
+    },
+    {
+     "rule": "R7",
+     "fired": true,
+     "reason": "needs 3+ sessions of 40+ minutes; saw 3"
+    },
+    {
+     "rule": "R8",
+     "fired": true,
+     "reason": "needs 30+ minutes after 11 pm on 3 of the last 5 nights; saw 3"
+    }
+   ],
+   "state": {
+    "learning_on": false,
+    "days_logged": 10,
+    "activity_scores": {
+     "stretch": {
+      "shown": 6,
+      "done": 5,
+      "score": 0.7
+     },
+     "water": {
+      "shown": 1,
+      "done": 1,
+      "score": 0.6
+     },
+     "eyes": {
+      "shown": 1,
+      "done": 1,
+      "score": 0.556
+     },
+     "breathe": {
+      "shown": 0,
+      "done": 0,
+      "score": 0.45
+     },
+     "walk": {
+      "shown": 0,
+      "done": 0,
+      "score": 0.4
+     }
+    },
+    "activity_order": [
+     "stretch",
+     "water",
+     "eyes",
+     "breathe",
+     "walk"
+    ],
+    "explore": null,
+    "rested": [],
+    "checkin_min": null,
+    "heavy_min": 300,
+    "insight": null
+   },
+   "pause_options": [
+    "stretch",
+    "breathe",
+    "water"
+   ]
+  }
+ }
+]

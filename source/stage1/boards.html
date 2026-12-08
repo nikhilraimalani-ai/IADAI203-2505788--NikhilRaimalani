@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+:root{--ink:#1C1F3B;--muted:#585C78;--line:#ECE6DA;--bg:#FAF6EE;--lav:#B4B3F2;--lavd:#4547B8;--lavl:#ECECFC;--blue:#9EC3E8;--bluel:#E5EFF8;--blued:#255480;--sage:#9CC7AE;--sagel:#E4F0E6;--saged:#2D6A4F;--peach:#F2BE95;--peachl:#FCEBDD;--peachd:#9C4A1F;--sun:#F3D27E;--rose:#F0B9C4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;color:var(--ink);background:#fff}
+.board{width:1920px;background:var(--bg);padding:64px 72px 72px;position:relative;margin-bottom:40px}
+.kicker{font-size:15px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--lavd)}
+h1{font-family:'Lora',serif;font-weight:600;font-size:46px;line-height:1.1;margin:10px 0 8px;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--lavd);font-weight:500}
+.lede{font-size:20px;color:var(--muted);max-width:1100px;line-height:1.5}
+.head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:40px}
+.tag{white-space:nowrap;font-size:14px;color:var(--muted);background:#fff;border:1px solid var(--line);padding:8px 14px;border-radius:99px}
+.card{background:#fff;border-radius:24px;padding:28px;box-shadow:0 1px 0 rgba(38,34,63,.04),0 10px 30px rgba(94,72,181,.06)}
+h2{font-family:'Lora',serif;font-size:28px;font-weight:600;margin-bottom:6px}
+h3{font-size:18px;font-weight:700;margin-bottom:6px}
+.src{font-size:12.5px;color:#8C8B9F;margin-top:10px;line-height:1.4}
+.small{font-size:14px;line-height:1.5;color:var(--muted)}
+p{line-height:1.5}
+.grid{display:grid;gap:24px}
+.pill{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:99px}
+.so{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--lavl);font-size:14.5px;line-height:1.45}
+.so b{color:var(--lavd)}
+/* stats */
+.stat .n{font-family:'Lora',serif;font-size:64px;font-weight:600;line-height:1;letter-spacing:-.02em}
+.stat .n small{font-size:28px}
+.stat .d{font-size:16px;line-height:1.45;margin-top:10px}
+/* pulls */
+.pull{display:flex;gap:18px;align-items:flex-start}
+.pull .ic{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font-size:28px;flex:none}
+/* table matrix */
+table.mx{width:100%;border-collapse:separate;border-spacing:0;font-size:14.5px;line-height:1.45}
+table.mx th{text-align:left;font-size:15px;padding:16px 16px;background:#fff;position:relative}
+table.mx td{padding:14px 16px;border-top:1px solid var(--line);vertical-align:top;background:#fff}
+table.mx td.rl{font-weight:700;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.06em;width:170px;background:#FCFAF5}
+table.mx tr:first-child th:first-child{border-top-left-radius:24px}
+table.mx tr:first-child th:last-child{border-top-right-radius:24px}
+table.mx tr:last-child td:first-child{border-bottom-left-radius:24px}
+table.mx tr:last-child td:last-child{border-bottom-right-radius:24px}
+.appname{display:flex;align-items:center;gap:10px}
+.appic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:19px}
+.take{color:var(--saged);font-weight:600}.avoid{color:#A0453A;font-weight:600}
+.stars{letter-spacing:2px;color:var(--lavd)}
+/* personas */
+.persona{display:flex;flex-direction:column;gap:18px}
+.ptop{display:flex;gap:18px;align-items:center}
+.av{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;position:relative;flex:none}
+.av span{font-family:'Lora',serif;font-size:36px;font-weight:600;color:#fff}
+.av i{position:absolute;right:-4px;bottom:-4px;width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal;font-size:20px;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+.arch{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.pname{font-family:'Lora',serif;font-size:30px;font-weight:600}
+.meta{font-size:15px;color:var(--muted)}
+.quote{font-family:'Lora',serif;font-style:italic;font-size:19px;line-height:1.45;padding:16px 20px;border-radius:16px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;font-size:14px;line-height:1.45}
+.facts b{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px}
+.meter .bar{flex:1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:99px}
+.emp{display:grid;grid-template-columns:1fr 1fr;border-radius:18px;overflow:hidden}
+.emp div{padding:14px 16px;font-size:13.5px;line-height:1.45;min-height:112px}
+.emp b{display:block;font-size:11.5px;letter-spacing:.12em;margin-bottom:5px}
+.must{border:2px dashed var(--lav);border-radius:16px;padding:14px 16px;font-size:14.5px;line-height:1.45}
+/* journeys */
+.jrow{display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:stretch}
+.jwho{display:flex;flex-direction:column;justify-content:center;gap:8px}
+/* define */
+.why{display:flex;align-items:center;gap:16px;padding:14px 18px;border-radius:16px;background:#fff;font-size:16px;line-height:1.4}
+.why .q{font-family:'Lora',serif;font-weight:600;font-size:18px;color:var(--lavd);width:86px;flex:none}
+.prin{display:flex;gap:14px;align-items:flex-start}
+.prin .num{font-family:'Lora',serif;font-size:30px;font-weight:600;color:var(--lav);width:34px;flex:none;line-height:1}
+.prin h3{margin-bottom:3px}
+/* mood */
+.sw{border-radius:20px;height:190px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;color:var(--ink)}
+.sw b{font-size:16px}.sw span{font-size:13px;opacity:.8}
+.word{font-family:'Lora',serif;font-style:italic;font-size:26px;padding:8px 18px;border-radius:99px;background:#fff;display:inline-block;margin:0 8px 10px 0}
+.tile{border-radius:24px;overflow:hidden;position:relative}
+.tile .cap{position:absolute;left:16px;bottom:14px;font-size:13px;font-weight:700;background:rgba(255,255,255,.85);padding:6px 10px;border-radius:99px}
+.no{display:flex;gap:10px;align-items:center;font-size:15px;padding:10px 0;border-bottom:1px solid var(--line)}
+.no:last-child{border:none}
+.no s{color:#A0453A;text-decoration:none}
+/* behaviour */
+.model{display:flex;flex-direction:column;gap:12px}
+.lesson{font-size:14.5px;line-height:1.45;background:var(--sagel);border-radius:14px;padding:12px 14px}
+.lesson b{color:var(--saged)}
+.foot{margin-top:36px;display:flex;justify-content:space-between;font-size:13px;color:#8C8B9F}
+</style></head>
+<body>
+
+<!-- =========================================================
+     BOARD 1 · RESEARCH OVERVIEW
+========================================================== -->
+<section class="board" id="b1">
+  <div class="head">
+    <div><div class="kicker">Stage 1 · Empathize · Secondary research</div>
+      <h1>Why students can't put the phone down, <em>and what actually helps</em></h1>
+      <p class="lede">What I found in WHO, OECD, NCERT and peer-reviewed studies, grouped into four questions. Each finding ends with what it means for MindPatch.</p></div>
+    <div class="tag">MindPatch · Stage 1 · Board 1/7</div>
+  </div>
+
+  <h2 style="margin-bottom:16px">1 · How big is the problem?</h2>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:40px">
+    <div class="card stat"><div class="n" style="color:var(--lavd)">7→11<small>%</small></div><div class="d">of 11–15 year-olds showed <b>problematic social media use</b>, 2018→2022 (girls 13%, boys 9%)</div><div class="src">WHO Europe HBSC, ~280,000 students, 44 countries (2024)</div></div>
+    <div class="card stat"><div class="n" style="color:var(--blued)">237</div><div class="d">notifications a day for <b>half of teens</b>. Median of 51 phone pick-ups a day</div><div class="src">Common Sense Media, tracked phones of 203 students aged 11–17 (2023)</div></div>
+    <div class="card stat"><div class="n" style="color:var(--peachd)">81<small>%</small></div><div class="d">of Indian students say <b>studies, exams and results</b> cause them anxiety</div><div class="src">NCERT Manodarpan survey, 3.79 lakh students, Classes 6–12 (2022)</div></div>
+    <div class="card stat"><div class="n" style="color:var(--saged)">65<small>%</small></div><div class="d">of 15-year-olds get <b>distracted by devices</b> in maths class. Distraction by others' devices = 15 points lower in maths</div><div class="src">OECD PISA 2022</div></div>
+  </div>
+
+  <div class="grid" style="grid-template-columns:1.25fr 1fr;gap:28px">
+    <div>
+      <h2 style="margin-bottom:16px">2 · Why does it happen? The four pulls</h2>
+      <div class="grid" style="grid-template-columns:1fr 1fr">
+        <div class="card pull"><div class="ic" style="background:var(--lavl)">🔔</div><div><h3>Interruptions</h3><p class="small">Attention on one screen fell from 2.5 min (2004) to <b>47 seconds</b>. About half of interruptions are self-made.</p><div class="src">Mark, <i>Attention Span</i> (2023)</div></div></div>
+        <div class="card pull"><div class="ic" style="background:var(--bluel)">🪝</div><div><h3>Designed to hook</h3><p class="small">Trigger, action, <b>variable reward</b>, investment. Over time the trigger moves from a notification to a feeling (boredom, stress).</p><div class="src">Eyal, <i>Hooked</i> (2014)</div></div></div>
+        <div class="card pull"><div class="ic" style="background:var(--sagel)">🌙</div><div><h3>Night use eats sleep</h3><p class="small">Phone use <b>around bedtime</b>, not total time, was linked to shorter sleep. Sleep partly explains the mental-health link.</p><div class="src">Scottish Govt review (2020); Dibben et al. (2023)</div></div></div>
+        <div class="card pull"><div class="ic" style="background:var(--peachl)">🔁</div><div><h3>Stress → escape → guilt</h3><p class="small">Exam stress pushes students toward the phone for relief. The work stays undone, so stress grows.</p><div class="src">NCERT (2022); Saleem &amp; Jan (2024)</div></div></div>
+      </div>
+      <div class="so"><b>So MindPatch should</b> act at the <i>moment</i> of stress, late at night and during study time, and offer something easier than opening the app.</div>
+    </div>
+    <div>
+      <h2 style="margin-bottom:16px">3 · The counter-evidence</h2>
+      <div class="card" style="display:flex;gap:24px;align-items:center">
+        <svg width="360" height="245" viewBox="0 0 250 170" style="flex:none">
+          <line x1="30" y1="140" x2="240" y2="140" stroke="#D6D2E3" stroke-width="2"/><line x1="30" y1="10" x2="30" y2="140" stroke="#D6D2E3" stroke-width="2"/>
+          <path d="M30 110 C 70 40, 110 30, 140 45 S 210 110, 240 128" fill="none" stroke="#4547B8" stroke-width="4" stroke-linecap="round"/>
+          <rect x="75" y="20" width="70" height="120" fill="#9CC7AE" opacity=".25" rx="6"/>
+          <text x="110" y="16" font-size="12" text-anchor="middle" fill="#2D6A4F" font-weight="700">"just right"</text>
+          <text x="135" y="160" font-size="12" text-anchor="middle" fill="#585C78">screen time →</text>
+          <text x="14" y="80" font-size="12" fill="#585C78" transform="rotate(-90 14 80)" text-anchor="middle">wellbeing</text>
+        </svg>
+        <div><h3>The "Goldilocks" curve</h3><p class="small">In 120,115 teens, wellbeing <b>rose</b> with moderate use and fell only after that. Even heavy use explained ≤1% of wellbeing. Self-reported screen time matches real use only weakly (r ≈ .20).</p><div class="src">Przybylski &amp; Weinstein (2017); Odgers &amp; Jensen (2020)</div></div>
+      </div>
+      <div class="so" style="background:var(--peachl)"><b style="color:var(--peachd)">So MindPatch should</b> never shame a total number of hours. Track <i>when</i> and <i>how you feel</i>, and sync real usage instead of asking for guesses.</div>
+    </div>
+  </div>
+
+  <h2 style="margin:40px 0 16px">4 · What has been tested and works</h2>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card"><span class="pill" style="background:var(--lavl);color:var(--lavd)">RCT · 143 students · 3 wks</span><h3 style="margin-top:12px">Limit social media to ~30 min/day</h3><p class="small">Lower loneliness and depression. Both groups had less anxiety and FOMO, just from tracking their use.</p><div class="src">Hunt et al. (2018), <i>J. Soc. Clin. Psych.</i></div><div class="lesson" style="margin-top:12px"><b>Lesson:</b> small, specific limits + self-monitoring</div></div>
+    <div class="card"><span class="pill" style="background:var(--bluel);color:var(--blued)">RCT · 154 adults · 1 wk</span><h3 style="margin-top:12px">One-week social media break</h3><p class="small">Better wellbeing, and less depression and anxiety, after one week. Instagram use: 222 → 10 min/week.</p><div class="src">Lambert et al. (2022), <i>Cyberpsych. Behav. Soc. Netw.</i></div><div class="lesson" style="margin-top:12px"><b>Lesson:</b> short, time-boxed breaks</div></div>
+    <div class="card"><span class="pill" style="background:var(--sagel);color:var(--saged)">Field study · PNAS 2023</span><h3 style="margin-top:12px">"one sec": a pause before opening</h3><p class="small">The <b>option to back out</b> worked best and the delay helped. <b>The reflection message alone had no effect.</b></p><div class="src">Grüning, Riedel &amp; Lorenz-Spreen (2023)</div><div class="lesson" style="margin-top:12px"><b>Lesson:</b> friction + a real alternative, not a lecture</div></div>
+    <div class="card"><span class="pill" style="background:var(--peachl);color:var(--peachd)">Usage data · 93 apps</span><h3 style="margin-top:12px">Why wellness apps fail</h3><p class="small">A median of only <b>3.9%</b> of users were still active after 15 days, and <b>3.3%</b> after 30 days.</p><div class="src">Baumel et al. (2019), <i>JMIR</i></div><div class="lesson" style="margin-top:12px"><b>Lesson:</b> keep it light, under 1 minute a day</div></div>
+  </div>
+  <div class="foot"><span>Full citations: docs/01-empathize-and-define.md</span><span>MindPatch · Critical &amp; Creative Thinking · Stage 1</span></div>
+</section>
+
+<!-- =========================================================
+     BOARD 2 · BEHAVIOUR SCIENCE
+========================================================== -->
+<section class="board" id="b2">
+  <div class="head">
+    <div><div class="kicker">Stage 1 · Behavioural science</div>
+      <h1>How MindPatch will change behaviour, <em>without being another hook</em></h1>
+      <p class="lede">The brief asks for nudging, positive reinforcement and habit loops. Each card below shows the model, what the research says, and the rule it creates for MindPatch.</p></div>
+    <div class="tag">MindPatch · Stage 1 · Board 2/7</div>
+  </div>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+    <div class="card model">
+      <span class="pill" style="background:var(--lavl);color:var(--lavd);align-self:flex-start">Fogg Behaviour Model</span>
+      <svg viewBox="0 0 480 230" width="100%"><line x1="50" y1="200" x2="460" y2="200" stroke="#D6D2E3" stroke-width="2"/><line x1="50" y1="15" x2="50" y2="200" stroke="#D6D2E3" stroke-width="2"/>
+        <path d="M60 25 C 120 150, 260 185, 455 190" fill="none" stroke="#4547B8" stroke-width="3.5" stroke-dasharray="7 6"/>
+        <text x="330" y="180" font-size="13" fill="#4547B8" font-weight="700">action line</text>
+        <circle cx="390" cy="95" r="10" fill="#2D6A4F"/><text x="300" y="80" font-size="13" fill="#2D6A4F" font-weight="700">tiny + prompted = happens</text>
+        <circle cx="120" cy="175" r="10" fill="#C2643A"/><text x="138" y="172" font-size="13" fill="#A0453A" font-weight="700" text-anchor="start">hard + low motivation = fails</text>
+        <text x="255" y="225" font-size="12" fill="#585C78" text-anchor="middle">ability (easy →)</text><text x="20" y="110" font-size="12" fill="#585C78" transform="rotate(-90 20 110)" text-anchor="middle">motivation</text></svg>
+      <h3>B = Motivation × Ability × Prompt</h3>
+      <p class="small">A behaviour happens when all three come together. If the action is very easy, little motivation is needed.</p>
+      <div class="lesson"><b>MindPatch rule:</b> every action is tiny (10-second mood log, 5-minute break), and prompts arrive only when the student is free.</div>
+    </div>
+    <div class="card model">
+      <span class="pill" style="background:var(--bluel);color:var(--blued);align-self:flex-start">Hook Model, used differently</span>
+      <svg viewBox="0 0 480 230" width="100%">
+        <g font-size="14" font-weight="700" text-anchor="middle">
+          <circle cx="240" cy="115" r="82" fill="none" stroke="#E7E2F3" stroke-width="22"/>
+          <path d="M240 33 A82 82 0 0 1 322 115" fill="none" stroke="#9EC3E8" stroke-width="22"/>
+          <path d="M322 115 A82 82 0 0 1 240 197" fill="none" stroke="#B4B3F2" stroke-width="22"/>
+          <path d="M240 197 A82 82 0 0 1 158 115" fill="none" stroke="#EAE7F2" stroke-width="22" stroke-dasharray="6 5"/>
+          <path d="M158 115 A82 82 0 0 1 240 33" fill="none" stroke="#9CC7AE" stroke-width="22"/>
+          <text x="360" y="45" fill="#255480">1 Trigger</text><text x="388" y="62" font-size="11.5" font-weight="500" fill="#585C78">mood check-in</text>
+          <text x="385" y="185" fill="#4547B8">2 Action</text><text x="395" y="202" font-size="11.5" font-weight="500" fill="#585C78">take a break</text>
+          <text x="95" y="185" fill="#A0453A"><tspan text-decoration="line-through">3 Variable reward</tspan></text><text x="95" y="202" font-size="11.5" font-weight="500" fill="#585C78">predictable, calm reward</text>
+          <text x="100" y="45" fill="#2D6A4F">4 Investment</text><text x="100" y="62" font-size="11.5" font-weight="500" fill="#585C78">plant grows, insights</text>
+          <text x="240" y="112" font-size="15" fill="#1C1F3B">no feed</text><text x="240" y="132" font-size="12" font-weight="500" fill="#585C78">clear end</text></g></svg>
+      <h3>Trigger → Action → Reward → Investment</h3>
+      <p class="small">Social apps hook users with unpredictable rewards (the feed). The same loop can build good habits if the slot machine is removed.</p>
+      <div class="lesson"><b>MindPatch rule:</b> keep the trigger and investment steps, drop the variable reward. No feed and no randomness. Every session ends.</div>
+    </div>
+    <div class="card model">
+      <span class="pill" style="background:var(--sagel);color:var(--saged);align-self:flex-start">Habit formation + streaks</span>
+      <svg viewBox="0 0 480 230" width="100%"><line x1="40" y1="195" x2="460" y2="195" stroke="#D6D2E3" stroke-width="2"/>
+        <path d="M40 190 C 120 110, 200 70, 300 58 S 430 50, 460 50" fill="none" stroke="#2D6A4F" stroke-width="4"/>
+        <circle cx="200" cy="77" r="7" fill="#fff" stroke="#2D6A4F" stroke-width="3"/><text x="205" y="105" font-size="12" fill="#2D6A4F" font-weight="700">missed 1 day: barely matters</text>
+        <line x1="300" y1="58" x2="300" y2="195" stroke="#9CC7AE" stroke-dasharray="4 4"/><text x="300" y="215" font-size="13" fill="#2D6A4F" font-weight="700" text-anchor="middle">~66 days</text>
+        <text x="250" y="30" font-size="12" fill="#585C78" text-anchor="middle">how automatic the habit feels</text></svg>
+      <h3>66 days, and one slip is fine</h3>
+      <p class="small">Lally (2010): a new habit took <b>66 days</b> on average (18–254) to become automatic, and <b>one missed day didn't matter</b>. Silverman &amp; Barasch (2023): showing a <b>broken</b> streak makes people disengage.</p>
+      <div class="lesson"><b>MindPatch rule:</b> progress pauses, it never resets. Show "12 of the last 14 days", never "streak lost".</div>
+    </div>
+  </div>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:24px">
+    <div class="card"><span class="pill" style="background:var(--peachl);color:var(--peachd)">Nudge theory</span><h3 style="margin-top:12px">Steer, don't ban</h3><p class="small">A nudge changes how choices are presented without forbidding any option (Thaler &amp; Sunstein, 2008). The one sec study showed that friction with an easy exit beats both hard blocks and plain messages.</p><div class="lesson" style="margin-top:12px"><b>MindPatch rule:</b> good defaults (a suggested wind-down time), a short pause before risky apps at night, and the user always decides.</div></div>
+    <div class="card"><span class="pill" style="background:var(--lavl);color:var(--lavd)">Positive reinforcement</span><h3 style="margin-top:12px">Reward right after the action</h3><p class="small">Rewards strengthen a behaviour most when they come immediately. Forest's withering tree adds guilt, which my personas say makes them quit.</p><div class="lesson" style="margin-top:12px"><b>MindPatch rule:</b> an instant small reward (the plant grows a leaf) and a kind weekly summary. No punishment.</div></div>
+    <div class="card"><span class="pill" style="background:var(--bluel);color:var(--blued)">Self-monitoring</span><h3 style="margin-top:12px">Seeing your pattern helps</h3><p class="small">In Hunt et al. (2018), even the control group felt less anxious just from tracking their use. Feedback works when it's simple and personal.</p><div class="lesson" style="margin-top:12px"><b>MindPatch rule:</b> one weekly insight that connects mood and phone use, e.g. "better mood on days with an evening break".</div></div>
+  </div>
+  <div class="foot"><span>Fogg (2009) · Eyal (2014) · Lally et al. (2010) · Silverman &amp; Barasch (2023) · Thaler &amp; Sunstein (2008) · Hunt et al. (2018) · Grüning et al. (2023)</span><span>MindPatch · Stage 1</span></div>
+</section>
+
+<!-- =========================================================
+     BOARD 3 · APP EVALUATION
+========================================================== -->
+<section class="board" id="b3">
+  <div class="head">
+    <div><div class="kicker">Stage 1 · Existing app analysis</div>
+      <h1>What existing apps get right, <em>and the gap they leave</em></h1>
+      <p class="lede">The three apps named in the brief, plus two that target phone use directly. I compared them on how they keep users engaged, the evidence behind them, and what fails for students.</p></div>
+    <div class="tag">MindPatch · Stage 1 · Board 3/7</div>
+  </div>
+  <table class="mx">
+    <tr><th></th>
+      <th><div class="appname"><div class="appic" style="background:#FFE2CF">🧡</div>Headspace</div></th>
+      <th><div class="appname"><div class="appic" style="background:#DDF2E6">🌳</div>Forest</div></th>
+      <th><div class="appname"><div class="appic" style="background:#E3E4FB">📓</div>Reflectly</div></th>
+      <th><div class="appname"><div class="appic" style="background:#E7F0FA">⏸️</div>one sec</div></th>
+      <th><div class="appname"><div class="appic" style="background:#EEE">📊</div>Digital Wellbeing / Screen Time</div></th></tr>
+    <tr><td class="rl">Purpose</td><td>Guided meditation, sleep and focus audio</td><td>Focus timer: a tree grows while you stay off the phone</td><td>AI-prompted journal and mood tracker</td><td>Adds a pause before you open apps you choose</td><td>Built-in usage stats, app timers, bedtime mode</td></tr>
+    <tr><td class="rl">How it engages</td><td>Daily reminders, courses, progress</td><td>Visual forest, coins, real trees planted, friends</td><td>Daily prompts, quotes, mood graphs</td><td>Friction + choice to back out</td><td>Reports and limits</td></tr>
+    <tr><td class="rl">Behaviour model</td><td>Prompt → easy action (Fogg)</td><td>Reward + <b>loss aversion</b> (tree withers)</td><td>Self-reflection, personal prompts</td><td>Nudge with friction</td><td>Self-monitoring only</td></tr>
+    <tr><td class="rl">Evidence</td><td>Several RCTs; benefits real but often small</td><td>Little formal research</td><td>Little formal research</td><td>Peer-reviewed field study (<i>PNAS</i> 2023)</td><td>Little research on the tools themselves</td></tr>
+    <tr><td class="rl">Cost in India</td><td>Most content needs a subscription: ₹159/month or ₹1,499/year (App Store)</td><td>Free with in-app purchases (paid on iOS)</td><td>Free basic; premium ≈ $9.99/month or $59.99/year</td><td>Free basic; premium tier</td><td>Free, built in</td></tr>
+    <tr><td class="rl">Fails students because</td><td>Too much to choose from; no link to phone habits; expensive</td><td>Punishes failure; only covers focus time; coins slow to earn</td><td>No link to screen use; repeated prompts; paywall</td><td>Friction only, no mood or stress support</td><td>Numbers without guidance; easy to ignore</td></tr>
+    <tr><td class="rl">What real users say</td><td>Users like the calm tone, but complain about surprise subscription charges after free trials</td><td>Students love the tree but say coins take too long to earn and a 120-min tree is "impossible"</td><td>Users like the prompts, but say they repeat and the yearly price feels high for a simple app</td><td>—</td><td>—</td></tr>
+    <tr><td class="rl">Mood ↔ phone ↔ schedule?</td><td>✕</td><td>✕</td><td>Mood only</td><td>✕</td><td>Phone only</td></tr>
+    <tr><td class="rl">MindPatch takes</td><td class="take">Calm visuals; short guided breaks</td><td class="take">Growth as a metaphor for progress</td><td class="take">Quick daily prompt; mood graph</td><td class="take">A pause plus an easy exit</td><td class="take">Real (synced) usage data</td></tr>
+    <tr><td class="rl">MindPatch avoids</td><td class="avoid">A huge content library</td><td class="avoid">Punishing a slip</td><td class="avoid">Paywalled core features</td><td class="avoid">Friction with no support</td><td class="avoid">Numbers without meaning</td></tr>
+  </table>
+  <div class="card" style="margin-top:28px;display:flex;align-items:center;gap:28px;background:var(--ink);color:#fff">
+    <div style="font-family:'Lora',serif;font-size:30px;font-weight:600;width:280px;flex:none">The gap</div>
+    <p style="font-size:20px;line-height:1.5">No app connects <b style="color:#C9CBFF">how I feel</b> + <b style="color:#BFDDF7">how I use my phone</b> + <b style="color:#BDE6D5">my study timetable</b>, then suggests <b>one small, well-timed action</b>. That's the space MindPatch is designed for.</p>
+  </div>
+  <div class="foot"><span>Sources: App Store listings (IN/US), Grüning et al. (2023), Yang et al. (2018), Lahtinen et al. (2023), app reviews</span><span>MindPatch · Stage 1</span></div>
+</section>
+
+<!-- =========================================================
+     BOARD 4 · PERSONAS + EMPATHY MAPS
+========================================================== -->
+<section class="board" id="b4">
+  <div class="head">
+    <div><div class="kicker">Stage 1 · Personas &amp; empathy maps</div>
+      <h1>Three students, <em>three different reasons</em> they reach for the phone</h1>
+      <p class="lede">Composite personas built from the research. Each one stands for a different pattern: the stress scroller, the night-time social gamer and the anxious checker.</p></div>
+    <div class="tag">MindPatch · Stage 1 · Board 4/7</div>
+  </div>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+    <!-- Aanya -->
+    <div class="card persona">
+      <div class="ptop"><div class="av" style="background:linear-gradient(135deg,#8D8FEA,#4547B8)"><span>A</span><i>📚</i></div>
+        <div><div class="arch" style="color:var(--lavd)">The stress scroller</div><div class="pname">Aanya Mehta, 16</div><div class="meta">IBDP Year 1 · Ahmedabad</div></div></div>
+      <div class="quote" style="background:var(--lavl)">"I open my phone to check one message and suddenly it's 40 minutes later and I feel worse."</div>
+      <div class="facts"><div><b>Screen time</b>~6.5 h on school days</div><div><b>Main apps</b>Instagram, YT Shorts, 3 group chats</div><div><b>Goal</b>Done by 11, asleep by midnight</div><div><b>Tried</b>Deleting Instagram; blockers (turned off)</div></div>
+      <div><div class="meter"><span style="width:110px">Stress</span><div class="bar"><i style="width:85%;background:var(--lavd)"></i></div></div>
+        <div class="meter" style="margin-top:6px"><span style="width:110px">Night use</span><div class="bar"><i style="width:70%;background:var(--lavd)"></i></div></div>
+        <div class="meter" style="margin-top:6px"><span style="width:110px">Checking urge</span><div class="bar"><i style="width:60%;background:var(--lavd)"></i></div></div></div>
+      <div class="emp">
+        <div style="background:var(--lavl)"><b style="color:var(--lavd)">SAYS</b>"Just one more video." "I'm so behind on my IA."</div>
+        <div style="background:var(--bluel)"><b style="color:var(--blued)">THINKS</b>"Everyone else is coping better than me."</div>
+        <div style="background:var(--sagel)"><b style="color:var(--saged)">DOES</b>Picks up the phone every 10–15 min while studying; scrolls in bed</div>
+        <div style="background:var(--peachl)"><b style="color:var(--peachd)">FEELS</b>Guilty, anxious about deadlines, tired</div>
+      </div>
+      <div class="must"><b>MindPatch must:</b> catch the stress moment, offer a real break, and protect her sleep.</div>
+    </div>
+    <!-- Rohan -->
+    <div class="card persona">
+      <div class="ptop"><div class="av" style="background:linear-gradient(135deg,#86BB9E,#2D6A4F)"><span>R</span><i>🎮</i></div>
+        <div><div class="arch" style="color:var(--saged)">The social gamer</div><div class="pname">Rohan Iyer, 19</div><div class="meta">1st-year B.Tech · hostel, Pune</div></div></div>
+      <div class="quote" style="background:var(--sagel)">"Gaming is how I talk to my friends. I don't want to quit. I just want to stop being exhausted."</div>
+      <div class="facts"><div><b>Screen time</b>~8 h, 3 h gaming</div><div><b>Peak</b>10 pm – 2 am with friends</div><div><b>Goal</b>7 h sleep, stay awake in class</div><div><b>Tried</b>Habit apps, quit after breaking a streak</div></div>
+      <div><div class="meter"><span style="width:110px">Stress</span><div class="bar"><i style="width:45%;background:var(--saged)"></i></div></div>
+        <div class="meter" style="margin-top:6px"><span style="width:110px">Night use</span><div class="bar"><i style="width:95%;background:var(--saged)"></i></div></div>
+        <div class="meter" style="margin-top:6px"><span style="width:110px">Checking urge</span><div class="bar"><i style="width:35%;background:var(--saged)"></i></div></div></div>
+      <div class="emp">
+        <div style="background:var(--lavl)"><b style="color:var(--lavd)">SAYS</b>"It's how I unwind." "I'll sleep after this match."</div>
+        <div style="background:var(--bluel)"><b style="color:var(--blued)">THINKS</b>"I'm in control, I just need more sleep."</div>
+        <div style="background:var(--sagel)"><b style="color:var(--saged)">DOES</b>Games until 2 am; snoozes alarms; skips breakfast</div>
+        <div style="background:var(--peachl)"><b style="color:var(--peachd)">FEELS</b>Happy with friends, guilty when late, defensive about "screen time"</div>
+      </div>
+      <div class="must"><b>MindPatch must:</b> respect gaming as social time, help him agree on a cut-off, and never guilt-trip him.</div>
+    </div>
+    <!-- Meher -->
+    <div class="card persona">
+      <div class="ptop"><div class="av" style="background:linear-gradient(135deg,#F2B88E,#C2643A)"><span>M</span><i>💬</i></div>
+        <div><div class="arch" style="color:var(--peachd)">The anxious checker</div><div class="pname">Meher Shah, 15</div><div class="meta">Class 10, board year · Surat</div></div></div>
+      <div class="quote" style="background:var(--peachl)">"If I don't reply quickly, I feel like I'm missing something. Then I can't focus on maths."</div>
+      <div class="facts"><div><b>Screen time</b>~4.5 h, but 100+ pick-ups</div><div><b>Main apps</b>WhatsApp, Snapchat streaks</div><div><b>Goal</b>Good board results, keep her friends</div><div><b>Tried</b>Parents' rules (cause fights)</div></div>
+      <div><div class="meter"><span style="width:110px">Stress</span><div class="bar"><i style="width:80%;background:var(--peachd)"></i></div></div>
+        <div class="meter" style="margin-top:6px"><span style="width:110px">Night use</span><div class="bar"><i style="width:40%;background:var(--peachd)"></i></div></div>
+        <div class="meter" style="margin-top:6px"><span style="width:110px">Checking urge</span><div class="bar"><i style="width:95%;background:var(--peachd)"></i></div></div></div>
+      <div class="emp">
+        <div style="background:var(--lavl)"><b style="color:var(--lavd)">SAYS</b>"One sec, I need to reply." "I'll study after this."</div>
+        <div style="background:var(--bluel)"><b style="color:var(--blued)">THINKS</b>"If I miss something, I'll be left out."</div>
+        <div style="background:var(--sagel)"><b style="color:var(--saged)">DOES</b>Checks every few minutes; keeps up streaks; hides her phone</div>
+        <div style="background:var(--peachl)"><b style="color:var(--peachd)">FEELS</b>Jumpy, scared of missing out, pressured by exams and parents</div>
+      </div>
+      <div class="must"><b>MindPatch must:</b> calm the checking urge, keep her data private, and help her settle before study.</div>
+    </div>
+  </div>
+  <div class="foot"><span>Personas are composites built from the research, not real people.</span><span>MindPatch · Stage 1</span></div>
+</section>
+
+<!-- =========================================================
+     BOARD 5 · EMOTIONAL JOURNEY MAPS
+========================================================== -->
+<section class="board" id="b5">
+  <div class="head">
+    <div><div class="kicker">Stage 1 · Emotional journey maps</div>
+      <h1>One school day, <em>three emotional journeys</em></h1>
+      <p class="lede">How each persona feels from morning to night. The lowest points show where they lose control, and the ✦ markers show where MindPatch could step in.</p></div>
+    <div class="tag">MindPatch · Stage 1 · Board 5/7</div>
+  </div>
+  <div class="grid" style="gap:22px" id="journeys"></div>
+  <div class="card" style="margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px">
+    <div><h3 style="color:var(--lavd)">Pattern 1: the dip comes after "just checking"</h3><p class="small">All three hit their lowest point 20–60 minutes after a quick check turned into a long session. That's the moment to step in, before the dip.</p></div>
+    <div><h3 style="color:var(--saged)">Pattern 2: night is the danger zone</h3><p class="small">The worst feelings and the lost sleep happen after 10:30 pm. A wind-down routine with a clear next step matters more than any daytime limit.</p></div>
+    <div><h3 style="color:var(--peachd)">Pattern 3: the highs are social</h3><p class="small">The best moments (gaming with friends, chats after school) are about connection. MindPatch should protect these, not cut them.</p></div>
+  </div>
+  <div class="foot"><span>Emotion scale: −2 (very bad) to +2 (very good) · ✦ = opportunity for MindPatch</span><span>MindPatch · Stage 1</span></div>
+</section>
+
+<!-- =========================================================
+     BOARD 6 · DEFINE
+========================================================== -->
+<section class="board" id="b6">
+  <div class="head">
+    <div><div class="kicker">Stage 1 · Define</div>
+      <h1>From symptoms to <em>the real problem</em></h1>
+      <p class="lede">A 5 Whys analysis to find the root cause, point-of-view statements for each persona, and design principles that link every rule back to evidence.</p></div>
+    <div class="tag">MindPatch · Stage 1 · Board 6/7</div>
+  </div>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:28px">
+    <div>
+      <h2 style="margin-bottom:14px">5 Whys (Aanya)</h2>
+      <div class="grid" style="gap:10px">
+        <div class="why"><span class="q">Why 1</span>Why is she tired and behind? <b>She sleeps late and loses study time.</b></div>
+        <div class="why" style="margin-left:24px"><span class="q">Why 2</span>Why? <b>She keeps picking up the phone while studying and in bed.</b></div>
+        <div class="why" style="margin-left:48px"><span class="q">Why 3</span>Why? <b>When she's stressed or stuck, the phone gives instant relief.</b></div>
+        <div class="why" style="margin-left:72px"><span class="q">Why 4</span>Why does it keep happening? <b>Apps are built to hold her, and nothing offers a better option in that moment.</b></div>
+        <div class="why" style="margin-left:96px"><span class="q">Why 5</span>Why don't current tools help? <b>They show numbers or block apps, which feels like punishment, and they ignore how she feels.</b></div>
+      </div>
+      <div class="card" style="margin-top:16px;background:var(--lavd);color:#fff"><div class="kicker" style="color:#D3D5FF">Root cause</div><p style="font-family:'Lora',serif;font-size:23px;margin-top:6px">At the moment of stress, the easiest option is the phone, and no tool offers an easier, better one.</p></div>
+      <h2 style="margin:28px 0 14px">Point-of-view statements</h2>
+      <div class="grid" style="gap:12px">
+        <div class="card" style="padding:18px 22px;border-left:6px solid var(--lavd)"><p><b>Aanya</b> needs a way to step away <i>at the moment stress hits</i>, because scrolling feels like a break but leaves her more behind and more anxious.</p></div>
+        <div class="card" style="padding:18px 22px;border-left:6px solid var(--saged)"><p><b>Rohan</b> needs a cut-off he agrees with while keeping his social gaming, because next-day lectures suffer and preachy apps make him quit.</p></div>
+        <div class="card" style="padding:18px 22px;border-left:6px solid var(--peachd)"><p><b>Meher</b> needs to calm the urge to check, privately and on her own terms, because imposed rules cause fights and don't fix the anxiety.</p></div>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="background:var(--ink);color:#fff;padding:32px">
+        <div class="kicker" style="color:#C9CBFF">Problem statement</div>
+        <p style="font-family:'Lora',serif;font-size:24px;line-height:1.45;margin-top:10px">Students aged 15–20 often turn to their phones when they're stressed or tired. That brings quick relief but costs them sleep, focus and mood. Current tools show a guilt-inducing number or block apps, so students ignore them. <span style="color:#C9CBFF">MindPatch needs to notice these moments using mood, phone use and timetable, and offer one small, better action, without judging.</span></p>
+      </div>
+      <h2 style="margin:28px 0 14px">Design principles</h2>
+      <div class="card grid" style="gap:16px">
+        <div class="prin"><div class="num">1</div><div><h3>Nudge, never nag</h3><p class="small">Every suggestion can be skipped; no hard blocking. <i>Thaler &amp; Sunstein; Meher</i></p></div></div>
+        <div class="prin"><div class="num">2</div><div><h3>Every prompt comes with an action</h3><p class="small">No reminders that are only messages. <i>one sec: the message alone had no effect</i></p></div></div>
+        <div class="prin"><div class="num">3</div><div><h3>Small and specific</h3><p class="small">5–20 min breaks, a ~30 min social budget. <i>Hunt 2018; Fogg</i></p></div></div>
+        <div class="prin"><div class="num">4</div><div><h3>Timing over totals</h3><p class="small">Focus on night, study time and stress moments. <i>Sleep reviews; Goldilocks</i></p></div></div>
+        <div class="prin"><div class="num">5</div><div><h3>Progress pauses, it never breaks</h3><p class="small"><i>Lally 2010; Silverman &amp; Barasch 2023</i></p></div></div>
+        <div class="prin"><div class="num">6</div><div><h3>The app should make you use it less</h3><p class="small">Clear end points; no feed. <i>Hook Model; Baumel 2019</i></p></div></div>
+        <div class="prin"><div class="num">7</div><div><h3>Private by default</h3><p class="small">Data stays on the student's phone. <i>Meher</i></p></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>HMW questions and success measures: docs/01-empathize-and-define.md §12</span><span>MindPatch · Stage 1</span></div>
+</section>
+
+<!-- =========================================================
+     BOARD 7 · MOOD BOARD
+========================================================== -->
+<section class="board" id="b7">
+  <div class="head">
+    <div><div class="kicker">Stage 1 · Mood board</div>
+      <h1>"A deep breath <em>after a long day</em>"</h1>
+      <p class="lede">MindPatch shows up in stressful moments, so every visual choice should slow the user down. Calm, light and safe, with gentle optimism and nothing alarming.</p></div>
+    <div class="tag">MindPatch · Stage 1 · Board 7/7</div>
+  </div>
+  <div class="grid" style="grid-template-columns:2fr 1fr;gap:28px">
+    <div class="grid" style="grid-template-columns:repeat(3,1fr);grid-auto-rows:220px;gap:18px">
+      <div class="tile" style="grid-row:span 2;background:linear-gradient(180deg,#A9AEEE 0%,#F0CFC6 55%,#FBE3C9 100%)">
+        <svg viewBox="0 0 300 460" width="100%" height="100%" preserveAspectRatio="xMidYMax slice"><circle cx="210" cy="120" r="38" fill="#FFF6E6" opacity=".9"/><path d="M0 360 Q 80 320 150 350 T 300 340 V460 H0Z" fill="#8486D0" opacity=".55"/><path d="M0 400 Q 100 360 190 395 T 300 385 V460 H0Z" fill="#5E60B4" opacity=".6"/><g fill="#fff" opacity=".7"><circle cx="60" cy="70" r="1.6"/><circle cx="120" cy="40" r="1.2"/><circle cx="260" cy="200" r="1.4"/><circle cx="40" cy="190" r="1.1"/></g></svg>
+        <span class="cap">evening sky · winding down</span></div>
+      <div class="tile" style="background:var(--sagel);display:grid;place-items:center">
+        <svg width="150" height="170" viewBox="0 0 96 110"><path d="M30 86h36l-5 22H35z" fill="#E6B99B"/><rect x="26" y="80" width="44" height="9" rx="4" fill="#D9A27F"/><path d="M48 80V30" stroke="#2D6A4F" stroke-width="4" stroke-linecap="round"/><path d="M48 66c-14 0-22-8-22-18 12 0 22 6 22 18z" fill="#9CC7AE"/><path d="M48 56c14 0 22-8 22-18-12 0-22 6-22 18z" fill="#7DB896"/><path d="M48 44c-12 0-18-7-18-15 10 0 18 5 18 15z" fill="#9CC7AE"/><path d="M48 36c11 0 17-7 17-15-10 0-17 5-17 15z" fill="#7DB896"/><path d="M48 30c-3-8 0-16 6-20 2 9-1 15-6 20z" fill="#5FA27E"/></svg>
+        <span class="cap">growth that pauses, never dies</span></div>
+      <div class="tile" style="background:var(--lavl);display:grid;place-items:center">
+        <svg width="170" height="170" viewBox="0 0 170 170"><circle cx="85" cy="85" r="80" fill="#B4B3F2" opacity=".25"/><circle cx="85" cy="85" r="60" fill="#B4B3F2" opacity=".35"/><circle cx="85" cy="85" r="40" fill="#B4B3F2" opacity=".55"/><text x="85" y="90" font-size="13" text-anchor="middle" fill="#1C1F3B" font-weight="700">breathe in</text></svg>
+        <span class="cap">slow, breathing motion</span></div>
+      <div class="tile" style="background:var(--bluel);display:grid;place-items:center">
+        <svg width="220" height="130" viewBox="0 0 220 130"><g fill="#fff"><ellipse cx="80" cy="70" rx="55" ry="26"/><ellipse cx="120" cy="55" rx="40" ry="30"/><ellipse cx="150" cy="75" rx="45" ry="22"/></g><g fill="#9EC3E8" opacity=".7"><ellipse cx="60" cy="105" rx="30" ry="10"/><ellipse cx="165" cy="108" rx="34" ry="9"/></g></svg>
+        <span class="cap">soft, rounded shapes</span></div>
+      <div class="tile" style="background:#fff;padding:20px;display:flex;flex-direction:column;gap:10px;justify-content:center">
+        <div style="background:var(--lavl);border-radius:18px;padding:14px"><div style="font-size:12px;color:var(--muted)">Evening check-in</div><div style="font-weight:700;margin:3px 0 10px">How's your head feeling?</div><div style="background:var(--lavd);color:#fff;border-radius:12px;padding:8px 14px;display:inline-block;font-size:13px;font-weight:600">Check in · 10 sec</div></div>
+        <div style="display:flex;gap:8px"><span style="padding:6px 12px;border-radius:99px;border:1.5px solid var(--lavd);color:var(--lavd);font-size:12px;font-weight:600;background:var(--lavl)">Tired</span><span style="padding:6px 12px;border-radius:99px;border:1.5px solid var(--line);font-size:12px">Calm</span></div>
+        <span class="cap" style="position:static;align-self:flex-start;background:var(--bg)">UI: big rounded cards, one action</span></div>
+      <div class="tile" style="grid-column:span 3;background:var(--peachl);padding:24px;display:flex;flex-direction:column;justify-content:center">
+        <div style="font-family:'Lora',serif;font-style:italic;font-size:22px;color:var(--peachd)">Three small good things</div>
+        <div style="border-bottom:1.5px dashed #E8C2A4;padding:10px 0;font-size:14px">1&nbsp;&nbsp;Finished my IA methodology</div>
+        <div style="border-bottom:1.5px dashed #E8C2A4;padding:10px 0;font-size:14px;color:#A9A2B8">2&nbsp;&nbsp;Something someone did for you…</div>
+        <span class="cap" style="position:static;margin-top:12px;align-self:flex-start">journal: warm, personal, private</span></div>
+    </div>
+    <div class="grid" style="gap:18px;align-content:start">
+      <div class="card"><h3 style="margin-bottom:12px">Feel</h3><span class="word">calm</span><span class="word">light</span><span class="word">safe</span><span class="word">kind</span><span class="word">unhurried</span><span class="word">hopeful</span></div>
+      <div class="card"><h3 style="margin-bottom:10px">Type</h3>
+        <div style="font-family:'DM Sans';font-size:34px;font-weight:700">DM Sans <span style="font-weight:400;font-size:18px;color:var(--muted)">interface</span></div>
+        <div style="font-family:'Lora',serif;font-style:italic;font-size:32px;margin-top:6px">Lora italic <span style="font-style:normal;font-size:18px;color:var(--muted);font-family:'DM Sans'">journal</span></div>
+        <p class="small" style="margin-top:8px">Rounded and friendly for the UI; a soft serif makes the journal feel personal.</p></div>
+      <div class="card"><h3 style="margin-bottom:6px">Leave out</h3>
+        <div class="no">🚫 <s>Red badges &amp; warning colours</s></div>
+        <div class="no">🚫 <s>Infinite feeds &amp; variable rewards</s></div>
+        <div class="no">🚫 <s>Leaderboards &amp; comparison</s></div>
+        <div class="no">🚫 <s>Confetti explosions, flashing alerts</s></div>
+        <div class="no">🚫 <s>Dense charts &amp; scary totals</s></div></div>
+    </div>
+  </div>
+  <h2 style="margin:32px 0 14px">Palette, with the reason for each colour</h2>
+  <div class="grid" style="grid-template-columns:repeat(6,1fr);gap:16px">
+    <div class="sw" style="background:#B4B3F2"><b>Periwinkle</b><span>#B4B3F2 · calm, highlights</span></div>
+    <div class="sw" style="background:#4547B8;color:#fff"><b>Dusk indigo</b><span>#4547B8 · buttons (AA contrast)</span></div>
+    <div class="sw" style="background:#9EC3E8"><b>Pastel blue</b><span>#9EC3E8 · trust, data</span></div>
+    <div class="sw" style="background:#9CC7AE"><b>Sage</b><span>#9CC7AE · growth, success</span></div>
+    <div class="sw" style="background:#F2BE95"><b>Apricot</b><span>#F2BE95 · journal warmth</span></div>
+    <div class="sw" style="background:#1C1F3B;color:#fff"><b>Midnight ink</b><span>#1C1F3B · text on warm cream</span></div>
+  </div>
+  <div class="foot"><span>Brief: "soft hues like lavender, white, pastel blue" · "minimalist UI" · "accessibility and inclusivity"</span><span>MindPatch · Stage 1</span></div>
+</section>
+
+<script>
+// Journey maps
+const J=[
+ {name:'Aanya',arch:'The stress scroller',col:'#4547B8',bg:'#EEE9FB',pts:[
+  ['7:00','Checks phone in bed',0,''],['8:00','School, phone in bag',1,''],['3:45','Home, scrolls "for 5 min"',1,''],['7:00','Starts IA',0,'Focus block'],['7:20','Picks up phone',1,'Pause + choice'],['8:10','50 min gone',-2,'Kind restart'],['11:30','Scrolls in bed',-1,'Wind-down'],['12:40','Finally sleeps',-2,'']]},
+ {name:'Rohan',arch:'The social gamer',col:'#2D6A4F',bg:'#E2F3EC',pts:[
+  ['8:50','Wakes up late',-1,'Sleep insight'],['9:05','Rushes to class',-2,''],['2:00','Sleepy in lab',-1,''],['6:00','Free time',1,''],['10:00','Games with friends',2,'Protect this'],['1:30','"One more match"',1,'Agreed cut-off'],['2:10','Sleeps',-1,'']]},
+ {name:'Meher',arch:'The anxious checker',col:'#C2643A',bg:'#FCEFE6',pts:[
+  ['6:30','Checks Snap streaks',0,'Notification digest'],['8:00','School',0,''],['4:30','Home, chats',1,''],['6:00','Tuition, phone buzzing',-1,'Quiet hours'],['8:00','Homework, checks every 5 min',-2,'Pause + 25-min focus'],['9:30','Parents take phone',-1,'Self-set limits'],['10:30','Lies awake worrying',-2,'Calming journal']]}];
+const W=1500,H=210,padL=95,padR=95,TOPP=40,bot=40;
+const host=document.getElementById('journeys');
+for(const p of J){
+  const n=p.pts.length, xs=p.pts.map((_,i)=>padL+i*(W-padL-padR)/(n-1));
+  const y=v=>TOPP+(2-v)*(H-TOPP-bot)/4;
+  let d=''; xs.forEach((x,i)=>{const yy=y(p.pts[i][2]); if(i===0)d+=`M${x} ${yy}`; else {const px=xs[i-1],py=y(p.pts[i-1][2]),cx=(px+x)/2; d+=` C${cx} ${py},${cx} ${yy},${x} ${yy}`;}});
+  let svg=`<svg width="100%" viewBox="0 0 ${W} ${H+70}">`;
+  [2,1,0,-1,-2].forEach(v=>{svg+=`<line x1="0" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="${v===0?'#D6D2E3':'#EFEBE3'}" stroke-width="${v===0?1.5:1}" ${v===0?'':'stroke-dasharray="4 6"'}/>`});
+  svg+=`<text x="0" y="${y(2)-8}" font-size="12" fill="#8C8B9F">+2 great</text><text x="0" y="${y(-2)+18}" font-size="12" fill="#8C8B9F">−2 awful</text>`;
+  svg+=`<path d="${d} L${xs[n-1]} ${y(-2)+0} L${xs[0]} ${y(-2)} Z" fill="${p.col}" opacity=".07"/>`;
+  svg+=`<path d="${d}" fill="none" stroke="${p.col}" stroke-width="4" stroke-linecap="round"/>`;
+  p.pts.forEach((q,i)=>{const x=xs[i],yy=y(q[2]);const face=q[2]>=2?'😄':q[2]===1?'🙂':q[2]===0?'😐':q[2]===-1?'😕':'😣';
+    svg+=`<circle cx="${x}" cy="${yy}" r="17" fill="#fff" stroke="${p.col}" stroke-width="3"/><text x="${x}" y="${yy+6}" font-size="17" text-anchor="middle">${face}</text>`;
+    svg+=`<text x="${x}" y="${H+8}" font-size="14" font-weight="700" text-anchor="middle" fill="#1C1F3B">${q[0]}</text><text x="${x}" y="${H+26}" font-size="13" text-anchor="middle" fill="#585C78">${q[1]}</text>`;
+    if(q[3]){svg+=`<g><rect x="${x-78}" y="${H+38}" width="156" height="26" rx="13" fill="${p.bg}" stroke="${p.col}" stroke-width="1.2"/><text x="${x}" y="${H+56}" font-size="12.5" font-weight="700" text-anchor="middle" fill="${p.col}">✦ ${q[3]}</text></g>`}
+  });
+  svg+='</svg>';
+  host.insertAdjacentHTML('beforeend',`<div class="card jrow"><div class="jwho"><div class="arch" style="color:${p.col}">${p.arch}</div><div class="pname">${p.name}</div><div class="small">A typical school day</div></div><div>${svg}</div></div>`);
+}
+</script>
+</body></html>

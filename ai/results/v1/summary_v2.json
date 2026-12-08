@@ -1,0 +1,70 @@
+{
+ "note": "Days 6 to 14 only (after the 5-day learning period). 500 simulated fortnights per persona. SIMULATED data.",
+ "runs": 500,
+ "aanya": {
+  "off": {
+   "checkin_rate": 0.583,
+   "break_start_rate": 0.837,
+   "breaks_started_per_fortnight": 2.78,
+   "pause_swap_rate": 0.667,
+   "break_ideas_done_rate": 0.562,
+   "median_nudge_gap_min": 27.98664276406521
+  },
+  "on": {
+   "checkin_rate": 0.776,
+   "break_start_rate": 0.728,
+   "breaks_started_per_fortnight": 1.72,
+   "pause_swap_rate": 0.637,
+   "break_ideas_done_rate": 0.483,
+   "median_nudge_gap_min": 10.21643564322676
+  },
+  "learning_switched_on": {
+   "share_of_runs_by_day_14": 1.0,
+   "median_day": 6.0
+  }
+ },
+ "rohan": {
+  "off": {
+   "checkin_rate": 0.497,
+   "break_start_rate": 0.374,
+   "breaks_started_per_fortnight": 0.99,
+   "pause_swap_rate": 0.361,
+   "break_ideas_done_rate": 0.346,
+   "median_nudge_gap_min": 20.57573659796242
+  },
+  "on": {
+   "checkin_rate": 0.504,
+   "break_start_rate": 0.439,
+   "breaks_started_per_fortnight": 0.67,
+   "pause_swap_rate": 0.35,
+   "break_ideas_done_rate": 0.402,
+   "median_nudge_gap_min": 19.365786223340137
+  },
+  "learning_switched_on": {
+   "share_of_runs_by_day_14": 0.994,
+   "median_day": 6
+  }
+ },
+ "meher": {
+  "off": {
+   "checkin_rate": 0.839,
+   "break_start_rate": 0.448,
+   "breaks_started_per_fortnight": 1.53,
+   "pause_swap_rate": 0.656,
+   "break_ideas_done_rate": 0.311,
+   "median_nudge_gap_min": 12.374982801401757
+  },
+  "on": {
+   "checkin_rate": 0.91,
+   "break_start_rate": 0.562,
+   "breaks_started_per_fortnight": 2.14,
+   "pause_swap_rate": 0.624,
+   "break_ideas_done_rate": 0.371,
+   "median_nudge_gap_min": 8.444969291185885
+  },
+  "learning_switched_on": {
+   "share_of_runs_by_day_14": 1.0,
+   "median_day": 6.0
+  }
+ }
+}

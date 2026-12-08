@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+source/stage3/png/
+source/stage3/svg/
+source/stage3/extract.json
+testing/boards5.html
+source/stage4/boards4.html
+source/stage4/chart-*.svg
+source/stage4/planner.svg
+source/stage4/live.svg
+submission/submission.html

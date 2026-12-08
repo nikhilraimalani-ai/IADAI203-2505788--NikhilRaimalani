@@ -1,0 +1,344 @@
+[
+ {
+  "id": "s00",
+  "title": "00 · Start here",
+  "links": [
+   {
+    "label": "Tap to start the prototype",
+    "go": "s01"
+   }
+  ]
+ },
+ {
+  "id": "s01",
+  "title": "01 · Lock screen notifications",
+  "links": [
+   {
+    "label": "MindPatch",
+    "go": "s03"
+   },
+   {
+    "label": "MindPatch",
+    "go": "s08"
+   }
+  ]
+ },
+ {
+  "id": "s02",
+  "title": "02 · Home (Today)",
+  "links": [
+   {
+    "label": "A",
+    "go": "s14"
+   },
+   {
+    "label": "See tonight's plan",
+    "go": "s06"
+   },
+   {
+    "label": "😕",
+    "go": "s03"
+   },
+   {
+    "label": "Screen time",
+    "go": "s05"
+   },
+   {
+    "label": "Journal",
+    "go": "s11"
+   },
+   {
+    "label": "Garden",
+    "go": "s12"
+   },
+   {
+    "label": "Tonight's plan",
+    "go": "s06"
+   },
+   {
+    "label": "💡",
+    "go": "s13"
+   },
+   {
+    "label": "Tab bar: Today",
+    "go": "s02"
+   },
+   {
+    "label": "Tab bar: Plan",
+    "go": "s06"
+   },
+   {
+    "label": "Tab bar: Journal",
+    "go": "s11"
+   },
+   {
+    "label": "Tab bar: Garden",
+    "go": "s12"
+   },
+   {
+    "label": "Tab bar: Me",
+    "go": "s14"
+   }
+  ]
+ },
+ {
+  "id": "s03",
+  "title": "03 · Mood logger: choose",
+  "links": [
+   {
+    "label": "Back arrow",
+    "go": "s02"
+   },
+   {
+    "label": "😞",
+    "go": "s04"
+   },
+   {
+    "label": "😕",
+    "go": "s04"
+   },
+   {
+    "label": "😐",
+    "go": "s04"
+   },
+   {
+    "label": "🙂",
+    "go": "s04"
+   },
+   {
+    "label": "😄",
+    "go": "s04"
+   }
+  ]
+ },
+ {
+  "id": "s04",
+  "title": "04 · Mood logger: logged",
+  "links": [
+   {
+    "label": "Back arrow",
+    "go": "s03"
+   },
+   {
+    "label": "Next: screen time",
+    "go": "s05"
+   }
+  ]
+ },
+ {
+  "id": "s05",
+  "title": "05 · Screen-time dashboard",
+  "links": [
+   {
+    "label": "Back arrow",
+    "go": "s04"
+   },
+   {
+    "label": "Get my detox plan",
+    "go": "s06"
+   }
+  ]
+ },
+ {
+  "id": "s06",
+  "title": "06 · AI Detox Planner",
+  "links": [
+   {
+    "label": "Start break",
+    "go": "s08"
+   },
+   {
+    "label": "Not now",
+    "go": "s02"
+   },
+   {
+    "label": "Start",
+    "go": "s07"
+   },
+   {
+    "label": "Tab bar: Today",
+    "go": "s02"
+   },
+   {
+    "label": "Tab bar: Plan",
+    "go": "s06"
+   },
+   {
+    "label": "Tab bar: Journal",
+    "go": "s11"
+   },
+   {
+    "label": "Tab bar: Garden",
+    "go": "s12"
+   },
+   {
+    "label": "Tab bar: Me",
+    "go": "s14"
+   }
+  ]
+ },
+ {
+  "id": "s07",
+  "title": "07 · Pause card (nudge)",
+  "links": [
+   {
+    "label": "🤸",
+    "go": "s08"
+   },
+   {
+    "label": "🌬️",
+    "go": "s08"
+   },
+   {
+    "label": "💧",
+    "go": "s08"
+   },
+   {
+    "label": "Open Instagram anyway",
+    "go": "s02"
+   }
+  ]
+ },
+ {
+  "id": "s08",
+  "title": "08 · Breathing break",
+  "links": [
+   {
+    "label": "Close (✕)",
+    "go": "s06"
+   },
+   {
+    "label": "Start 20:00",
+    "go": "s09"
+   },
+   {
+    "label": "Skip to the end (prototype only)",
+    "go": "s09"
+   }
+  ]
+ },
+ {
+  "id": "s09",
+  "title": "09 · Break done (reward)",
+  "links": [
+   {
+    "label": "Write one good thing",
+    "go": "s10"
+   },
+   {
+    "label": "See my garden",
+    "go": "s12"
+   }
+  ]
+ },
+ {
+  "id": "s10",
+  "title": "10 · Journal pop-up",
+  "links": [
+   {
+    "label": "Cancel",
+    "go": "s11"
+   },
+   {
+    "label": "Save",
+    "go": "s11"
+   }
+  ]
+ },
+ {
+  "id": "s11",
+  "title": "11 · Journal",
+  "links": [
+   {
+    "label": "New",
+    "go": "s10"
+   },
+   {
+    "label": "Tab bar: Today",
+    "go": "s02"
+   },
+   {
+    "label": "Tab bar: Plan",
+    "go": "s06"
+   },
+   {
+    "label": "Tab bar: Journal",
+    "go": "s11"
+   },
+   {
+    "label": "Tab bar: Garden",
+    "go": "s12"
+   },
+   {
+    "label": "Tab bar: Me",
+    "go": "s14"
+   }
+  ]
+ },
+ {
+  "id": "s12",
+  "title": "12 · Garden (habits & rewards)",
+  "links": [
+   {
+    "label": "Tab bar: Today",
+    "go": "s02"
+   },
+   {
+    "label": "Tab bar: Plan",
+    "go": "s06"
+   },
+   {
+    "label": "Tab bar: Journal",
+    "go": "s11"
+   },
+   {
+    "label": "Tab bar: Garden",
+    "go": "s12"
+   },
+   {
+    "label": "Tab bar: Me",
+    "go": "s14"
+   }
+  ]
+ },
+ {
+  "id": "s13",
+  "title": "13 · Daily tip + done for today",
+  "links": [
+   {
+    "label": "Back arrow",
+    "go": "s02"
+   },
+   {
+    "label": "Done for tonight",
+    "go": "s01"
+   }
+  ]
+ },
+ {
+  "id": "s14",
+  "title": "14 · Me: privacy & settings",
+  "links": [
+   {
+    "label": "Tab bar: Today",
+    "go": "s02"
+   },
+   {
+    "label": "Tab bar: Plan",
+    "go": "s06"
+   },
+   {
+    "label": "Tab bar: Journal",
+    "go": "s11"
+   },
+   {
+    "label": "Tab bar: Garden",
+    "go": "s12"
+   },
+   {
+    "label": "Tab bar: Me",
+    "go": "s14"
+   }
+  ]
+ }
+]
