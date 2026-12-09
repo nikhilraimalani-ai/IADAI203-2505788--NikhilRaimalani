@@ -52,5 +52,9 @@ if (window.MP_V >= 1.2) document.write('<link rel="stylesheet" href="iter2.css">
 <script src="../ai/sim/prototype-history.js"></script>
 <script>document.getElementById("ver").textContent = "v" + window.MP_V.toFixed(1);document.getElementById("logo").innerHTML = patchSVG({ mood: 4.8, size: 54, level: 3 });</script>
 <script src="app.js"></script>
+<script>/* fit the phone to short laptop screens */
+(function(){const ph=document.querySelector(".phone"),st=document.querySelector(".stage");
+function fit(){if(innerWidth<=440){ph.style.zoom="";return}const z=Math.min(1,(innerHeight-24)/868);ph.style.zoom=z;st.style.paddingTop=st.style.paddingBottom="12px"}
+addEventListener("resize",fit);fit();})();</script>
 </body>
 </html>
