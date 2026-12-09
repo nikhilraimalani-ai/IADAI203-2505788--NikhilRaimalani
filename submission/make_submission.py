@@ -1,10 +1,10 @@
-"""Builds submission/MindPatch-Submission.pdf from details.json. Run from the repo root."""
+"""Builds submission/IADAI203-2505788-NikhilRaimalani.pdf from details.json. Run from the repo root."""
 import json, os, asyncio
 from html import escape as e
 from playwright.async_api import async_playwright
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 d = json.load(open(os.path.join(HERE, "details.json"), encoding="utf-8"))
-rows = [("Student name", d["name"]), ("Registration number", d["registration_number"]), ("Student ID", d["student_id"]), ("CRS", d["crs"]), ("Course", d["course"]), ("Assessment", d["assessment"])]
+rows = [("Student name", d["name"]), ("Registration number", d["registration_number"]), ("Student ID", d["student_id"]), ("CRS", d["crs"]), ("Course", d["course"]), ("School", d["school"]), ("Assessment", d["assessment"])]
 links = [("GitHub repository", d["github_url"]), ("Working prototype", d["prototype_url"]), ("Canva clickable prototype", d["canva_url"]), ("Figma (screens and boards)", d["figma_url"])]
 html = f"""<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="file://{ROOT}/shared/theme.css"><script src="file://{ROOT}/shared/patch.js"></script>
 <style>@page{{size:A4;margin:0}}body{{margin:0;font-family:Nunito;color:#2A2342}}.p{{width:210mm;height:296mm;overflow:hidden;padding:16mm 18mm;box-sizing:border-box;background:radial-gradient(500px 300px at 0 0,#FFE6D6,transparent 70%),radial-gradient(500px 300px at 100% 100%,#E9E2FF,transparent 70%),#FFF8EE}}
@@ -23,7 +23,7 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(); pg = await b.new_page()
         await pg.goto("file://" + os.path.join(HERE, "submission.html")); await pg.evaluate("document.fonts.ready"); await pg.wait_for_timeout(500)
-        await pg.pdf(path=os.path.join(HERE, "MindPatch-Submission.pdf"), format="A4", print_background=True)
+        await pg.pdf(path=os.path.join(HERE, "IADAI203-2505788-NikhilRaimalani.pdf"), format="A4", print_background=True)
         await b.close()
 asyncio.run(main()); os.remove(os.path.join(HERE, "submission.html"))
-print("wrote submission/MindPatch-Submission.pdf")
+print("wrote submission/IADAI203-2505788-NikhilRaimalani.pdf")

@@ -20,6 +20,7 @@ Log your mood, see your screen time, get a small kind plan from an AI that learn
 | **Student ID** | 2505788 |
 | **CRS** | Artificial Intelligence |
 | **Course** | IB Career-related Programme (IBCP) |
+| **School** | Udgam School For Children |
 | **Assessment** | Year 2 Summative: Critical and Creative Thinking, Scenario 2, MindPatch |
 
 ---
@@ -178,7 +179,7 @@ docs/         one write-up per stage
 testing/      findings, audit results, test script, feedback form
 prototype/    the PowerPoint file imported into Canva
 tools/        screenshot, audit, deck and GIF scripts
-submission/   submission PDF
+submission/   submission PDF (IADAI203-2505788-NikhilRaimalani.pdf)
 ```
 
 ## 9. References
