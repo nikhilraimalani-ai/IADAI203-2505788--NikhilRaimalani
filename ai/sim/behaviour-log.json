@@ -1,0 +1,1722 @@
+{
+ "note": "SIMULATED data for the persona Aanya. Not real users.",
+ "profile": {
+  "name": "Aanya",
+  "bedtime": 1410,
+  "studyStart": 1080,
+  "studyEnd": 1260,
+  "screenGoal": 240,
+  "socialGoal": 60,
+  "quietEnd": 420
+ },
+ "rows": [
+  {
+   "day": 1,
+   "date": "2026-11-30",
+   "weekday": 1,
+   "mood": 3,
+   "screen": 290,
+   "social": 80,
+   "goal": 240,
+   "reminder": 1290,
+   "checkin": 1302,
+   "dipTime": 1266,
+   "deadlineDays": null,
+   "offered": [
+    {
+     "act": "stretch",
+     "done": true
+    },
+    {
+     "act": "water",
+     "done": true
+    },
+    {
+     "act": "breathe",
+     "done": false
+    }
+   ],
+   "nudges": [
+    {
+     "type": "long",
+     "acted": false
+    }
+   ],
+   "tookBreak": true,
+   "learningOn": false,
+   "plan": [
+    {
+     "id": "R2",
+     "title": "10-min phone-free break",
+     "time": "9:52 pm",
+     "acts": [
+      "stretch",
+      "water",
+      "breathe"
+     ],
+     "fresh": null
+    },
+    {
+     "id": "R7",
+     "title": "Phone on the charger",
+     "time": "11:00 pm",
+     "acts": [],
+     "fresh": null
+    },
+    {
+     "id": "R4",
+     "title": "Social apps rest till morning",
+     "time": null,
+     "acts": [],
+     "fresh": null
+    }
+   ],
+   "fired": [
+    "R2",
+    "R4",
+    "R7"
+   ],
+   "why": "Patch planned this because 4h 50m on screens is over your 4h 00m goal; 1h 20m on social apps is over your 60-min budget; bedtime is 11:30 pm.",
+   "notes": [],
+   "order": [
+    "stretch",
+    "water",
+    "breathe"
+   ],
+   "scores": {
+    "stretch": 0.6,
+    "water": 0.55,
+    "breathe": 0.5,
+    "walk": 0.45,
+    "music": 0.45,
+    "window": 0.4,
+    "doodle": 0.35
+   }
+  },
+  {
+   "day": 2,
+   "date": "2026-12-01",
+   "weekday": 2,
+   "mood": 3,
+   "screen": 300,
+   "social": 95,
+   "goal": 240,
+   "reminder": 1290,
+   "checkin": 1307,
+   "dipTime": 1249,
+   "deadlineDays": 4,
+   "offered": [
+    {
+     "act": "stretch",
+     "done": false
+    },
+    {
+     "act": "water",
+     "done": false
+    },
+    {
+     "act": "breathe",
+     "done": false
+    }
+   ],
+   "nudges": [
+    {
+     "type": "long",
+     "acted": false
+    }
+   ],
+   "tookBreak": false,
+   "learningOn": false,
+   "plan": [
+    {
+     "id": "R2",
+     "title": "10-min phone-free break",
+     "time": "9:57 pm",
+     "acts": [
+      "stretch",
+      "water",
+      "breathe"
+     ],
+     "fresh": null
+    },
+    {
+     "id": "R7",
+     "title": "Phone on the charger",
+     "time": "11:00 pm",
+     "acts": [],
+     "fresh": null
+    },
+    {
+     "id": "R4",
+     "title": "Social apps rest till morning",
+     "time": null,
+     "acts": [],
+     "fresh": null
+    }
+   ],
+   "fired": [
+    "R2",
+    "R4",
+    "R7"
+   ],
+   "why": "Patch planned this because 5h 00m on screens is over your 4h 00m goal; 1h 35m on social apps is over your 60-min budget; bedtime is 11:30 pm.",
+   "notes": [],
+   "order": [
+    "stretch",
+    "water",
+    "breathe"
+   ],
+   "scores": {
+    "stretch": 0.6799999999999999,
+    "water": 0.64,
+    "breathe": 0.4,
+    "walk": 0.45,
+    "music": 0.45,
+    "window": 0.4,
+    "doodle": 0.35
+   }
+  },
+  {
+   "day": 3,
+   "date": "2026-12-02",
+   "weekday": 3,
+   "mood": 2,
+   "screen": 365,
+   "social": 120,
+   "goal": 240,
+   "reminder": 1290,
+   "checkin": 1298,
+   "dipTime": 1269,
+   "deadlineDays": 3,
+   "offered": [
+    {
+     "act": "stretch",
+     "done": false
+    },
+    {
+     "act": "water",
+     "done": true
+    },
+    {
+     "act": "breathe",
+     "done": false
+    }
+   ],
+   "nudges": [
+    {
+     "type": "long",
+     "acted": true
+    }
+   ],
+   "tookBreak": true,
+   "learningOn": false,
+   "plan": [
+    {
+     "id": "R1",
+     "title": "20-min phone-free break",
+     "time": "9:50 pm",
+     "acts": [
+      "stretch",
+      "water",
+      "breathe"
+     ],
+     "fresh": null
+    },
+    {
+     "id": "R6",
+     "title": "25-min focus block",
+     "time": "10:15 pm",
+     "acts": [],
+     "fresh": null
+    },
+    {
+     "id": "R5",
+     "title": "Write one good thing",
+     "time": null,
+     "acts": [],
+     "fresh": null
+    }
+   ],
+   "fired": [
+    "R1",
+    "R5",
+    "R6",
+    "R4",
+    "R7"
+   ],
+   "why": "Patch planned this because your mood is 2/5 and you've had 6h 05m on screens; writing down one good thing helps on low days; a deadline in 3 days.",
+   "notes": [],
+   "order": [
+    "stretch",
+    "water",
+    "breathe"
+   ],
+   "scores": {
+    "stretch": 0.5666666666666667,
+    "water": 0.5333333333333333,
+    "breathe": 0.3333333333333333,
+    "walk": 0.45,
+    "music": 0.45,
+    "window": 0.4,
+    "doodle": 0.35
+   }
+  },
+  {
+   "day": 4,
+   "date": "2026-12-03",
+   "weekday": 4,
+   "mood": 3,
+   "screen": 260,
+   "social": 70,
+   "goal": 240,
+   "reminder": 1290,
+   "checkin": 1307,
+   "dipTime": 1260,
+   "deadlineDays": 2,
+   "offered": [
+    {
+     "act": "stretch",
+     "done": false
+    },
+    {
+     "act": "water",
+     "done": true
+    },
+    {
+     "act": "breathe",
+     "done": false
+    }
+   ],
+   "nudges": [
+    {
+     "type": "long",
+     "acted": true
+    }
+   ],
+   "tookBreak": true,
+   "learningOn": false,
+   "plan": [
+    {
+     "id": "R2",
+     "title": "10-min phone-free break",
+     "time": "9:57 pm",
+     "acts": [
+      "stretch",
+      "water",
+      "breathe"
+     ],
+     "fresh": null
+    },
+    {
+     "id": "R6",
+     "title": "25-min focus block",
+     "time": "10:10 pm",
+     "acts": [],
+     "fresh": null
+    },
+    {
+     "id": "R4",
+     "title": "Social apps rest till morning",
+     "time": null,
+     "acts": [],
+     "fresh": null
+    }
+   ],
+   "fired": [
+    "R2",
+    "R6",
+    "R4",
+    "R7"
+   ],
+   "why": "Patch planned this because 4h 20m on screens is over your 4h 00m goal; a deadline in 2 days; 1h 10m on social apps is over your 60-min budget.",
+   "notes": [],
+   "order": [
+    "stretch",
+    "water",
+    "breathe"
+   ],
+   "scores": {
+    "stretch": 0.4857142857142857,
+    "water": 0.6,
+    "breathe": 0.2857142857142857,
+    "walk": 0.45,
+    "music": 0.45,
+    "window": 0.4,
+    "doodle": 0.35
+   }
+  },
+  {
+   "day": 5,
+   "date": "2026-12-04",
+   "weekday": 5,
+   "mood": 4,
+   "screen": 210,
+   "social": 50,
+   "goal": 240,
+   "reminder": 1290,
+   "checkin": 1298,
+   "dipTime": 1260,
+   "deadlineDays": 1,
+   "offered": [],
+   "nudges": [
+    {
+     "type": "long",
+     "acted": true
+    }
+   ],
+   "tookBreak": false,
+   "learningOn": false,
+   "plan": [
+    {
+     "id": "R6",
+     "title": "25-min focus block",
+     "time": "9:50 pm",
+     "acts": [],
+     "fresh": null
+    },
+    {
+     "id": "R7",
+     "title": "Phone on the charger",
+     "time": "11:00 pm",
+     "acts": [],
+     "fresh": null
+    }
+   ],
+   "fired": [
+    "R3",
+    "R6",
+    "R7"
+   ],
+   "why": "Nice one: good mood and you're under your screen goal. Patch planned this because a deadline in 1 day; bedtime is 11:30 pm.",
+   "notes": [],
+   "order": [
+    "stretch",
+    "water",
+    "breathe"
+   ],
+   "scores": {
+    "stretch": 0.425,
+    "water": 0.65,
+    "breathe": 0.25,
+    "walk": 0.45,
+    "music": 0.45,
+    "window": 0.4,
+    "doodle": 0.35
+   }
+  },
+  {
+   "day": 6,
+   "date": "2026-12-05",
+   "weekday": 6,
+   "mood": 4,
+   "screen": 300,
+   "social": 140,
+   "goal": 240,
+   "reminder": 1230,
+   "checkin": 1236,
+   "dipTime": 1254,
+   "deadlineDays": null,
+   "offered": [
+    {
+     "act": "water",
+     "done": false
+    },
+    {
+     "act": "walk",
+     "done": false
+    },
+    {
+     "act": "music",
+     "done": false
+    },
+    {
+     "act": "window",
+     "done": false
+    }
+   ],
+   "nudges": [
+    {
+     "type": "long",
+     "acted": false
+    }
+   ],
+   "tookBreak": false,
+   "learningOn": true,
+   "plan": [
+    {
+     "id": "R2",
+     "title": "10-min phone-free break",
+     "time": "8:46 pm",
+     "acts": [
+      "water",
+      "walk",
+      "music"
+     ],
+     "fresh": "window"
+    },
+    {
+     "id": "R6",
+     "title": "25-min focus block",
+     "time": "9:00 pm",
+     "acts": [],
+     "fresh": null
+    },
+    {
+     "id": "R4",
+     "title": "Social apps rest till morning",
+     "time": null,
+     "acts": [],
+     "fresh": null
+    }
+   ],
+   "fired": [
+    "R2",
+    "R6",
+    "R4",
+    "R7"
+   ],
+   "why": "Patch planned this because 5h 00m on screens is over your 4h 00m goal; study time is still ahead tonight; 2h 20m on social apps is over your 60-min budget.",
+   "notes": [
+    "Break ideas you actually do come first: refill your water bottle, walk around the block, one song, eyes closed.",
+    "Your energy usually dips around 9:00 pm, so breaks are timed just before it.",
+    "Check-in reminder moved to 8:30 pm, so your plan is ready before the dip."
+   ],
+   "order": [
+    "water",
+    "walk",
+    "music"
+   ],
+   "scores": {
+    "stretch": 0.425,
+    "water": 0.65,
+    "breathe": 0.25,
+    "walk": 0.45,
+    "music": 0.45,
+    "window": 0.4,
+    "doodle": 0.35
+   }
+  },
+  {
+   "day": 7,
+   "date": "2026-12-06",
+   "weekday": 0,
+   "mood": 2,
+   "screen": 330,
+   "social": 115,
+   "goal": 240,
+   "reminder": 1230,
+   "checkin": 1243,
+   "dipTime": 1272,
+   "deadlineDays": null,
+   "offered": [
+    {
+     "act": "water",
+     "done": false
+    },
+    {
+     "act": "stretch",
+     "done": true
+    },
+    {
+     "act": "walk",
+     "done": true
+    },
+    {
+     "act": "doodle",
+     "done": false
+    }
+   ],
+   "nudges": [
+    {
+     "type": "long",
+     "acted": true
+    }
+   ],
+   "tookBreak": true,
+   "learningOn": true,
+   "plan": [
+    {
+     "id": "R1",
+     "title": "20-min phone-free break",
+     "time": "8:55 pm",
+     "acts": [
+      "water",
+      "stretch",
+      "walk"
+     ],
+     "fresh": "doodle"
+    },
+    {
+     "id": "R6",
+     "title": "25-min focus block",
+     "time": "9:20 pm",
+     "acts": [],
+     "fresh": null
+    },
+    {
+     "id": "R5",
+     "title": "Write one good thing",
+     "time": null,
+     "acts": [],
+     "fresh": null
+    }
+   ],
+   "fired": [
+    "R1",
+    "R5",
+    "R6",
+    "R4",
+    "R7"
+   ],
+   "why": "Patch planned this because your mood is 2/5 and you've had 5h 30m on screens; writing down one good thing helps on low days; study time is still ahead tonight.",
+   "notes": [
+    "Break ideas you actually do come first: refill your water bottle, stretch your back and neck, walk around the block.",
+    "Your energy usually dips around 9:00 pm, so breaks are timed just before it.",
+    "Check-in reminder moved to 8:30 pm, so your plan is ready before the dip."
+   ],
+   "order": [
+    "water",
+    "stretch",
+    "walk"
+   ],
+   "scores": {
+    "stretch": 0.425,
+    "water": 0.5777777777777778,
+    "breathe": 0.25,
+    "walk": 0.36,
+    "music": 0.36,
+    "window": 0.32,
+    "doodle": 0.35
+   }
+  },
+  {
+   "day": 8,
+   "date": "2026-12-07",
+   "weekday": 1,
+   "mood": 3,
+   "screen": 280,
+   "social": 85,
+   "goal": 240,
+   "reminder": 1230,
+   "checkin": 1239,
+   "dipTime": 1265,
+   "deadlineDays": null,
+   "offered": [
+    {
+     "act": "water",
+     "done": false
+    },
+    {
+     "act": "stretch",
+     "done": false
+    },
+    {
+     "act": "walk",
+     "done": false
+    },
+    {
+     "act": "music",
+     "done": false
+    }
+   ],
+   "nudges": [
+    {
+     "type": "long",
+     "acted": false
+    }
+   ],
+   "tookBreak": false,
+   "learningOn": true,
+   "plan": [
+    {
+     "id": "R2",
+     "title": "10-min phone-free break",
+     "time": "8:50 pm",
+     "acts": [
+      "water",
+      "stretch",
+      "walk"
+     ],
+     "fresh": "music"
+    },
+    {
+     "id": "R6",
+     "title": "25-min focus block",
+     "time": "9:05 pm",
+     "acts": [],
+     "fresh": null
+    },
+    {
+     "id": "R4",
+     "title": "Social apps rest till morning",
+     "time": null,
+     "acts": [],
+     "fresh": null
+    }
+   ],
+   "fired": [
+    "R2",
+    "R6",
+    "R4",
+    "R7"
+   ],
+   "why": "Patch planned this because 4h 40m on screens is over your 4h 00m goal; study time is still ahead tonight; 1h 25m on social apps is over your 60-min budget.",
+   "notes": [
+    "Break ideas you actually do come first: refill your water bottle, stretch your back and neck, walk around the block.",
+    "Your energy usually dips around 9:00 pm, so breaks are timed just before it.",
+    "Check-in reminder moved to 8:30 pm, so your plan is ready before the dip."
+   ],
+   "order": [
+    "water",
+    "stretch",
+    "walk"
+   ],
+   "scores": {
+    "stretch": 0.48888888888888893,
+    "water": 0.52,
+    "breathe": 0.25,
+    "walk": 0.4666666666666666,
+    "music": 0.36,
+    "window": 0.32,
+    "doodle": 0.27999999999999997
+   }
+  },
+  {
+   "day": 9,
+   "date": "2026-12-08",
+   "weekday": 2,
+   "mood": 2,
+   "screen": 350,
+   "social": 125,
+   "goal": 240,
+   "reminder": 1235,
+   "checkin": 1252,
+   "dipTime": 1266,
+   "deadlineDays": 3,
+   "offered": [
+    {
+     "act": "water",
+     "done": false
+    },
+    {
+     "act": "stretch",
+     "done": false
+    },
+    {
+     "act": "walk",
+     "done": true
+    },
+    {
+     "act": "window",
+     "done": false
+    }
+   ],
+   "nudges": [
+    {
+     "type": "long",
+     "acted": false
+    }
+   ],
+   "tookBreak": true,
+   "learningOn": true,
+   "plan": [
+    {
+     "id": "R1",
+     "title": "20-min phone-free break",
+     "time": "9:02 pm",
+     "acts": [
+      "water",
+      "stretch",
+      "walk"
+     ],
+     "fresh": "window"
+    },
+    {
+     "id": "R6",
+     "title": "25-min focus block",
+     "time": "9:25 pm",
+     "acts": [],
+     "fresh": null
+    },
+    {
+     "id": "R5",
+     "title": "Write one good thing",
+     "time": null,
+     "acts": [],
+     "fresh": null
+    }
+   ],
+   "fired": [
+    "R1",
+    "R5",
+    "R6",
+    "R4",
+    "R7"
+   ],
+   "why": "Patch planned this because your mood is 2/5 and you've had 5h 50m on screens; writing down one good thing helps on low days; a deadline in 3 days.",
+   "notes": [
+    "Break ideas you actually do come first: refill your water bottle, stretch your back and neck, walk around the block.",
+    "Your energy usually dips around 9:05 pm, so breaks are timed just before it.",
+    "Check-in reminder moved to 8:35 pm, so your plan is ready before the dip."
+   ],
+   "order": [
+    "water",
+    "stretch",
+    "walk"
+   ],
+   "scores": {
+    "stretch": 0.44000000000000006,
+    "water": 0.4727272727272727,
+    "breathe": 0.25,
+    "walk": 0.39999999999999997,
+    "music": 0.3,
+    "window": 0.32,
+    "doodle": 0.27999999999999997
+   }
+  },
+  {
+   "day": 10,
+   "date": "2026-12-09",
+   "weekday": 3,
+   "mood": 3,
+   "screen": 250,
+   "social": 60,
+   "goal": 240,
+   "reminder": 1235,
+   "checkin": 1251,
+   "dipTime": 1247,
+   "deadlineDays": 2,
+   "offered": [
+    {
+     "act": "walk",
+     "done": false
+    },
+    {
+     "act": "water",
+     "done": false
+    },
+    {
+     "act": "stretch",
+     "done": false
+    },
+    {
+     "act": "doodle",
+     "done": false
+    }
+   ],
+   "nudges": [
+    {
+     "type": "long",
+     "acted": true
+    }
+   ],
+   "tookBreak": false,
+   "learningOn": true,
+   "plan": [
+    {
+     "id": "R2",
+     "title": "10-min phone-free break",
+     "time": "9:01 pm",
+     "acts": [
+      "walk",
+      "water",
+      "stretch"
+     ],
+     "fresh": "doodle"
+    },
+    {
+     "id": "R6",
+     "title": "25-min focus block",
+     "time": "9:15 pm",
+     "acts": [],
+     "fresh": null
+    },
+    {
+     "id": "R7",
+     "title": "Phone on the charger",
+     "time": "11:00 pm",
+     "acts": [],
+     "fresh": null
+    }
+   ],
+   "fired": [
+    "R2",
+    "R6",
+    "R7"
+   ],
+   "why": "Patch planned this because 4h 10m on screens is over your 4h 00m goal; a deadline in 2 days; bedtime is 11:30 pm.",
+   "notes": [
+    "Break ideas you actually do come first: walk around the block, refill your water bottle, stretch your back and neck.",
+    "Your energy usually dips around 9:05 pm, so breaks are timed just before it.",
+    "Check-in reminder moved to 8:35 pm, so your plan is ready before the dip."
+   ],
+   "order": [
+    "walk",
+    "water",
+    "stretch"
+   ],
+   "scores": {
+    "stretch": 0.4,
+    "water": 0.43333333333333335,
+    "breathe": 0.25,
+    "walk": 0.475,
+    "music": 0.3,
+    "window": 0.26666666666666666,
+    "doodle": 0.27999999999999997
+   }
+  },
+  {
+   "day": 11,
+   "date": "2026-12-10",
+   "weekday": 4,
+   "mood": 3,
+   "screen": 240,
+   "social": 55,
+   "goal": 240,
+   "reminder": 1235,
+   "checkin": 1244,
+   "dipTime": 1254,
+   "deadlineDays": 1,
+   "offered": [],
+   "nudges": [
+    {
+     "type": "long",
+     "acted": false
+    }
+   ],
+   "tookBreak": false,
+   "learningOn": true,
+   "plan": [
+    {
+     "id": "R6",
+     "title": "25-min focus block",
+     "time": "8:55 pm",
+     "acts": [],
+     "fresh": null
+    },
+    {
+     "id": "R7",
+     "title": "Phone on the charger",
+     "time": "11:00 pm",
+     "acts": [],
+     "fresh": null
+    }
+   ],
+   "fired": [
+    "R6",
+    "R7"
+   ],
+   "why": "Patch planned this because a deadline in 1 day; bedtime is 11:30 pm.",
+   "notes": [
+    "Break ideas you actually do come first: walk around the block, refill your water bottle, stretch your back and neck.",
+    "Your energy usually dips around 9:05 pm, so breaks are timed just before it.",
+    "Check-in reminder moved to 8:35 pm, so your plan is ready before the dip."
+   ],
+   "order": [
+    "walk",
+    "water",
+    "stretch"
+   ],
+   "scores": {
+    "stretch": 0.3666666666666667,
+    "water": 0.4,
+    "breathe": 0.25,
+    "walk": 0.4222222222222222,
+    "music": 0.3,
+    "window": 0.26666666666666666,
+    "doodle": 0.2333333333333333
+   }
+  },
+  {
+   "day": 12,
+   "date": "2026-12-11",
+   "weekday": 5,
+   "mood": 4,
+   "screen": 190,
+   "social": 40,
+   "goal": 240,
+   "reminder": 1230,
+   "checkin": 1246,
+   "dipTime": 1246,
+   "deadlineDays": null,
+   "offered": [],
+   "nudges": [
+    {
+     "type": "long",
+     "acted": true
+    }
+   ],
+   "tookBreak": false,
+   "learningOn": true,
+   "plan": [
+    {
+     "id": "R6",
+     "title": "25-min focus block",
+     "time": "8:55 pm",
+     "acts": [],
+     "fresh": null
+    },
+    {
+     "id": "R7",
+     "title": "Phone on the charger",
+     "time": "11:00 pm",
+     "acts": [],
+     "fresh": null
+    }
+   ],
+   "fired": [
+    "R3",
+    "R6",
+    "R7"
+   ],
+   "why": "Nice one: good mood and you're under your screen goal. Patch planned this because study time is still ahead tonight; bedtime is 11:30 pm.",
+   "notes": [
+    "Break ideas you actually do come first: walk around the block, refill your water bottle, stretch your back and neck.",
+    "Your energy usually dips around 9:00 pm, so breaks are timed just before it.",
+    "Check-in reminder moved to 8:30 pm, so your plan is ready before the dip."
+   ],
+   "order": [
+    "walk",
+    "water",
+    "stretch"
+   ],
+   "scores": {
+    "stretch": 0.3666666666666667,
+    "water": 0.4,
+    "breathe": 0.25,
+    "walk": 0.4222222222222222,
+    "music": 0.3,
+    "window": 0.26666666666666666,
+    "doodle": 0.2333333333333333
+   }
+  },
+  {
+   "day": 13,
+   "date": "2026-12-12",
+   "weekday": 6,
+   "mood": 4,
+   "screen": 280,
+   "social": 130,
+   "goal": 240,
+   "reminder": 1230,
+   "checkin": 1241,
+   "dipTime": 1256,
+   "deadlineDays": null,
+   "offered": [
+    {
+     "act": "walk",
+     "done": false
+    },
+    {
+     "act": "water",
+     "done": false
+    },
+    {
+     "act": "stretch",
+     "done": false
+    },
+    {
+     "act": "music",
+     "done": false
+    }
+   ],
+   "nudges": [
+    {
+     "type": "long",
+     "acted": true
+    }
+   ],
+   "tookBreak": false,
+   "learningOn": true,
+   "plan": [
+    {
+     "id": "R2",
+     "title": "10-min phone-free break",
+     "time": "8:51 pm",
+     "acts": [
+      "walk",
+      "water",
+      "stretch"
+     ],
+     "fresh": "music"
+    },
+    {
+     "id": "R6",
+     "title": "25-min focus block",
+     "time": "9:05 pm",
+     "acts": [],
+     "fresh": null
+    },
+    {
+     "id": "R4",
+     "title": "Social apps rest till morning",
+     "time": null,
+     "acts": [],
+     "fresh": null
+    }
+   ],
+   "fired": [
+    "R2",
+    "R6",
+    "R4",
+    "R7"
+   ],
+   "why": "Patch planned this because 4h 40m on screens is over your 4h 00m goal; study time is still ahead tonight; 2h 10m on social apps is over your 60-min budget.",
+   "notes": [
+    "Break ideas you actually do come first: walk around the block, refill your water bottle, stretch your back and neck.",
+    "Your energy usually dips around 9:00 pm, so breaks are timed just before it.",
+    "Check-in reminder moved to 8:30 pm, so your plan is ready before the dip."
+   ],
+   "order": [
+    "walk",
+    "water",
+    "stretch"
+   ],
+   "scores": {
+    "stretch": 0.3666666666666667,
+    "water": 0.4,
+    "breathe": 0.25,
+    "walk": 0.4222222222222222,
+    "music": 0.3,
+    "window": 0.26666666666666666,
+    "doodle": 0.2333333333333333
+   }
+  },
+  {
+   "day": 14,
+   "date": "2026-12-13",
+   "weekday": 0,
+   "mood": 2,
+   "screen": 320,
+   "social": 110,
+   "goal": 240,
+   "reminder": 1230,
+   "checkin": 1242,
+   "dipTime": 1251,
+   "deadlineDays": null,
+   "offered": [
+    {
+     "act": "walk",
+     "done": false
+    },
+    {
+     "act": "water",
+     "done": false
+    },
+    {
+     "act": "stretch",
+     "done": false
+    },
+    {
+     "act": "window",
+     "done": false
+    }
+   ],
+   "nudges": [
+    {
+     "type": "long",
+     "acted": false
+    }
+   ],
+   "tookBreak": false,
+   "learningOn": true,
+   "plan": [
+    {
+     "id": "R1",
+     "title": "20-min phone-free break",
+     "time": "8:52 pm",
+     "acts": [
+      "walk",
+      "water",
+      "stretch"
+     ],
+     "fresh": "window"
+    },
+    {
+     "id": "R6",
+     "title": "25-min focus block",
+     "time": "9:15 pm",
+     "acts": [],
+     "fresh": null
+    },
+    {
+     "id": "R5",
+     "title": "Write one good thing",
+     "time": null,
+     "acts": [],
+     "fresh": null
+    }
+   ],
+   "fired": [
+    "R1",
+    "R5",
+    "R6",
+    "R4",
+    "R7"
+   ],
+   "why": "Patch planned this because your mood is 2/5 and you've had 5h 20m on screens; writing down one good thing helps on low days; study time is still ahead tonight.",
+   "notes": [
+    "Break ideas you actually do come first: walk around the block, refill your water bottle, stretch your back and neck.",
+    "Your energy usually dips around 9:00 pm, so breaks are timed just before it.",
+    "Check-in reminder moved to 8:30 pm, so your plan is ready before the dip."
+   ],
+   "order": [
+    "walk",
+    "water",
+    "stretch"
+   ],
+   "scores": {
+    "stretch": 0.3384615384615385,
+    "water": 0.37142857142857144,
+    "breathe": 0.25,
+    "walk": 0.38,
+    "music": 0.2571428571428572,
+    "window": 0.26666666666666666,
+    "doodle": 0.2333333333333333
+   }
+  },
+  {
+   "day": 15,
+   "date": "2026-12-14",
+   "weekday": 1,
+   "mood": 3,
+   "screen": 260,
+   "social": 70,
+   "goal": 240,
+   "reminder": 1230,
+   "checkin": 1236,
+   "dipTime": 1261,
+   "deadlineDays": null,
+   "offered": [
+    {
+     "act": "water",
+     "done": true
+    },
+    {
+     "act": "walk",
+     "done": true
+    },
+    {
+     "act": "stretch",
+     "done": false
+    },
+    {
+     "act": "doodle",
+     "done": false
+    }
+   ],
+   "nudges": [
+    {
+     "type": "long",
+     "acted": true
+    }
+   ],
+   "tookBreak": true,
+   "learningOn": true,
+   "plan": [
+    {
+     "id": "R2",
+     "title": "10-min phone-free break",
+     "time": "8:46 pm",
+     "acts": [
+      "water",
+      "walk",
+      "stretch"
+     ],
+     "fresh": "doodle"
+    },
+    {
+     "id": "R6",
+     "title": "25-min focus block",
+     "time": "9:00 pm",
+     "acts": [],
+     "fresh": null
+    },
+    {
+     "id": "R4",
+     "title": "Social apps rest till morning",
+     "time": null,
+     "acts": [],
+     "fresh": null
+    }
+   ],
+   "fired": [
+    "R2",
+    "R6",
+    "R4",
+    "R7"
+   ],
+   "why": "Patch planned this because 4h 20m on screens is over your 4h 00m goal; study time is still ahead tonight; 1h 10m on social apps is over your 60-min budget.",
+   "notes": [
+    "Break ideas you actually do come first: refill your water bottle, walk around the block, stretch your back and neck.",
+    "Your energy usually dips around 9:00 pm, so breaks are timed just before it.",
+    "Check-in reminder moved to 8:30 pm, so your plan is ready before the dip.",
+    "Sundays tend to be harder for you, so that day's plan is gentler."
+   ],
+   "order": [
+    "water",
+    "walk",
+    "stretch"
+   ],
+   "scores": {
+    "stretch": 0.31428571428571433,
+    "water": 0.3466666666666667,
+    "breathe": 0.25,
+    "walk": 0.34545454545454546,
+    "music": 0.2571428571428572,
+    "window": 0.2285714285714286,
+    "doodle": 0.2333333333333333
+   }
+  },
+  {
+   "day": 16,
+   "date": "2026-12-15",
+   "weekday": 2,
+   "mood": 3,
+   "screen": 250,
+   "social": 65,
+   "goal": 240,
+   "reminder": 1230,
+   "checkin": 1247,
+   "dipTime": 1258,
+   "deadlineDays": null,
+   "offered": [
+    {
+     "act": "walk",
+     "done": true
+    },
+    {
+     "act": "water",
+     "done": true
+    },
+    {
+     "act": "stretch",
+     "done": false
+    },
+    {
+     "act": "music",
+     "done": false
+    }
+   ],
+   "nudges": [
+    {
+     "type": "long",
+     "acted": true
+    }
+   ],
+   "tookBreak": true,
+   "learningOn": true,
+   "plan": [
+    {
+     "id": "R2",
+     "title": "10-min phone-free break",
+     "time": "8:57 pm",
+     "acts": [
+      "walk",
+      "water",
+      "stretch"
+     ],
+     "fresh": "music"
+    },
+    {
+     "id": "R6",
+     "title": "25-min focus block",
+     "time": "9:10 pm",
+     "acts": [],
+     "fresh": null
+    },
+    {
+     "id": "R4",
+     "title": "Social apps rest till morning",
+     "time": null,
+     "acts": [],
+     "fresh": null
+    }
+   ],
+   "fired": [
+    "R2",
+    "R6",
+    "R4",
+    "R7"
+   ],
+   "why": "Patch planned this because 4h 10m on screens is over your 4h 00m goal; study time is still ahead tonight; 1h 05m on social apps is over your 60-min budget.",
+   "notes": [
+    "Break ideas you actually do come first: walk around the block, refill your water bottle, stretch your back and neck.",
+    "Your energy usually dips around 9:00 pm, so breaks are timed just before it.",
+    "Check-in reminder moved to 8:30 pm, so your plan is ready before the dip.",
+    "Sundays tend to be harder for you, so that day's plan is gentler."
+   ],
+   "order": [
+    "walk",
+    "water",
+    "stretch"
+   ],
+   "scores": {
+    "stretch": 0.29333333333333333,
+    "water": 0.3875,
+    "breathe": 0.25,
+    "walk": 0.39999999999999997,
+    "music": 0.2571428571428572,
+    "window": 0.2285714285714286,
+    "doodle": 0.19999999999999998
+   }
+  },
+  {
+   "day": 17,
+   "date": "2026-12-16",
+   "weekday": 3,
+   "mood": 3,
+   "screen": 230,
+   "social": 55,
+   "goal": 240,
+   "reminder": 1230,
+   "checkin": 1238,
+   "dipTime": 1267,
+   "deadlineDays": 5,
+   "offered": [],
+   "nudges": [
+    {
+     "type": "long",
+     "acted": false
+    }
+   ],
+   "tookBreak": false,
+   "learningOn": true,
+   "plan": [
+    {
+     "id": "R6",
+     "title": "25-min focus block",
+     "time": "8:50 pm",
+     "acts": [],
+     "fresh": null
+    },
+    {
+     "id": "R7",
+     "title": "Phone on the charger",
+     "time": "11:00 pm",
+     "acts": [],
+     "fresh": null
+    }
+   ],
+   "fired": [
+    "R6",
+    "R7"
+   ],
+   "why": "Patch planned this because study time is still ahead tonight; bedtime is 11:30 pm.",
+   "notes": [
+    "Break ideas you actually do come first: walk around the block, refill your water bottle, stretch your back and neck.",
+    "Your energy usually dips around 9:00 pm, so breaks are timed just before it.",
+    "Check-in reminder moved to 8:30 pm, so your plan is ready before the dip.",
+    "Sundays tend to be harder for you, so that day's plan is gentler."
+   ],
+   "order": [
+    "walk",
+    "water",
+    "stretch"
+   ],
+   "scores": {
+    "stretch": 0.275,
+    "water": 0.4235294117647059,
+    "breathe": 0.25,
+    "walk": 0.4461538461538461,
+    "music": 0.225,
+    "window": 0.2285714285714286,
+    "doodle": 0.19999999999999998
+   }
+  },
+  {
+   "day": 18,
+   "date": "2026-12-17",
+   "weekday": 4,
+   "mood": 4,
+   "screen": 200,
+   "social": 45,
+   "goal": 240,
+   "reminder": 1230,
+   "checkin": 1245,
+   "dipTime": 1266,
+   "deadlineDays": 4,
+   "offered": [],
+   "nudges": [
+    {
+     "type": "long",
+     "acted": false
+    }
+   ],
+   "tookBreak": false,
+   "learningOn": true,
+   "plan": [
+    {
+     "id": "R6",
+     "title": "25-min focus block",
+     "time": "8:55 pm",
+     "acts": [],
+     "fresh": null
+    },
+    {
+     "id": "R7",
+     "title": "Phone on the charger",
+     "time": "11:00 pm",
+     "acts": [],
+     "fresh": null
+    }
+   ],
+   "fired": [
+    "R3",
+    "R6",
+    "R7"
+   ],
+   "why": "Nice one: good mood and you're under your screen goal. Patch planned this because study time is still ahead tonight; bedtime is 11:30 pm.",
+   "notes": [
+    "Break ideas you actually do come first: walk around the block, refill your water bottle, stretch your back and neck.",
+    "Your energy usually dips around 9:00 pm, so breaks are timed just before it.",
+    "Check-in reminder moved to 8:30 pm, so your plan is ready before the dip.",
+    "Sundays tend to be harder for you, so that day's plan is gentler."
+   ],
+   "order": [
+    "walk",
+    "water",
+    "stretch"
+   ],
+   "scores": {
+    "stretch": 0.275,
+    "water": 0.4235294117647059,
+    "breathe": 0.25,
+    "walk": 0.4461538461538461,
+    "music": 0.225,
+    "window": 0.2285714285714286,
+    "doodle": 0.19999999999999998
+   }
+  },
+  {
+   "day": 19,
+   "date": "2026-12-18",
+   "weekday": 5,
+   "mood": 4,
+   "screen": 240,
+   "social": 90,
+   "goal": 240,
+   "reminder": 1230,
+   "checkin": 1247,
+   "dipTime": 1267,
+   "deadlineDays": 3,
+   "offered": [],
+   "nudges": [
+    {
+     "type": "long",
+     "acted": false
+    }
+   ],
+   "tookBreak": false,
+   "learningOn": true,
+   "plan": [
+    {
+     "id": "R6",
+     "title": "25-min focus block",
+     "time": "8:55 pm",
+     "acts": [],
+     "fresh": null
+    },
+    {
+     "id": "R7",
+     "title": "Phone on the charger",
+     "time": "11:00 pm",
+     "acts": [],
+     "fresh": null
+    },
+    {
+     "id": "R4",
+     "title": "Social apps rest till morning",
+     "time": null,
+     "acts": [],
+     "fresh": null
+    }
+   ],
+   "fired": [
+    "R3",
+    "R6",
+    "R4",
+    "R7"
+   ],
+   "why": "Nice one: good mood and you're under your screen goal. Patch planned this because a deadline in 3 days; 1h 30m on social apps is over your 60-min budget; bedtime is 11:30 pm.",
+   "notes": [
+    "Break ideas you actually do come first: walk around the block, refill your water bottle, stretch your back and neck.",
+    "Your energy usually dips around 9:00 pm, so breaks are timed just before it.",
+    "Check-in reminder moved to 8:30 pm, so your plan is ready before the dip.",
+    "Sundays tend to be harder for you, so that day's plan is gentler."
+   ],
+   "order": [
+    "walk",
+    "water",
+    "stretch"
+   ],
+   "scores": {
+    "stretch": 0.275,
+    "water": 0.4235294117647059,
+    "breathe": 0.25,
+    "walk": 0.4461538461538461,
+    "music": 0.225,
+    "window": 0.2285714285714286,
+    "doodle": 0.19999999999999998
+   }
+  },
+  {
+   "day": 20,
+   "date": "2026-12-19",
+   "weekday": 6,
+   "mood": 5,
+   "screen": 210,
+   "social": 60,
+   "goal": 240,
+   "reminder": 1230,
+   "checkin": 1236,
+   "dipTime": 1267,
+   "deadlineDays": null,
+   "offered": [],
+   "nudges": [
+    {
+     "type": "long",
+     "acted": true
+    }
+   ],
+   "tookBreak": false,
+   "learningOn": true,
+   "plan": [
+    {
+     "id": "R6",
+     "title": "25-min focus block",
+     "time": "8:45 pm",
+     "acts": [],
+     "fresh": null
+    },
+    {
+     "id": "R7",
+     "title": "Phone on the charger",
+     "time": "11:00 pm",
+     "acts": [],
+     "fresh": null
+    }
+   ],
+   "fired": [
+    "R3",
+    "R6",
+    "R7"
+   ],
+   "why": "Nice one: good mood and you're under your screen goal. Patch planned this because study time is still ahead tonight; bedtime is 11:30 pm.",
+   "notes": [
+    "Break ideas you actually do come first: walk around the block, refill your water bottle, stretch your back and neck.",
+    "Your energy usually dips around 9:00 pm, so breaks are timed just before it.",
+    "Check-in reminder moved to 8:30 pm, so your plan is ready before the dip.",
+    "Sundays tend to be harder for you, so that day's plan is gentler."
+   ],
+   "order": [
+    "walk",
+    "water",
+    "stretch"
+   ],
+   "scores": {
+    "stretch": 0.275,
+    "water": 0.4235294117647059,
+    "breathe": 0.25,
+    "walk": 0.4461538461538461,
+    "music": 0.225,
+    "window": 0.2285714285714286,
+    "doodle": 0.19999999999999998
+   }
+  },
+  {
+   "day": 21,
+   "date": "2026-12-20",
+   "weekday": 0,
+   "mood": 2,
+   "screen": 310,
+   "social": 100,
+   "goal": 240,
+   "reminder": 1230,
+   "checkin": 1241,
+   "dipTime": 1246,
+   "deadlineDays": null,
+   "offered": [
+    {
+     "act": "walk",
+     "done": false
+    },
+    {
+     "act": "water",
+     "done": false
+    },
+    {
+     "act": "stretch",
+     "done": false
+    },
+    {
+     "act": "window",
+     "done": false
+    }
+   ],
+   "nudges": [
+    {
+     "type": "long",
+     "acted": false
+    }
+   ],
+   "tookBreak": false,
+   "learningOn": true,
+   "plan": [
+    {
+     "id": "R1",
+     "title": "25-min phone-free break",
+     "time": "8:51 pm",
+     "acts": [
+      "walk",
+      "water",
+      "stretch"
+     ],
+     "fresh": "window"
+    },
+    {
+     "id": "R6",
+     "title": "25-min focus block",
+     "time": "9:20 pm",
+     "acts": [],
+     "fresh": null
+    },
+    {
+     "id": "R5",
+     "title": "Write one good thing",
+     "time": null,
+     "acts": [],
+     "fresh": null
+    }
+   ],
+   "fired": [
+    "R1",
+    "R5",
+    "R6",
+    "R4",
+    "R7"
+   ],
+   "why": "Patch planned this because your mood is 2/5 and you've had 5h 10m on screens; writing down one good thing helps on low days; study time is still ahead tonight. Today is usually a harder day for you, so the break is a little longer.",
+   "notes": [
+    "Break ideas you actually do come first: walk around the block, refill your water bottle, stretch your back and neck.",
+    "Your energy usually dips around 9:00 pm, so breaks are timed just before it.",
+    "Check-in reminder moved to 8:30 pm, so your plan is ready before the dip.",
+    "Sundays tend to be harder for you, so that day's plan is gentler."
+   ],
+   "order": [
+    "walk",
+    "water",
+    "stretch"
+   ],
+   "scores": {
+    "stretch": 0.275,
+    "water": 0.4235294117647059,
+    "breathe": 0.25,
+    "walk": 0.4461538461538461,
+    "music": 0.225,
+    "window": 0.2285714285714286,
+    "doodle": 0.19999999999999998
+   }
+  }
+ ]
+}

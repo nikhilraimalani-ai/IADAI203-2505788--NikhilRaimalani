@@ -1,0 +1,22 @@
+/* Iteration 2 (v1.1 -> v1.2): fixes from the accessibility audit and heuristic review */
+:root{--ink3:#655E80}
+.kick{font-size:12.5px}
+.chip{min-height:44px}
+.seg button{min-height:46px}
+.swatches button{width:44px;height:44px}
+.iconbtn{flex:none;width:44px!important;height:44px!important}
+.nav button{font-size:12.5px}
+.btn.green{background:#167A4E;box-shadow:0 5px 0 #0F5A39}
+.pill.warn{color:#A33B0C!important}
+.kick.orange{color:#A33B0C!important}
+.badge .small{font-size:12px!important}
+.cal{font-size:12px}
+.mini .col{font-size:12px}
+.whylist b,.ailog .rule b{font-size:12px}
+.learnlink{min-height:44px}
+.legend-over{color:#5136C9!important}
+.legend-under{color:#167A4E!important}
+.gearchip{min-height:44px!important}
+.undo{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:14px;background:#fff;font-weight:800;font-size:14px;color:var(--purple-d);margin-top:8px;box-shadow:var(--lift)}
+.nav button.on{color:var(--purple-d)}
+.tint-butter .kick{color:#7E5600!important}

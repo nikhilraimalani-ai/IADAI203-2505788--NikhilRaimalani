@@ -1,258 +1,214 @@
-/*
- MindPatch AI logic: JavaScript version of mindpatch_ai.py, used by the web simulator.
- It reads the same rules.json. parity_test.py checks that both versions give identical answers.
- Weekdays follow Python: Monday = 0 ... Sunday = 6.
-*/
-(function (root, factory) {
-  if (typeof module === "object" && module.exports) module.exports = factory(require("./rules.json"));
-  else root.MindPatchAI = factory(root.MINDPATCH_RULES);
-})(typeof self !== "undefined" ? self : this, function (RULES) {
-  const T = RULES.thresholds, LIM = RULES.limits, ACT = RULES.activities;
-  const ACT_KEYS = Object.keys(ACT);
-  const MOOD_FACE = { 1: "😞", 2: "😕", 3: "😐", 4: "🙂", 5: "😄" };
-  const api = { RULES, learningEnabled: true };
+/* MindPatch AI planner, v2.
+   A small, explainable rule engine plus pattern learning after 5 days.
+   Same file runs in the app (browser) and in the tests and simulation (Node).
 
-  // ---------- helpers ----------
-  const mins = (s) => { const [h, m] = s.split(":").map(Number); return h * 60 + m; };
-  const night = (t) => (t < 720 ? t + 1440 : t);
-  const rnd = (x, places = 0) => { const f = Math.pow(10, places); return Math.floor(x * f + 0.5) / f; };
-  const ceil5 = (t) => Math.ceil(t / 5) * 5;
-  const pad = (n) => String(n).padStart(2, "0");
-  const hm = (m) => `${Math.floor(m / 60)}h ${pad(Math.floor(m) % 60)}m`;
-  const clock = (t) => { t = ((Math.round(t) % 1440) + 1440) % 1440; const h = Math.floor(t / 60), m = t % 60; return `${(h % 12) || 12}:${pad(m)} ${h < 12 ? "am" : "pm"}`; };
-  const median = (a) => { const s = [...a].sort((x, y) => x - y), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
-  const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length;
-  const toDate = (d) => (d instanceof Date ? d : new Date(d + "T00:00:00Z"));
-  const weekday = (d) => (toDate(d).getUTCDay() + 6) % 7;
-  const daysBetween = (a, b) => Math.round((toDate(a) - toDate(b)) / 86400000);
-  const article = (w) => ("AEIOU".includes(w[0].toUpperCase()) ? "an" : "a");
-  const copy = (id) => RULES.rules.find((r) => r.id === id).copy;
-  Object.assign(api, { mins, night, clock, hm });
+   Inputs  : mood (1-5), screen time today, social time, time of day, the user's routine
+   Output  : tonight's plan (max 3 items), the reasons in plain words, and what it has learned */
+(function (root) {
+  const ACTS = {
+    stretch: { label: "Stretch your back and neck", icon: "🙆" },
+    water:   { label: "Refill your water bottle", icon: "💧" },
+    breathe: { label: "Box breathing, 4 slow rounds", icon: "🫧" },
+    walk:    { label: "Walk around the block", icon: "🚶" },
+    music:   { label: "One song, eyes closed", icon: "🎧" },
+    window:  { label: "Look out of a window for 20 s", icon: "🪟" },
+    doodle:  { label: "Doodle for 5 minutes", icon: "✏️" }
+  };
+  // starting guesses for how likely each idea is to be done (before any data)
+  const PRIOR = { stretch: .6, water: .55, breathe: .5, walk: .45, music: .45, window: .4, doodle: .35 };
+  const PRIOR_WEIGHT = 4;          // how many "pretend tries" the starting guess is worth
+  const LEARN_AFTER = 5;           // days of history before learning switches on
+  const MAX_ITEMS = 3;             // G3: plans stay small
+  const MAX_PUSH = 3;              // G2: at most 3 notifications a day
+  const REST_AFTER = 3, REST_DAYS = 2; // G5: ignored 3 times in a row -> rests 2 days
+  const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
-  function studyBlockToday(profile, wd) {
-    for (const b of profile.study_blocks || []) if (b.days.includes(wd)) return [night(mins(b.start)), night(mins(b.end))];
-    return null;
+  const r5 = m => Math.round(m / 5) * 5;
+  function fmt(min) {
+    min = ((Math.round(min) % 1440) + 1440) % 1440;
+    let h = Math.floor(min / 60), m = min % 60, ap = h >= 12 ? "pm" : "am";
+    h = h % 12 || 12;
+    return `${h}:${String(m).padStart(2, "0")} ${ap}`;
   }
-  function inQuiet(profile, t, wd) {
-    t = night(t);
-    const q0 = night(mins(profile.quiet.start)); let q1 = night(mins(profile.quiet.end));
-    if (q1 <= q0) q1 += 1440;
-    if (q0 <= t && t < q1) return "quiet hours";
-    const sb = studyBlockToday(profile, wd);
-    if (sb && sb[0] <= t && t < sb[1]) return "study block";
-    return null;
+  const hm = (m) => `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, "0")}m`;
+  function median(a) {
+    if (!a.length) return null;
+    const s = [...a].sort((x, y) => x - y), k = s.length >> 1;
+    return s.length % 2 ? s[k] : (s[k - 1] + s[k]) / 2;
   }
-
-  // ---------- learning ----------
-  function isRested(offers, key, today) {
-    const mine = offers.filter((o) => o.key === key);
-    const n = LIM.rest_after_ignored;
-    if (mine.length < n) return false;
-    const last = mine.slice(-n);
-    if (last.every((o) => o.outcome === "declined" || o.outcome === "ignored")) return daysBetween(today, last[n - 1].date) <= LIM.rest_days;
-    return false;
+  const DEFAULT_PROFILE = {
+    name: "Aanya", bedtime: 23 * 60 + 30, studyStart: 18 * 60, studyEnd: 21 * 60,
+    screenGoal: 4 * 60, socialGoal: 60, quietEnd: 7 * 60
+  };
+  const quietStart = p => p.bedtime - 30;
+  const defaultReminder = p => p.bedtime - 120;
+  function inQuiet(t, p) {
+    const qs = quietStart(p), qe = p.quietEnd;
+    return qs < qe ? (t >= qs && t < qe) : (t >= qs || t < qe);
   }
 
-  function learn(history, today) {
-    const logged = history.filter((d) => d.mood !== null && d.mood !== undefined);
-    const on = api.learningEnabled && history.length >= LIM.learning_after_days && logged.length >= LIM.learning_min_checkins;
-    const offers = history.flatMap((d) => (d.offers || []).map((o) => ({ ...o, date: d.date })));
-    const ticks = offers.filter((o) => o.where === "break");
-    const scores = {};
-    for (const a of ACT_KEYS) {
-      const shown = ticks.filter((o) => o.key === a), done = shown.filter((o) => o.outcome === "completed");
-      const k = LIM.prior_strength, prior = RULES.default_activity_prior[a];
-      scores[a] = { shown: shown.length, done: done.length, score: rnd((done.length + prior * k) / (shown.length + k), 3) };
+  /* ---------- learning: needs 5 days ---------- */
+  function learn(history) {
+    const h = history || [];
+    const out = { on: h.length >= LEARN_AFTER, days: h.length, scores: {}, order: Object.keys(ACTS), notes: [] };
+    // L1 which break ideas this person actually does
+    const tally = {};
+    Object.keys(ACTS).forEach(k => tally[k] = { shown: 0, done: 0 });
+    h.forEach(d => (d.offered || []).forEach(o => { if (tally[o.act]) { tally[o.act].shown++; if (o.done) tally[o.act].done++; } }));
+    Object.keys(ACTS).forEach(k => {
+      out.scores[k] = (tally[k].done + PRIOR[k] * PRIOR_WEIGHT) / (tally[k].shown + PRIOR_WEIGHT);
+    });
+    out.tally = tally;
+    if (!out.on) { out.order = Object.keys(ACTS).sort((a, b) => PRIOR[b] - PRIOR[a]); return out; }
+    out.order = Object.keys(ACTS).sort((a, b) => out.scores[b] - out.scores[a] || PRIOR[b] - PRIOR[a]);
+    out.notes.push(`Break ideas you actually do come first: ${out.order.slice(0, 3).map(k => ACTS[k].label.toLowerCase()).join(", ")}.`);
+    // L2 when the dip usually comes (time the user reported feeling low, or their heaviest scroll)
+    const dips = h.map(d => d.dipTime).filter(v => v != null);
+    if (dips.length >= 3) {
+      out.dipTime = r5(median(dips));
+      out.notes.push(`Your energy usually dips around ${fmt(out.dipTime)}, so breaks are timed just before it.`);
     }
-    const def = RULES.default_activity_order;
-    const rested = ["break", "focus", "winddown", "digest", "R3", "C1"].filter((k) => isRested(offers, k, today)).sort();
-    let order, explore = null;
-    if (on) {
-      order = [...ACT_KEYS].sort((a, b) => scores[b].score - scores[a].score || def.indexOf(a) - def.indexOf(b));
-      const offeredNew = {};
-      for (const a of ACT_KEYS) offeredNew[a] = offers.filter((o) => o.key === "new_idea:" + a).length;
-      const untried = def.filter((a) => scores[a].shown < LIM.explore_until_shown && offeredNew[a] < LIM.explore_until_shown && !order.slice(0, 3).includes(a));
-      untried.sort((x, y) => offeredNew[x] - offeredNew[y]);   // take turns: least-offered idea goes next (stable sort)
-      if (untried.length) explore = untried[0];
-    } else order = [...def];
-
-    const times = logged.filter((d) => d.checkin_time).map((d) => night(mins(d.checkin_time))).slice(-5);
-    let checkin = null;
-    if (on && times.length >= 2) checkin = rnd((median(times) - 5) / 5) * 5;
-
-    const screens = history.filter((d) => d.screen_min !== null && d.screen_min !== undefined).map((d) => d.screen_min).slice(-7);
-    let heavy = T.heavy_day_default_min;
-    if (on && screens.length >= 5) heavy = Math.min(T.heavy_day_default_min, Math.max(T.r1_screen_min, median(screens) * T.heavy_day_margin));
-
-    let insight = null;
-    const last = history.slice(-14), ab = [], an = [];
-    for (let i = 0; i < last.length - 1; i++) {
-      const nxt = last[i + 1].mood;
-      if (nxt === null || nxt === undefined || last[i].mood === null || last[i].mood === undefined) continue;
-      (last[i].break_done ? ab : an).push(nxt);
+    // L3 the check-in reminder moves so the plan arrives before the dip
+    const ci = h.map(d => d.checkin).filter(v => v != null);
+    if (ci.length >= 3) {
+      const usual = r5(median(ci) - 10);
+      out.checkinTime = out.dipTime != null ? Math.min(usual, out.dipTime - 30) : usual;
+      out.notes.push(out.dipTime != null && out.checkinTime < usual
+        ? `Check-in reminder moved to ${fmt(out.checkinTime)}, so your plan is ready before the dip.`
+        : `Check-in reminder moved to ${fmt(out.checkinTime)}, 10 minutes before you usually check in.`);
     }
-    const kk = LIM.insight_min_days_each_group;
-    if (on && ab.length >= kk && an.length >= kk) {
-      const diff = mean(ab) - mean(an);
-      insight = { diff: rnd(diff, 1), n_break: ab.length, n_none: an.length, show: diff >= LIM.insight_min_difference };
+    // L4 the hardest day of the week
+    const byDay = {};
+    h.forEach(d => { if (d.weekday != null) (byDay[d.weekday] = byDay[d.weekday] || []).push(d.mood); });
+    const avg = a => a.reduce((x, y) => x + y, 0) / a.length;
+    const all = avg(h.map(d => d.mood));
+    let worst = null;
+    Object.entries(byDay).forEach(([wd, ms]) => {
+      if (ms.length >= 2 && avg(ms) <= all - 0.8 && (worst == null || avg(ms) < avg(byDay[worst]))) worst = +wd;
+    });
+    if (worst != null) {
+      out.toughDay = worst;
+      out.notes.push(`${DAYS[worst]}s tend to be harder for you, so that day's plan is gentler.`);
     }
-    return { learning_on: on, days_logged: logged.length, activity_scores: scores, activity_order: order, explore,
-             rested, checkin_min: checkin, heavy_min: rnd(heavy), insight };
-  }
-
-  function checkinTime(profile, wd, state) {
-    let t;
-    const sb = studyBlockToday(profile, wd);
-    if (state.checkin_min !== null) t = state.checkin_min;
-    else { t = night(mins(profile.sleep_goal)) - T.checkin_before_sleep_min; if (sb) t = Math.max(t, sb[1]); }
-    if (sb && sb[0] <= t && t < sb[1]) t = sb[1];
-    return t;
-  }
-
-  function pauseCardOptions(state) {
-    const o = state.activity_order;
-    return [o.find((a) => a === "stretch" || a === "walk"), "breathe", o.find((a) => a === "water" || a === "eyes")];
-  }
-
-  // ---------- planner ----------
-  function buildPlan(day, profile, history, now) {
-    const today = day.date, wd = weekday(today);
-    const state = learn(history, today);
-    now = night(mins(now || day.checkin_time));
-    const mood = day.mood, screen = day.screen_min, social = day.social_min;
-    const trace = [], extras = {};
-    let items = [];
-    const fire = (rule, ok, reason) => { trace.push({ rule, fired: !!ok, reason }); return ok; };
-
-    const recent = history.filter((d) => d.mood !== null && d.mood !== undefined).map((d) => d.mood).slice(-(T.support_low_days - 1)).concat([mood]);
-    const s1 = recent.length === T.support_low_days && recent.every((m) => m <= T.low_mood_max);
-    if (fire("S1", s1, `needs mood 2 or lower on 3 check-ins in a row; saw ${recent.join(", ")}`))
-      items.push({ rule: "S1", kind: "support", title: "Talk to someone", time: null,
-                   detail: "Tele MANAS 14416 is free and open 24/7. Or message someone you trust.", actions: ["See who to talk to", "Not now"] });
-
-    let start = ceil5(now);
-    const sb = studyBlockToday(profile, wd);
-    if (sb && sb[0] <= start && start < sb[1]) start = sb[1];
-    const sleep = night(mins(profile.sleep_goal));
-    const cutoff = profile.cutoff ? night(mins(profile.cutoff)) : null;
-    let windAt = cutoff !== null ? cutoff : sleep - T.winddown_before_sleep_min;
-    let t = start;
-
-    let r1 = mood < T.okay_mood && screen > T.r1_screen_min;
-    fire("R1", r1, `needs mood below 3 and over 2h 00m on screens; saw mood ${mood}, ${hm(screen)}`);
-    let r2 = !r1 && mood === T.okay_mood && screen > state.heavy_min;
-    fire("R2", r2, r1 ? "skipped: R1 already gives a longer break" : `needs mood exactly 3 and over ${hm(state.heavy_min)} on screens; saw mood ${mood}, ${hm(screen)}`);
-    if ((r1 || r2) && state.rested.includes("break")) {
-      trace.push({ rule: "G5", fired: true, reason: "break was skipped 3 times in a row, resting it for 3 days" });
-      r1 = r2 = false;
-    }
-    if (r1 || r2) {
-      const length = r1 ? 20 : 5;
-      const acts = r1 ? state.activity_order.slice(0, 3) : state.activity_order.slice(0, 1);
-      let title = r1 ? "Phone-free break" : ACT[acts[0]].short;
-      if (r1 && acts[0] === "walk") title = "Tech-free walk";
-      items.push({ rule: r1 ? "R1" : "R2", kind: "break", time: t, length, title, activities: acts,
-                   new_idea: state.explore, detail: acts.map((a) => ACT[a].label).join(", "),
-                   actions: ["Start break", "Not now"] });
-      t += length;
-    }
-
-    const dl = day.deadline;
-    t = ceil5(t + T.break_buffer_min);
-    const gap = windAt - t;
-    let r4 = !!dl && dl.days >= 0 && dl.days <= T.deadline_days && gap >= T.focus_min;
-    const seen = dl ? `${dl.name} in ${dl.days} days` : "no deadline";
-    fire("R4", r4, `needs a deadline within 7 days and 25+ free minutes before wind-down; saw ${seen}, ${Math.max(gap, 0)} free minutes`);
-    if (r4 && state.rested.includes("focus")) { trace.push({ rule: "G5", fired: true, reason: "focus block skipped 3 times in a row, resting it" }); r4 = false; }
-    if (r4) items.push({ rule: "R4", kind: "focus", time: t, length: Math.min(T.focus_max, gap), title: `No-scroll ${dl.name} block`,
-                         detail: `Social apps pause. Just your ${dl.name} and a timer.`, actions: ["Start"] });
-
-    const budget = profile.social_budget !== undefined ? profile.social_budget : 30;
-    const r6 = social > budget;
-    fire("R6", r6, `needs social time over your ${budget}-min budget; saw ${hm(social)}`);
-    extras.pause_apps_on = r6 ? profile.pause_apps || [] : [];
-
-    const late = history.slice(-T.late_nights_window).map((d) => (d.late_night_min || 0) >= T.late_night_min);
-    const lateNights = late.filter(Boolean).length;
-    const r5 = screen > T.heavy_day_default_min || lateNights >= T.late_nights_needed || cutoff !== null;
-    fire("R5", r5, `needs over 5h 00m on screens, late use on 3 of the last 5 nights, or your own cut-off; saw ${hm(screen)}, ${lateNights} late nights` + (cutoff !== null ? ", cut-off set" : ""));
-    const brks = items.filter((i) => i.kind === "break").map((i) => i.time + i.length);
-    const afterBreak = brks.length ? Math.max(...brks) : start;
-    if (r5 && windAt >= start) {
-      if (windAt < afterBreak) {
-        trace.push({ rule: "R5", fired: true, reason: `wind-down moved to ${clock(afterBreak)} so it doesn't cut into the break` });
-        windAt = afterBreak;
+    // G5 nudges ignored 3 times in a row rest for 2 days
+    out.resting = {};
+    const kinds = new Set(); h.forEach(d => (d.nudges || []).forEach(n => kinds.add(n.type)));
+    kinds.forEach(type => {
+      let streak = 0, lastDay = null;
+      for (let i = h.length - 1; i >= 0; i--) {
+        const ns = (h[i].nudges || []).filter(n => n.type === type);
+        if (!ns.length) continue;
+        if (ns.some(n => n.acted)) break;
+        streak += ns.length; if (lastDay == null) lastDay = i;
       }
-      if (cutoff !== null) items.push({ rule: "R11", kind: "winddown", time: cutoff, title: "Your cut-off",
-                                        detail: `You chose this. Heads-up at ${clock(cutoff - T.cutoff_heads_up_min)}.`, actions: [] });
-      else items.push({ rule: "R5", kind: "winddown", time: windAt, title: "Wind-down", detail: "Phone on charger, an hour before sleep.", actions: [] });
-    } else if (r5) trace.push({ rule: "R5", fired: false, reason: "wind-down time has already passed tonight" });
-
-    const sbTom = studyBlockToday(profile, (wd + 1) % 7) !== null;
-    const pickups = day.pickups || 0;
-    const r9 = pickups >= T.pickups_high && sbTom;
-    fire("R9", r9, `needs 80+ pickups and a study block tomorrow; saw ${pickups} pickups, ${sbTom ? "a" : "no"} study block tomorrow`);
-    if (r9 && !state.rested.includes("digest")) extras.digest = "Group chats arrive together twice during tomorrow's study block.";
-
-    const n40 = (day.sessions || []).filter((s) => s >= T.eye_session_min).length;
-    const r7 = n40 >= T.eye_sessions_count;
-    fire("R7", r7, `needs 3+ sessions of 40+ minutes; saw ${n40}`);
-    extras.tip = r7 ? ["20-20-20 rule", copy("R7").replace("{n}", n40)] : null;
-
-    const r8 = lateNights >= T.late_nights_needed;
-    fire("R8", r8, `needs 30+ minutes after 11 pm on 3 of the last 5 nights; saw ${lateNights}`);
-    extras.habit = r8 ? "Phone outside the bedroom" : null;
-
-    const pr = { support: 0, break: 1, focus: 2, winddown: 3 };
-    items.sort((a, b) => pr[a.kind] - pr[b.kind] || (a.time || 0) - (b.time || 0));
-    const dropped = items.slice(LIM.max_plan_items);
-    items = items.slice(0, LIM.max_plan_items);
-    for (const d of dropped) trace.push({ rule: "G3", fired: true, reason: `plan already has 3 items, dropped ${d.title}` });
-    items.sort((a, b) => (a.time !== null) - (b.time !== null) || (a.time || 0) - (b.time || 0));
-
-    return { items, why: whyText(day, items), learning_note: learningNote(items, state), extras, trace, state, pause_options: pauseCardOptions(state) };
+      if (streak >= REST_AFTER && h.length - 1 - lastDay < REST_DAYS) out.resting[type] = true;
+    });
+    // insight: mood on heavy vs light screen days (needs 3 of each)
+    const heavy = h.filter(d => d.screen > (d.goal || DEFAULT_PROFILE.screenGoal)).map(d => d.mood);
+    const light = h.filter(d => d.screen <= (d.goal || DEFAULT_PROFILE.screenGoal)).map(d => d.mood);
+    if (heavy.length >= 3 && light.length >= 3) out.insight = { heavy: +avg(heavy).toFixed(1), light: +avg(light).toFixed(1), nHeavy: heavy.length, nLight: light.length };
+    return out;
   }
 
-  function whyText(day, items) {
-    const kinds = {}; for (const i of items) kinds[i.kind] = i;
-    let s = `You logged ${MOOD_FACE[day.mood]} ${day.mood}/5 and ${hm(day.screen_min)} on screens`;
-    s += day.social_min ? `, ${hm(day.social_min)} of it social.` : ".";
-    if (kinds.support) s += " It's been a heavy few days, so talking to someone comes first.";
-    if (kinds.break && kinds.break.rule === "R1") s += " When mood is low and screen time is high, a real break helps more than another scroll.";
-    else if (kinds.break) s += " It's a busier screen day than usual for you, so one short break.";
-    if (kinds.focus) s += ` You have ${article(day.deadline.name)} ${day.deadline.name} due ${day.deadline.due}, so I kept one focus block.`;
-    if (!items.length) s += " Nothing needs fixing tonight. Enjoy your evening.";
-    return s.split("0h 00m").join("0 min");
-  }
+  /* ---------- the plan ---------- */
+  function buildPlan(today, profile, history) {
+    const p = Object.assign({}, DEFAULT_PROFILE, profile || {});
+    const h = history || [];
+    const L = learn(h);
+    const mood = Math.round(today.mood), screen = today.screen, social = today.social || 0, now = today.now;
+    const tough = L.on && L.toughDay != null && today.weekday === L.toughDay;
+    const fired = [], items = [];
+    const resting = L.resting || {};
+    const add = (it) => items.push(it);
+    const startAt = Math.max(r5(now + 10), now + 10);
 
-  function learningNote(items, state) {
-    const b = items.find((i) => i.kind === "break");
-    if (!b || !state.learning_on) return b ? "Learning your patterns: ideas are in the starting order for now." : null;
-    let s = "Ideas you actually do come first.";
-    if (b.new_idea) s += ` One new idea to try: ${ACT[b.new_idea].short.toLowerCase()}.`;
-    return s;
-  }
-
-  function liveNudge(kind, t, profile, today, sentToday, lastPause, history, app, inFocus) {
-    const wd = weekday(today), state = learn(history, today);
-    if (["C1", "R3", "R11"].includes(kind)) {
-      const q = inQuiet(profile, t, wd);
-      if (q) return [false, `G1: ${q}`];
-      if (sentToday >= LIM.max_push_per_day) return [false, "G2: already 3 notifications today"];
-      if (state.rested.includes(kind)) return [false, "G5: ignored 3 times in a row, resting"];
-      return [true, "ok"];
+    // S1 safety comes before everything and can never be switched off
+    const recent = h.slice(-2).map(d => d.mood).concat([mood]);
+    if (recent.length === 3 && recent.every(m => m <= 2)) {
+      fired.push({ id: "S1", why: "your mood has been low three check-ins in a row" });
+      add({ id: "S1", kind: "support", title: "Talk to someone today", time: null, mins: null,
+        detail: "A friend, a parent, a teacher you trust. Tele MANAS is free and open all day: call 14416.", acts: [] });
     }
-    if (kind === "pause") {
-      if (!(profile.pause_apps || []).includes(app)) return [false, "G4: not an app you picked"];
-      const cutoff = profile.cutoff ? night(mins(profile.cutoff)) : null;
-      const ctx = inFocus || inQuiet(profile, t, wd) === "study block" || night(t) >= night(mins(T.late_night_start)) || (cutoff !== null && night(t) >= cutoff);
-      if (!ctx) return [false, "G4: not in a focus block, study block or late at night"];
-      if (lastPause !== null && lastPause !== undefined && night(t) - night(lastPause) < LIM.pause_cooldown_min) return [false, "G4: pause card shown less than 30 min ago"];
-      return [true, "ok"];
+    // the break: R1 is the brief's rule
+    let brk = null;
+    if (mood < 3 && screen > 120) brk = { id: "R1", mins: tough ? 25 : 20, why: `your mood is ${mood}/5 and you've had ${hm(screen)} on screens` };
+    else if (mood >= 3 && screen > p.screenGoal) brk = { id: "R2", mins: tough ? 15 : 10, why: `${hm(screen)} on screens is over your ${hm(p.screenGoal)} goal` };
+    if (brk && !resting.break) {
+      let at = startAt, timing = "soon";
+      if (L.on && L.dipTime != null && L.dipTime - 15 >= now + 10 && L.dipTime - 15 < p.bedtime - 60) { at = L.dipTime - 15; timing = "learned"; }
+      const ideas = L.order.slice(0, 3);
+      const fresh = L.on ? Object.keys(ACTS).filter(k => !ideas.includes(k)).sort((a, b) => L.tally[a].shown - L.tally[b].shown || PRIOR[b] - PRIOR[a])[0] : null;
+      fired.push({ id: brk.id, why: brk.why });
+      if (timing === "learned") fired.push({ id: "L2", why: `you usually dip around ${fmt(L.dipTime)}, so the break comes first` });
+      add({ id: brk.id, kind: "break", title: `${brk.mins}-min phone-free break`, time: at, mins: brk.mins,
+        detail: "Phone face-down. Pick any of these:", acts: ideas, fresh });
+    } else if (brk && resting.break) {
+      fired.push({ id: "G5", why: "you skipped breaks 3 times in a row, so they are resting for 2 days" });
     }
-    return [false, "unknown nudge"];
+    // R3: a good day gets noticed, not a lecture
+    if (mood >= 4 && screen <= p.screenGoal) fired.push({ id: "R3", why: `good mood and screen time under your goal`, praise: true });
+    // R5 gratitude when low
+    if (mood < 3) {
+      fired.push({ id: "R5", why: "writing down one good thing helps on low days" });
+      add({ id: "R5", kind: "journal", title: "Write one good thing", time: null, mins: 2, detail: "Even a small one. Patch will keep it private.", acts: [] });
+    }
+    // R6 focus when study is still to come, or a deadline is close
+    const studyLeft = now < p.studyEnd;
+    if ((studyLeft || (today.deadlineDays != null && today.deadlineDays <= 3)) && !resting.focus) {
+      const at = Math.max(startAt, items.some(i => i.kind === "break") ? (items.find(i => i.kind === "break").time + items.find(i => i.kind === "break").mins + 5) : startAt);
+      if (at + 25 <= quietStart(p)) {
+        fired.push({ id: "R6", why: today.deadlineDays != null && today.deadlineDays <= 3 ? `a deadline in ${today.deadlineDays} day${today.deadlineDays === 1 ? "" : "s"}` : "study time is still ahead tonight" });
+        add({ id: "R6", kind: "focus", title: "25-min focus block", time: r5(at), mins: 25, detail: "Phone in another room. Patch mutes everything except calls.", acts: [] });
+      }
+    }
+    // R4 social budget
+    if (social > p.socialGoal && !resting.social) {
+      fired.push({ id: "R4", why: `${hm(social)} on social apps is over your ${p.socialGoal}-min budget` });
+      add({ id: "R4", kind: "social", title: "Social apps rest till morning", time: null, mins: null, detail: "Patch adds a 5-second pause before Instagram and YouTube open. You can always continue.", acts: [] });
+    }
+    // R7 wind-down: every evening plan ends with it
+    if (now < quietStart(p)) {
+      fired.push({ id: "R7", why: `bedtime is ${fmt(p.bedtime)}` });
+      add({ id: "R7", kind: "wind", title: "Phone on the charger", time: quietStart(p), mins: null, detail: "Outside your room if you can. Quiet hours start, no notifications.", acts: [] });
+    }
+    // G1 quiet hours: nothing with a time inside quiet hours except the wind-down
+    let plan = items.filter(i => i.time == null || i.kind === "wind" || !inQuiet(i.time, p) );
+    // G3 keep it small
+    const dropped = plan.slice(MAX_ITEMS).map(i => i.id);
+    plan = plan.slice(0, MAX_ITEMS);
+    plan.sort((a, b) => (a.kind === "support" ? -1 : 0) - (b.kind === "support" ? -1 : 0) || (a.time ?? 9999) - (b.time ?? 9999));
+    const kept = new Set(plan.map(i => i.id).concat(["L2"]));
+    const reasons = fired.filter(f => !f.praise && kept.has(f.id)).map(f => ({ id: f.id, text: f.why }));
+    return { plan, fired, dropped, learned: L, tough, why: whyText(fired, mood, screen, tough), reasons, mood, screen };
   }
 
-  Object.assign(api, { learn, buildPlan, checkinTime, pauseCardOptions, liveNudge, studyBlockToday, inQuiet, weekday });
-  return api;
-});
+  function whyText(fired, mood, screen, tough) {
+    const parts = fired.filter(f => !f.praise && f.id !== "G5").map(f => f.why);
+    const praise = fired.find(f => f.praise);
+    let s = praise ? "Nice one: good mood and you're under your screen goal. " : "";
+    if (parts.length) s += "Patch planned this because " + parts.slice(0, 3).join("; ") + ".";
+    if (tough) s += " Today is usually a harder day for you, so the break is a little longer.";
+    if (!parts.length && !praise) s = "Nothing to fix today. Enjoy your evening.";
+    return s.trim();
+  }
+
+  /* ---------- notifications during the day ---------- */
+  const NUDGES = {
+    long: t => "5-minute breathing break? You've been on screens for 50 minutes straight.",
+    checkin: t => "Quick check-in? It takes 10 seconds.",
+    walk: t => "The sun's out. Take a tech-free walk?",
+    wind: t => "15 minutes to quiet hours. Time to put the phone on the charger."
+  };
+  function liveNudge(type, t, profile, sentToday, history) {
+    const p = Object.assign({}, DEFAULT_PROFILE, profile || {});
+    const L = learn(history || []);
+    if (inQuiet(t, p) ) return { send: false, why: "G1: quiet hours" };
+    if (t >= p.studyStart && t < p.studyEnd && type !== "checkin") return { send: false, why: "G1: inside a study block" };
+    if ((sentToday || 0) >= MAX_PUSH) return { send: false, why: "G2: already 3 today" };
+    if (L.resting && L.resting[type]) return { send: false, why: "G5: ignored 3 times, resting" };
+    return { send: true, text: NUDGES[type](t), why: "ok", actions: ["Start", "Not now"] };
+  }
+
+  const api = { ACTS, PRIOR, buildPlan, learn, liveNudge, fmt, hm, DEFAULT_PROFILE, DAYS, LEARN_AFTER, MAX_ITEMS, inQuiet, defaultReminder: p => defaultReminder(Object.assign({}, DEFAULT_PROFILE, p || {})) };
+  if (typeof module !== "undefined") module.exports = api; else root.MindPatchAI = api;
+})(typeof window !== "undefined" ? window : globalThis);

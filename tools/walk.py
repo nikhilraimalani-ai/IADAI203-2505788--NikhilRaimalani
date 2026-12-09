@@ -1,0 +1,51 @@
+"""Click through the whole prototype like a user, screenshot every screen, report JS errors."""
+import asyncio, os, sys
+from playwright.async_api import async_playwright
+OUT = sys.argv[1] if len(sys.argv) > 1 else "out/walk"
+os.makedirs(OUT, exist_ok=True)
+URL = "file://" + os.path.abspath("app/index.html") + ("?clean=1" if os.environ.get("CLEAN") else "")
+async def main():
+    async with async_playwright() as p:
+        b = await p.chromium.launch(); pg = await b.new_page(viewport={"width": 1440, "height": 920}, device_scale_factor=2)
+        errs = []; pg.on("pageerror", lambda e: errs.append(str(e))); pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+        await pg.goto(URL); await pg.evaluate("document.fonts.ready"); await pg.wait_for_timeout(400)
+        n = [0]
+        async def snap(name, full=False):
+            n[0] += 1; await pg.wait_for_timeout(450)
+            path = f"{OUT}/{n[0]:02d}-{name}.png"
+            if full: await pg.screenshot(path=path)
+            else: await pg.locator(".phone").screenshot(path=path)
+        async def click(sel): await pg.locator("#app " + sel).first.click()
+        await snap("splash"); await snap("desktop-splash", True)
+        await click("[data-go=lock]"); await snap("lock")
+        await click(".notif[data-go=mood]"); await snap("mood-empty")
+        await pg.evaluate("""()=>{const s=document.querySelector('#mslider');s.value=2.1;s.dispatchEvent(new Event('input'));s.dispatchEvent(new Event('change'))}""")
+        await click("[data-tag=Stressed]"); await click("[data-tag=Exams]"); await snap("mood-set")
+        await pg.evaluate("""()=>{const s=document.querySelector('#mslider');s.value=4.9;s.dispatchEvent(new Event('input'))}"""); await snap("mood-great")
+        await pg.evaluate("""()=>{const s=document.querySelector('#mslider');s.value=2;s.dispatchEvent(new Event('input'));s.dispatchEvent(new Event('change'))}""")
+        await click("#mnext"); await snap("screen-sync")
+        await pg.locator("#app .view").evaluate("v=>v.scrollTop=400"); await snap("screen-sync-scrolled")
+        await click("[data-st=man]"); await click("[data-man=social][data-d='15']"); await snap("screen-manual")
+        await click("[data-st=sync]"); await click("[data-act=plan]"); await snap("plan"); await snap("desktop-plan", True)
+        await pg.locator("#app .view").evaluate("v=>v.scrollTop=420"); await snap("plan-scrolled")
+        await click("[data-act=startbreak]"); await pg.wait_for_timeout(1500); await snap("break")
+        await click("[data-tick=walk]"); await click("[data-tick=water]"); await snap("break-ticked")
+        await click("[data-act=donebreak]"); await pg.wait_for_timeout(300); await snap("reward")
+        await click("[data-go=plan]"); await snap("plan-after")
+        await click("[data-go=journal]"); await pg.fill("#jtext", "Mum packed my favourite lunch and I finished two past papers."); await click("[data-js='⭐']"); await snap("journal-writing")
+        await click("[data-act=savej]"); await pg.locator("#app .view").evaluate("v=>v.scrollTop=520"); await snap("journal-saved")
+        await click(".nav [data-go=habits]"); await snap("habits")
+        await click("[data-habit=walk]"); await snap("habits-ticked")
+        await pg.locator("#app .view").evaluate("v=>v.scrollTop=600"); await snap("habits-badges")
+        await click("[data-act=addhabit]"); await snap("habits-add")
+        await click("[data-goal='3']"); await click("[data-newhabit^='Phone-free']"); await pg.locator("#app .view").evaluate("v=>v.scrollTop=300"); await snap("habits-added"); await click(".nav [data-go=home]"); await snap("home-after")
+        await click("[data-go=tips]"); await snap("tips"); await click("[data-act=tipnext]"); await click("[data-act=tipnext]"); await snap("tips-3")
+        await pg.locator("[data-sim=reset]").click(); await pg.wait_for_timeout(300)
+        await pg.locator("[data-jump=learn]").click(); await snap("learn"); await pg.locator("#app .view").evaluate("v=>v.scrollTop=500"); await snap("learn-scrolled")
+        await pg.locator("[data-jump=you]").click(); await snap("you")
+        await pg.locator("[data-jump=home]").click(); await snap("home-before")
+        await pg.locator("[data-sim=notify]").click(); await snap("banner")
+        await pg.locator("[data-sim=safety]").click(); await snap("plan-safety")
+        print("screens:", n[0]); print("ERRORS:" if errs else "no JS errors", errs[:10])
+        await b.close()
+asyncio.run(main())

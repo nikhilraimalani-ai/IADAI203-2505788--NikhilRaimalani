@@ -1,0 +1,74 @@
+{
+ "totals": {
+  "axe": 0,
+  "targets": 0,
+  "small": 0
+ },
+ "screens": {
+  "splash": {
+   "axe": [],
+   "targets": [],
+   "small": []
+  },
+  "lock": {
+   "axe": [],
+   "targets": [],
+   "small": []
+  },
+  "home": {
+   "axe": [],
+   "targets": [],
+   "small": []
+  },
+  "mood": {
+   "axe": [],
+   "targets": [],
+   "small": []
+  },
+  "screen": {
+   "axe": [],
+   "targets": [],
+   "small": []
+  },
+  "plan": {
+   "axe": [],
+   "targets": [],
+   "small": []
+  },
+  "break": {
+   "axe": [],
+   "targets": [],
+   "small": []
+  },
+  "reward": {
+   "axe": [],
+   "targets": [],
+   "small": []
+  },
+  "journal": {
+   "axe": [],
+   "targets": [],
+   "small": []
+  },
+  "habits": {
+   "axe": [],
+   "targets": [],
+   "small": []
+  },
+  "tips": {
+   "axe": [],
+   "targets": [],
+   "small": []
+  },
+  "learn": {
+   "axe": [],
+   "targets": [],
+   "small": []
+  },
+  "you": {
+   "axe": [],
+   "targets": [],
+   "small": []
+  }
+ }
+}

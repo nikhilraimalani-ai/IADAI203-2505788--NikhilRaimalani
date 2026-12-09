@@ -1,0 +1,24 @@
+/* MindPatch 2.0 design tokens. Playful, warm, calm. */
+@font-face{font-family:Fredoka;font-weight:500;src:url(../fonts/fredoka-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Fredoka;font-weight:600;src:url(../fonts/fredoka-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Fredoka;font-weight:700;src:url(../fonts/fredoka-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:400;src:url(../fonts/nunito-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:600;src:url(../fonts/nunito-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:700;src:url(../fonts/nunito-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:800;src:url(../fonts/nunito-latin-800-normal.woff2) format("woff2")}
+:root{
+  --cream:#FFF8EE; --paper:#FFFFFF; --sand:#F6ECDD; --line:#EADFCF;
+  --ink:#2A2342; --ink2:#5B5475; --ink3:#7D7696;
+  --lav:#E9E2FF; --lav2:#C9BBFF; --purple:#6C4CF1; --purple-d:#5136C9;
+  --sky:#DDF0FF; --sky2:#A8D8FF; --blue:#2F7FE0;
+  --peach:#FFE6D6; --peach2:#FFC2A1; --orange:#F2662B; --orange-d:#C94E19;
+  --mint:#DDF6EA; --mint2:#9FE2C2; --green:#1E9E66; --green-d:#167A4E;
+  --butter:#FFF3C4; --butter2:#FFD95E; --gold:#B57D00;
+  --rose:#FFE1E8; --rose2:#FFAFC2; --pink:#D93D6A;
+  --m1:#8FA5F5; --m2:#B39CFF; --m3:#FFD36B; --m4:#7FDDB0; --m5:#FF9E7D;
+  --r-s:14px; --r:22px; --r-l:30px;
+  --lift:0 4px 0 rgba(42,35,66,.10);
+  --soft:0 10px 30px -12px rgba(42,35,66,.25);
+  --head:"Fredoka",ui-rounded,system-ui,sans-serif;
+  --body:"Nunito",system-ui,sans-serif;
+}

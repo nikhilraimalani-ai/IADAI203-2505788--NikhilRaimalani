@@ -1,0 +1,373 @@
+{
+ "totals": {
+  "axe": 47,
+  "targets": 27,
+  "small": 39
+ },
+ "screens": {
+  "splash": {
+   "axe": [],
+   "targets": [],
+   "small": []
+  },
+  "lock": {
+   "axe": [],
+   "targets": [],
+   "small": []
+  },
+  "home": {
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 9,
+     "ex": [
+      ".view > .between.row > div > .kick :: Element has insufficient color contrast of 4.06 (foreground color: #7d7696, background color: #fff8ee, font size: 9.0pt (12px), font weight:",
+      "button[data-go=\"screen\"] > .between.row > div:nth-child(1) > .kick :: Element has insufficient color contrast of 4.28 (foreground color: #7d7696, background color: #ffffff, font size: 9.0pt (12px), font weight:",
+      ".tint-butter > div:nth-child(2) > .kick :: Element has insufficient color contrast of 3.19 (foreground color: #b57d00, background color: #fff3c4, font size: 9.0pt (12px), font weight:"
+     ]
+    }
+   ],
+   "targets": [
+    {
+     "t": "You",
+     "w": 43,
+     "h": 44
+    }
+   ],
+   "small": [
+    "11.5px: Today",
+    "11.5px: Plan",
+    "11.5px: Journal",
+    "11.5px: Habits",
+    "11.5px: You"
+   ]
+  },
+  "mood": {
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 4,
+     "ex": [
+      ".kick :: Element has insufficient color contrast of 4.06 (foreground color: #7d7696, background color: #fff8ee, font size: 9.0pt (12px), font weight:",
+      ".scale > span:nth-child(1) :: Element has insufficient color contrast of 4.06 (foreground color: #7d7696, background color: #fff8ee, font size: 9.4pt (12.5px), font weigh",
+      ".scale > span:nth-child(2) :: Element has insufficient color contrast of 4.06 (foreground color: #7d7696, background color: #fff8ee, font size: 9.4pt (12.5px), font weigh"
+     ]
+    }
+   ],
+   "targets": [
+    {
+     "t": "Tired",
+     "w": 66,
+     "h": 40
+    },
+    {
+     "t": "Stressed",
+     "w": 89,
+     "h": 40
+    },
+    {
+     "t": "Exams",
+     "w": 75,
+     "h": 40
+    },
+    {
+     "t": "Lonely",
+     "w": 75,
+     "h": 40
+    },
+    {
+     "t": "Bored",
+     "w": 71,
+     "h": 40
+    },
+    {
+     "t": "Anxious",
+     "w": 85,
+     "h": 40
+    },
+    {
+     "t": "Calm",
+     "w": 66,
+     "h": 40
+    },
+    {
+     "t": "Proud",
+     "w": 71,
+     "h": 40
+    },
+    {
+     "t": "Happy",
+     "w": 75,
+     "h": 40
+    }
+   ],
+   "small": []
+  },
+  "screen": {
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 2,
+     "ex": [
+      ".kick :: Element has insufficient color contrast of 4.06 (foreground color: #7d7696, background color: #fff8ee, font size: 9.0pt (12px), font weight:",
+      ".pill :: Element has insufficient color contrast of 3.82 (foreground color: #c94e19, background color: #ffe6d6, font size: 9.0pt (12px), font weight:"
+     ]
+    }
+   ],
+   "targets": [
+    {
+     "t": "Synced",
+     "w": 159,
+     "h": 42
+    },
+    {
+     "t": "Enter manually",
+     "w": 159,
+     "h": 42
+    }
+   ],
+   "small": []
+  },
+  "plan": {
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 6,
+     "ex": [
+      ".t > .kick :: Element has insufficient color contrast of 4.06 (foreground color: #7d7696, background color: #fff8ee, font size: 9.0pt (12px), font weight:",
+      "button[data-go=\"home\"] > span :: Element has insufficient color contrast of 4.28 (foreground color: #7d7696, background color: #ffffff, font size: 8.6pt (11.5px), font weigh",
+      "button[data-go=\"plan\"] > span :: Element has insufficient color contrast of 4.25 (foreground color: #6c4cf1, background color: #e9e2ff, font size: 8.6pt (11.5px), font weigh"
+     ]
+    }
+   ],
+   "targets": [
+    {
+     "t": "Learning on \u00b7 8 days of your p",
+     "w": 295,
+     "h": 22
+    }
+   ],
+   "small": [
+    "11.5px: Today",
+    "11.5px: Plan",
+    "11.5px: Journal",
+    "11.5px: Habits",
+    "11.5px: You"
+   ]
+  },
+  "break": {
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 1,
+     "ex": [
+      ".green :: Element has insufficient color contrast of 3.42 (foreground color: #ffffff, background color: #1e9e66, font size: 13.5pt (18px), font weight"
+     ]
+    }
+   ],
+   "targets": [],
+   "small": []
+  },
+  "reward": {
+   "axe": [],
+   "targets": [],
+   "small": []
+  },
+  "journal": {
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 7,
+     "ex": [
+      ".between.row:nth-child(1) > div > .kick :: Element has insufficient color contrast of 4.06 (foreground color: #7d7696, background color: #fff8ee, font size: 9.0pt (12px), font weight:",
+      ".orange :: Element has insufficient color contrast of 3.82 (foreground color: #c94e19, background color: #ffe6d6, font size: 9.0pt (12px), font weight:",
+      "button[data-go=\"home\"] > span :: Element has insufficient color contrast of 4.28 (foreground color: #7d7696, background color: #ffffff, font size: 8.6pt (11.5px), font weigh"
+     ]
+    }
+   ],
+   "targets": [
+    {
+     "t": "Colour Really low",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "t": "Colour A bit low",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "t": "Colour Okay",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "t": "Colour Good",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "t": "Colour Great",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "t": "Sticker \ud83c\udf38",
+     "w": 54,
+     "h": 40
+    },
+    {
+     "t": "Sticker \u2615",
+     "w": 54,
+     "h": 40
+    },
+    {
+     "t": "Sticker \ud83d\udcda",
+     "w": 54,
+     "h": 40
+    },
+    {
+     "t": "Sticker \ud83c\udfd0",
+     "w": 54,
+     "h": 40
+    },
+    {
+     "t": "Sticker \ud83c\udf19",
+     "w": 54,
+     "h": 40
+    },
+    {
+     "t": "Sticker \u2b50",
+     "w": 54,
+     "h": 40
+    },
+    {
+     "t": "Sticker \ud83c\udfb6",
+     "w": 54,
+     "h": 40
+    },
+    {
+     "t": "Sticker \ud83d\udc36",
+     "w": 54,
+     "h": 40
+    }
+   ],
+   "small": [
+    "11px: M",
+    "11px: T",
+    "11px: W",
+    "11px: F",
+    "11px: S",
+    "11.5px: Today",
+    "11.5px: Plan",
+    "11.5px: Journal",
+    "11.5px: Habits",
+    "11.5px: You"
+   ]
+  },
+  "habits": {
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 6,
+     "ex": [
+      ".kick :: Element has insufficient color contrast of 4.06 (foreground color: #7d7696, background color: #fff8ee, font size: 9.0pt (12px), font weight:",
+      "button[data-go=\"home\"] > span :: Element has insufficient color contrast of 4.28 (foreground color: #7d7696, background color: #ffffff, font size: 8.6pt (11.5px), font weigh",
+      "button[data-go=\"plan\"] > span :: Element has insufficient color contrast of 4.28 (foreground color: #7d7696, background color: #ffffff, font size: 8.6pt (11.5px), font weigh"
+     ]
+    }
+   ],
+   "targets": [
+    {
+     "t": "\ud83e\udde3 Scarf",
+     "w": 81,
+     "h": 34
+    }
+   ],
+   "small": [
+    "11px: Earned",
+    "11px: 7 days in a row",
+    "11px: 5 focus blocks",
+    "11px: Breathing break x3",
+    "11.5px: Today",
+    "11.5px: Plan",
+    "11.5px: Journal",
+    "11.5px: Habits",
+    "11.5px: You"
+   ]
+  },
+  "tips": {
+   "axe": [
+    {
+     "id": "button-name",
+     "impact": "critical",
+     "n": 1,
+     "ex": [
+      ".white :: Element does not have inner text that is visible to screen readers"
+     ]
+    },
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 1,
+     "ex": [
+      ".kick :: Element has insufficient color contrast of 4.06 (foreground color: #7d7696, background color: #fff8ee, font size: 9.0pt (12px), font weight:"
+     ]
+    }
+   ],
+   "targets": [],
+   "small": []
+  },
+  "learn": {
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 3,
+     "ex": [
+      ".kick :: Element has insufficient color contrast of 4.06 (foreground color: #7d7696, background color: #fff8ee, font size: 9.0pt (12px), font weight:",
+      ".legend-over :: Element has insufficient color contrast of 3.51 (foreground color: #8c78e8, background color: #ffffff, font size: 10.1pt (13.5px), font weig",
+      ".legend-under :: Element has insufficient color contrast of 3.42 (foreground color: #1e9e66, background color: #ffffff, font size: 10.1pt (13.5px), font weig"
+     ]
+    }
+   ],
+   "targets": [],
+   "small": [
+    "11px: M",
+    "11px: T",
+    "11px: W",
+    "11px: F",
+    "11px: S"
+   ]
+  },
+  "you": {
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 7,
+     "ex": [
+      ".kick.mt20:nth-child(4) :: Element has insufficient color contrast of 4.06 (foreground color: #7d7696, background color: #fff8ee, font size: 9.0pt (12px), font weight:",
+      ".kick.mt20:nth-child(6) :: Element has insufficient color contrast of 4.06 (foreground color: #7d7696, background color: #fff8ee, font size: 9.0pt (12px), font weight:",
+      "button[data-go=\"home\"] > span :: Element has insufficient color contrast of 4.28 (foreground color: #7d7696, background color: #ffffff, font size: 8.6pt (11.5px), font weigh"
+     ]
+    }
+   ],
+   "targets": [],
+   "small": [
+    "11.5px: Today",
+    "11.5px: Plan",
+    "11.5px: Journal",
+    "11.5px: Habits",
+    "11.5px: You"
+   ]
+  }
+ }
+}
