@@ -1,15 +1,14 @@
 {
   "name": "Nikhil Raimalani",
-  "registration_number": "(add registration number)",
+  "registration_number": "1000496",
   "student_id": "2505788",
   "crs": "Artificial Intelligence",
   "course": "IB Career-related Programme (IBCP)",
-  "school": "(add school name)",
   "assessment": "Year 2 Summative: Critical and Creative Thinking, Scenario 2 (MindPatch)",
-  "date": "(add date)",
   "github_url": "https://github.com/nikhilraimalani-ai/IADAI203-2505788--NikhilRaimalani",
-  "canva_url": "(add Canva view link)",
-  "figma_url": "https://www.figma.com/design/DGN0vjQD26KqY3yikwkkU8",
+  "canva_url": "https://canva.link/r6rpq4y4c2wrx2e",
+  "figma_url": "https://www.figma.com/design/DGN0vjQD26KqY3yikwkkU8?node-id=6-216",
   "simulator_url": "https://nikhilraimalani-ai.github.io/IADAI203-2505788--NikhilRaimalani/simulator/",
-  "collaborator": "ai.assignments@wacpinternational.org"
+  "collaborator": "ai.assignments@wacpinternational.org",
+  "collaborator_added": false
 }

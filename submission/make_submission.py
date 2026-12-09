@@ -5,7 +5,7 @@ from playwright.async_api import async_playwright
 HERE = os.path.dirname(os.path.abspath(__file__))
 d = json.load(open(os.path.join(HERE, "details.json"), encoding="utf-8"))
 rows = [("Student name", d["name"]), ("Registration number", d["registration_number"]), ("Student ID", d["student_id"]),
-        ("CRS", d["crs"]), ("Course", d["course"]), ("School", d["school"]), ("Assessment", d["assessment"]), ("Submitted", d["date"])]
+        ("CRS", d["crs"]), ("Course", d["course"]), ("Assessment", d["assessment"])]
 links = [("GitHub repository", d["github_url"]), ("Clickable prototype (Canva)", d["canva_url"]), ("Low-fi wireframes (Figma)", d["figma_url"]),
          ("AI planner simulator", d["simulator_url"])]
 html = f"""<!doctype html><html><head><meta charset="utf-8">
@@ -18,7 +18,7 @@ a{{color:#4547B8;word-break:break-all}}h2{{font-family:Lora,serif;font-size:15pt
 <table>{''.join(f'<tr><td>{e(a)}</td><td>{e(b)}</td></tr>' for a, b in rows)}</table>
 <h2>Links</h2><table>{''.join(f'<tr><td>{e(a)}</td><td><a href="{e(b)}">{e(b)}</a></td></tr>' for a, b in links)}</table>
 <h2>What's in the repository</h2><p>Research and personas (Stage 1), ideation and wireframes (Stage 2), the clickable hi-fi prototype (Stage 3), the AI logic with code, tests and a simulator (Stage 4), and two rounds of testing with two iterations (Stage 5). Start with README.md.</p>
-<p class="note">Repository access has been given to {e(d["collaborator"])}.</p></body></html>"""
+{f'<p class="note">Repository access has been given to {e(d["collaborator"])}.</p>' if d.get("collaborator_added") else ""}</body></html>"""
 open(os.path.join(HERE, "submission.html"), "w", encoding="utf-8").write(html)
 async def main():
     async with async_playwright() as p:

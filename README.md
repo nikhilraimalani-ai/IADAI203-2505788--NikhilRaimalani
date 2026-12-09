@@ -5,20 +5,19 @@
 | | |
 |---|---|
 | **Student** | Nikhil Raimalani |
-| **Registration number** | *(add your registration number)* |
+| **Registration number** | 1000496 |
 | **Student ID** | 2505788 |
 | **CRS** | Artificial Intelligence |
 | **Course** | IB Career-related Programme (IBCP) |
-| **School** | *(add your school name)* |
 | **Assessment** | Year 2 Summative: Critical and Creative Thinking, Scenario 2 "MindPatch" |
 
 ### Try it
 
 | What | Link |
 |---|---|
-| Clickable prototype (Canva, 15 screens) | *(add the Canva view link after importing `prototype/MindPatch-Stage3-Prototype.pptx`)* |
+| Clickable prototype (Canva, 15 screens) | [MindPatch Prototype v1.2 in Canva](https://canva.link/r6rpq4y4c2wrx2e) (view only, no sign-in needed) |
 | Clickable prototype (PDF backup, works in any PDF viewer) | [`prototype/MindPatch-Stage3-Prototype-clickable.pdf`](prototype/MindPatch-Stage3-Prototype-clickable.pdf) |
-| Low-fi wireframes (Figma) | [Stage 2 wireframes in Figma](https://www.figma.com/design/DGN0vjQD26KqY3yikwkkU8) |
+| Low-fi wireframes (Figma) | [Stage 2 wireframes in Figma](https://www.figma.com/design/DGN0vjQD26KqY3yikwkkU8?node-id=6-216) |
 | AI planner simulator (runs the real rules in your browser) | [https://nikhilraimalani-ai.github.io/IADAI203-2505788--NikhilRaimalani/simulator/](https://nikhilraimalani-ai.github.io/IADAI203-2505788--NikhilRaimalani/simulator/) (or open [`simulator/index.html`](simulator/index.html) after downloading) |
 
 ![All 15 screens of the MindPatch prototype](assets/stage3/all-screens.png)
@@ -37,7 +36,7 @@
 8. [What's in this repo](#8-whats-in-this-repo)
 9. [How to run the code](#9-how-to-run-the-code)
 10. [References](#10-references)
-11. [Tools and acknowledgements](#11-tools-and-acknowledgements)
+11. [Tools](#11-tools)
 
 Each stage has a full write-up in [`docs/`](docs/). This README is the short version.
 
@@ -348,9 +347,8 @@ Yang, E., Schamber, E., Meyer, R. M. L., & Gold, J. I. (2018). Happier Healers: 
 
 ---
 
-## 11. Tools and acknowledgements
+## 11. Tools
 
 - **Design and prototyping:** Figma (Stage 2 wireframes), Canva (hi-fi prototype), HTML/CSS for exact screen layouts.
 - **Code:** Python 3 (engine, simulation, tests, image building), JavaScript (simulator), Playwright (rendering), python-pptx (Canva export), axe-core 4.10 (accessibility audit).
 - **Fonts:** DM Sans and Lora (Google Fonts, Open Font License).
-- **AI assistance:** *(write how you used AI tools, as your school's academic integrity policy asks)*
