@@ -6,10 +6,7 @@
 |---|---|
 | **Student** | Nikhil Raimalani |
 | **Registration number** | 1000496 |
-| **Student ID** | 2505788 |
-| **CRS** | Artificial Intelligence |
-| **Course** | IB Career-related Programme (IBCP) |
-| **Assessment** | Year 2 Summative: Critical and Creative Thinking, Scenario 2 "MindPatch" |
+
 
 ### Try it
 
