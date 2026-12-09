@@ -7,7 +7,7 @@
 **A playful digital detox and wellness planner for students.**
 Log your mood, see your screen time, get a small kind plan from an AI that learns your patterns, write down good things, and grow Patch by looking after yourself.
 
-### [▶ Open the working prototype](https://nikhilraimalani-ai.github.io/IADAI203-2505788--NikhilRaimalani/app/) · [Canva clickable version](https://canva.link/u123hn1nrk9a6ih) · [AI simulation log](ai/sim/behaviour-log.xlsx)
+### [▶ Open the working prototype](https://nikhilraimalani-ai.github.io/IADAI203-2505788--NikhilRaimalani/app/) · [Canva clickable version](https://canva.link/u123hn1nrk9a6ih) · [Figma screens and boards](https://www.figma.com/design/DGN0vjQD26KqY3yikwkkU8/MindPatch---Digital-Detox-and-Wellness-Planner?node-id=12-216) · [AI simulation log](ai/sim/behaviour-log.xlsx)
 
 <img src="assets/mindpatch-demo.gif" width="300" alt="Demo: mood slider, AI plan, break, journal and habits">
 
@@ -83,7 +83,7 @@ More: [`docs/01-empathise-and-define.md`](docs/01-empathise-and-define.md)
 
 ![All screens](assets/boards/s3-1-screens.png)
 
-The main prototype is a **real working web app** (HTML, CSS, JavaScript, no build step): [open it here](https://nikhilraimalani-ai.github.io/IADAI203-2505788--NikhilRaimalani/app/). On a laptop you get the phone plus a "jump to screen" panel and a live view of the AI's rules; on a phone it fills the screen. The same screens are also in **Canva** as a 20-slide clickable prototype with 81 hotspots ([link](https://canva.link/u123hn1nrk9a6ih), source file [`prototype/MindPatch-Prototype-v1.2.pptx`](prototype/MindPatch-Prototype-v1.2.pptx)).
+The main prototype is a **real working web app** (HTML, CSS, JavaScript, no build step): [open it here](https://nikhilraimalani-ai.github.io/IADAI203-2505788--NikhilRaimalani/app/). On a laptop you get the phone plus a "jump to screen" panel and a live view of the AI's rules; on a phone it fills the screen. The same screens are also in **Canva** as a 20-slide clickable prototype with 81 hotspots ([link](https://canva.link/u123hn1nrk9a6ih), source file [`prototype/MindPatch-Prototype-v1.2.pptx`](prototype/MindPatch-Prototype-v1.2.pptx)). All final screens and every stage board are also in **[Figma](https://www.figma.com/design/DGN0vjQD26KqY3yikwkkU8/MindPatch---Digital-Detox-and-Wellness-Planner?node-id=12-216)** (pages "MindPatch v2 · Hi-fi screens" and "MindPatch v2 · Stage boards").
 
 | # | Feature | In the prototype |
 |---|---------|------------------|
@@ -235,4 +235,4 @@ WHO Regional Office for Europe. (2024). *Teens, screens and mental health* (HBSC
 
 Yang, E., Schamber, E., Meyer, R. M. L., & Gold, J. I. (2018). Happier Healers: Randomized controlled trial of mobile mindfulness for stress management. *Journal of Alternative and Complementary Medicine, 24*(5), 505–513.
 
-**Tools:** HTML, CSS, JavaScript, Node.js, Python, Playwright, python-pptx, openpyxl, axe-core, Canva, Figma (earlier wireframes). Fonts: Fredoka and Nunito (Open Font License). Patch is an original character drawn in code.
+**Tools:** HTML, CSS, JavaScript, Node.js, Python, Playwright, python-pptx, openpyxl, axe-core, Canva, Figma. Fonts: Fredoka and Nunito (Open Font License). Patch is an original character drawn in code.

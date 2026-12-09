@@ -5,7 +5,7 @@ from playwright.async_api import async_playwright
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 d = json.load(open(os.path.join(HERE, "details.json"), encoding="utf-8"))
 rows = [("Student name", d["name"]), ("Registration number", d["registration_number"]), ("Student ID", d["student_id"]), ("CRS", d["crs"]), ("Course", d["course"]), ("Assessment", d["assessment"])]
-links = [("GitHub repository", d["github_url"]), ("Working prototype", d["prototype_url"]), ("Canva clickable prototype", d["canva_url"])]
+links = [("GitHub repository", d["github_url"]), ("Working prototype", d["prototype_url"]), ("Canva clickable prototype", d["canva_url"]), ("Figma (screens and boards)", d["figma_url"])]
 html = f"""<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="file://{ROOT}/shared/theme.css"><script src="file://{ROOT}/shared/patch.js"></script>
 <style>@page{{size:A4;margin:0}}body{{margin:0;font-family:Nunito;color:#2A2342}}.p{{width:210mm;height:297mm;padding:20mm 18mm;box-sizing:border-box;background:radial-gradient(500px 300px at 0 0,#FFE6D6,transparent 70%),radial-gradient(500px 300px at 100% 100%,#E9E2FF,transparent 70%),#FFF8EE}}
 h1{{font-family:Fredoka;font-weight:700;font-size:40pt;margin:4mm 0 0;line-height:1}}h1 i{{font-style:normal;color:#6C4CF1}}.k{{font-weight:800;font-size:9pt;letter-spacing:.12em;text-transform:uppercase;color:#655E80}}

@@ -5,7 +5,8 @@
 ## Two versions of the same prototype
 1. **Working web prototype** (main one): https://nikhilraimalani-ai.github.io/IADAI203-2505788--NikhilRaimalani/app/
    Plain HTML, CSS and JavaScript, no build step. On a laptop it shows the phone in the middle, a "jump to screen" panel on the left and a live view of the AI's rules on the right. On a phone it fills the screen.
-2. **Canva clickable prototype**: 20 slides with 81 tap hotspots, made from the same screens (`prototype/MindPatch-Prototype-v1.2.pptx` imported into Canva).
+2. **Canva clickable prototype**: https://canva.link/u123hn1nrk9a6ih, 20 slides with 81 tap hotspots made from the same screens (`prototype/MindPatch-Prototype-v1.2.pptx` imported into Canva).
+3. **Figma**: https://www.figma.com/design/DGN0vjQD26KqY3yikwkkU8/MindPatch---Digital-Detox-and-Wellness-Planner?node-id=12-216 has every final screen and all stage boards.
 
 I built it in code rather than only linking pictures so the brief's interactions actually work: the slider animates, the AI really plans, the timer counts down, the journal saves and habits tick.
 
